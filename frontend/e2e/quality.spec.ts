@@ -20,7 +20,9 @@ test("initial HTML exposes canonical metadata before scripts execute", async ({ 
     expect(data.alternateName).toBe("RiverFlow");
     expect(data["@type"]).toBe("Person");
     await expect(page.locator("#root")).toBeEmpty();
-    await expect(page.locator("noscript")).toHaveText(/Activa JavaScript/);
+    const fallback = page.locator("body noscript");
+    await expect(fallback).toHaveCount(1);
+    expect(await fallback.textContent()).toContain("Activa JavaScript");
   } finally {
     await context.close();
   }

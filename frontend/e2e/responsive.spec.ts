@@ -90,3 +90,28 @@ test("the hero presents a real featured project on mobile without hiding the pri
   await expect(featured.getByRole("heading", { name: "FreeMarket" })).toBeInViewport();
   await expect(featured).toBeFocused();
 });
+
+test("Flow Field traces a real sequence once and ignores touch and reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const field = page.locator(".rf-hero-signature");
+  await expect(field).toHaveAttribute("data-rf-motion", "ready");
+  const pulse = field.locator(".rf-flow-signal").first();
+  const sample = await pulse.evaluate(element => {
+    const animation = element.getAnimations()[0];
+    animation.pause();
+    animation.currentTime = 620;
+    const first = getComputedStyle(element).strokeDashoffset;
+    animation.currentTime = 1510;
+    const second = getComputedStyle(element).strokeDashoffset;
+    return { first, second, repeats: animation.effect?.getTiming().iterations };
+  });
+  expect(sample.first).not.toEqual(sample.second);
+  expect(sample.repeats).toBe(1);
+  await field.dispatchEvent("pointermove", { pointerType: "touch", clientX: 50, clientY: 80 });
+  expect(await field.evaluate(el => el.style.getPropertyValue("--rf-tilt-x"))).toBe("");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(pulse).toHaveCSS("animation-name", "none");
+  await expect(field.locator(".rf-signature-type")).toHaveCSS("animation-name", "none");
+});

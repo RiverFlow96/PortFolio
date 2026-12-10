@@ -40,12 +40,14 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     if (!dialog) return;
 
     const previousOverflow = document.body.style.overflow;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
     if (!dialog.open) dialog.showModal();
     closeRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      opener?.focus();
     };
   }, []);
 
@@ -131,6 +133,38 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
   );
 }
 
+function OpenSourceShowcase() {
+  return (
+    <section id="open-source" aria-labelledby="open-source-heading" className="mt-16 scroll-offset">
+      <div className="rf-section-heading">
+        <div><span className="rf-kicker">01.B / ENGINEERING LAB</span><h2 id="open-source-heading" className="rf-lab-heading">Open source<span className="rf-accent">.</span></h2></div>
+        <p>Herramientas para desarrolladores: automatizar la documentación, entender el código y hacer el trabajo de ingeniería reproducible.</p>
+      </div>
+      <div className="rf-lab-grid">
+        {portfolioData.openSource.map((project, index) => (
+          <article key={project.slug} id={project.slug} className="rf-lab-card scroll-offset">
+            <div className="rf-lab-visual">
+              <div className="rf-work-index"><span>LAB / {String(index + 1).padStart(2, "0")}</span><span>PUBLIC REPOSITORY</span></div>
+              <div className="rf-lab-diagram" aria-label="Flujo conceptual de la herramienta">
+                <ol>{project.steps.map((step, i) => <li key={step}><span className="rf-lab-number">0{i + 1}</span><span>{step}</span>{i !== project.steps.length - 1 && <span className="rf-lab-arrow" aria-hidden="true">↓</span>}</li>)}</ol>
+              </div>
+              <p className="rf-kicker">Esquema conceptual · flujo de trabajo</p>
+            </div>
+            <div className="rf-work-info">
+              <span className="rf-kicker">{project.category}</span>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <ul className="rf-lab-features">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+              <ul className="rf-work-tech" aria-label="Tecnologías">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
+              <div className="rf-work-actions"><a href={project.github} target="_blank" rel="noopener noreferrer" className="rf-button" aria-label={`Código de ${project.title} (nueva pestaña)`}>Ver repositorio <Github size={16} aria-hidden="true" /></a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Projects(): JSX.Element {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   return (
@@ -145,6 +179,7 @@ export function Projects(): JSX.Element {
             <ProjectCard key={project.title} project={project} index={index} onOpen={() => setSelectedProject(project)} />
           ))}
         </div>
+        <OpenSourceShowcase />
         <div className="mt-8 flex justify-end">
           <a href={`https://github.com/${portfolioData.config.githubUsername}`} target="_blank" rel="noopener noreferrer" className="rf-button">Ver más en GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>

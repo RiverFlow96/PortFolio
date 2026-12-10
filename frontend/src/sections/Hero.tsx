@@ -2,8 +2,15 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { PointerEvent } from "react";
 import portfolioData from "../data/portfolio.json";
 
+// Projected curves give the identity an asymmetric, folded silhouette.
+const flowPath = (i: number) =>
+  `M -42 ${391 + i * 3} C ${108 + i * 2} ${459 - i * 4}, 419 ${362 + i * 3}, ${347 + i * 3} ${219 + i}
+  C ${277 - i * 2} ${81 + i}, ${130 + i} ${130 + i * 3}, ${200 + i * 2} ${239 - i * 4}
+  C ${260 + i} ${355 - i * 2}, 416 ${169 + i}, 530 ${84 + i * 5}`;
+
 export function Hero(): JSX.Element {
-  const { profile, cta, social } = portfolioData;
+  const { profile, cta, social, projects } = portfolioData;
+  const featured = projects[0];
   const moveFlow = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -34,26 +41,51 @@ export function Hero(): JSX.Element {
               <a className="rf-button" href={cta.secondary.href}>{cta.secondary.text}<ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="rf-hero-art" aria-hidden="true" onPointerMove={moveFlow} onPointerLeave={resetFlow}>
-            <div className="rf-flow-light" />
-            <svg className="rf-flow" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
+          <div className="rf-hero-art rf-hero-art-project" onPointerMove={moveFlow} onPointerLeave={resetFlow}>
+            <div className="rf-flow-light" aria-hidden="true" />
+            <svg className="rf-flow" aria-hidden="true" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
               <defs>
-                <linearGradient id="rf-flow-color" x1="0" y1="0" x2="1" y2="1">
-                  <stop stopColor="#fbf6eb" stopOpacity=".13" />
-                  <stop offset=".48" stopColor="#ff5449" />
-                  <stop offset="1" stopColor="#fbf6eb" stopOpacity=".24" />
+                <linearGradient id="rf-flow-color" x1="0%" y1="90%" x2="100%" y2="5%">
+                  <stop stopColor="#6c3b37" stopOpacity=".3" />
+                  <stop offset=".48" stopColor="#ff6c59" />
+                  <stop offset=".74" stopColor="#ffd0ad" />
+                  <stop offset="1" stopColor="#e86756" stopOpacity=".26" />
                 </linearGradient>
+                <radialGradient id="rf-flow-halo">
+                  <stop stopColor="#a94435" stopOpacity=".48" />
+                  <stop offset="1" stopColor="#673531" stopOpacity="0" />
+                </radialGradient>
               </defs>
-              {Array.from({ length: 24 }, (_, i) => (
-                <path key={i} d={`M -45 ${35 + i * 10} C 155 ${-90 + i * 15}, 395 ${95 + i * 8}, 224 ${245 + i * 4} S 125 ${440 + i * 5}, 540 ${400 + i * 7}`} stroke="url(#rf-flow-color)" strokeWidth=".8" opacity={0.4 + i / 48} />
+              <ellipse cx="266" cy="250" rx="240" ry="210" fill="url(#rf-flow-halo)" />
+              <path d="M36 260H444M240 78V442" stroke="#f5e8db" strokeOpacity=".10" />
+              {Array.from({ length: 26 }, (_, i) => (
+                <path key={i} d={flowPath(i)} stroke="url(#rf-flow-color)" strokeWidth={i % 5 === 0 ? "1.55" : ".75"} opacity={0.3 + i / 50} />
               ))}
-              <circle cx="240" cy="260" r="165" stroke="#f5e8db" strokeOpacity=".12" strokeDasharray="2 8" />
-              <circle cx="240" cy="260" r="108" stroke="#f5e8db" strokeOpacity=".09" />
-              <path d="M240 72V448M52 260H428" stroke="#f5e8db" strokeOpacity=".09" />
+              {[6, 13, 20].map((line, index) => (
+                <path key={line} d={flowPath(line)} pathLength="100" className="rf-flow-signal" style={{ animationDelay: `${index * 160}ms` }} />
+              ))}
             </svg>
-            <div className="rf-art-label"><span>FIG. 01 / FLOW FIELD</span><span>INPUT → OUTPUT</span></div>
-            <div className="rf-art-word">RF<span>.</span></div>
-            <div className="rf-art-bottom"><span>DESIGN<br />ENGINEERING</span><span>RF / SYSTEM 01</span></div>
+            <figure className="rf-hero-feature">
+              <div className="rf-hero-feature-top">
+                <span>01 / Proyecto destacado</span>
+                <span className="rf-hero-feature-mark" aria-hidden="true">RF<span>.</span></span>
+              </div>
+              <div className="rf-hero-feature-image">
+                <img
+                  src={`${import.meta.env.BASE_URL}${featured.image}`}
+                  width={1905}
+                  height={919}
+                  alt={`Vista de la interfaz real de ${featured.title}`}
+                  fetchPriority="high"
+                />
+              </div>
+              <figcaption>
+                <a href="#featured-project" aria-label={`Ver ${featured.title} en Proyectos`}>
+                  {featured.title}<ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <span>Comercio electrónico</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div className="rf-hero-bottom">

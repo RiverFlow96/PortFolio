@@ -58,3 +58,35 @@ test("mobile navigation opens and the page has no horizontal overflow", async ({
   await expect(page.getByRole("navigation", { name: "Navegación móvil" }).getByRole("link", { name: "Sobre mí" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+test("editorial signal respects reduced motion and sticky navigation remains opaque", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const signal = page.locator(".rf-flow-signal").first();
+  await expect(signal).toHaveCSS("animation-name", "rf-signal-pass");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(signal).toHaveCSS("animation-name", "none");
+
+  const navigation = page.getByRole("navigation", { name: "Navegación principal" });
+  await page.evaluate(() => scrollTo(0, 100));
+  await expect(navigation).toHaveCSS("background-color", "rgb(21, 19, 17)");
+});
+
+test("the hero presents a real featured project on mobile without hiding the primary action", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const hero = page.getByRole("region", { name: "Sección de presentación" });
+  const primary = hero.getByRole("link", { name: "Ver proyectos", exact: true });
+  await expect(primary).toBeInViewport();
+  await expect(primary).toHaveAttribute("href", "#projects");
+  const image = hero.getByRole("img", { name: "Vista de la interfaz real de FreeMarket" });
+  await expect(image).toHaveJSProperty("naturalWidth", 1905);
+  await expect(image).toBeInViewport();
+  await hero.getByRole("link", { name: "Ver FreeMarket en Proyectos" }).click();
+  await expect(page).toHaveURL(/#featured-project$/);
+  const featured = page.locator("#featured-project");
+  await expect(featured.getByRole("heading", { name: "FreeMarket" })).toBeInViewport();
+  await expect(featured).toBeFocused();
+});

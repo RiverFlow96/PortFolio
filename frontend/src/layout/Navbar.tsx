@@ -19,7 +19,7 @@ export function Navbar(): JSX.Element {
       const y = window.scrollY;
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       document.documentElement.style.setProperty("--rf-progress", String(max ? Math.min(1, y / max) : 0));
-      setScrolled(y > 80);
+      setScrolled(y > 12);
       const threshold = Math.min(window.innerHeight * .35, 240);
       const active = sections.filter(id => {
         const section = document.getElementById(id);
@@ -81,9 +81,9 @@ export function Navbar(): JSX.Element {
       <div className="grain-overlay" aria-hidden="true" />
       <div className="rf-reading-progress" aria-hidden="true" />
       <nav
-        className={`fixed top-5 left-4 right-4 z-[100] transition-all duration-700 ${
+        className={`fixed top-5 left-4 right-4 z-[100] transition-colors duration-150 ${
           scrolled
-            ? "glass-strong rounded-2xl"
+            ? "rf-nav-solid rounded-2xl"
             : "bg-transparent"
         }`}
         role="navigation"

@@ -282,13 +282,13 @@
 .rf-site .grain-overlay { opacity: .025; }
 .rf-site .container-main { max-width: 1320px; }
 .rf-site .section-padding-lg { padding-block: clamp(4rem, 8vw, 8rem); }
-.rf-hero { padding-top: 7.5rem; padding-bottom: 1rem; }
+.rf-hero { padding-top: 6.4rem; padding-bottom: 1rem; }
 .rf-hero-inner { position: relative; }
 .rf-kicker { font-family: 'Geist Mono', monospace; font-size: .7rem; letter-spacing: .065em; text-transform: uppercase; color: var(--text-muted); }
 .rf-hero-top, .rf-hero-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .85rem; padding-block: 1rem; border-block: 1px solid var(--border); }
 .rf-hero-bottom { border-top: 0; }
 .rf-status-dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); margin-right: .4rem; }
-.rf-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+.rf-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 4vw, 3.65rem); }
 .rf-hero-content { min-width: 0; }
 .rf-eyebrow { margin-bottom: 1.4rem; color: var(--accent); }
 .rf-display { font-size: clamp(3rem, 7.5vw, 7.9rem); font-weight: 700; letter-spacing: -.085em; line-height: .93; }
@@ -467,4 +467,75 @@
 }
 @media (prefers-reduced-motion: reduce) {
   [data-rf-reveal], [data-rf-reveal] h2 { animation: none !important; opacity: 1; transform: none; clip-path: none; }
+}
+
+/* RiverFlow editorial edition: a warm identity, with individual project palettes. */
+.rf-hero-art {
+  border-radius: .75rem;
+  background: radial-gradient(ellipse at 64% 46%, #3a2220, #161312 63%, #11100f);
+}
+.rf-hero-art::before {
+  background: repeating-linear-gradient(115deg, transparent 0 23px, #f5eee30c 24px, transparent 25px 46px);
+  mask-image: linear-gradient(145deg, #000, transparent 75%);
+}
+.rf-flow-signal { opacity: 0; fill: none; stroke: #ffe0bc; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 8 92; }
+@media (prefers-reduced-motion: no-preference) {
+  .rf-flow-signal { animation: rf-signal-pass 2.85s var(--spring-snappy) both; }
+  @keyframes rf-signal-pass {
+    0% { stroke-dashoffset: 10; opacity: 0; }
+    22%, 61% { opacity: .95; }
+    100% { stroke-dashoffset: -100; opacity: 0; }
+  }
+}
+.rf-work-card { border-radius: .6rem; overflow: hidden; }
+.rf-work-card[data-project-tone="olive"] { --rf-stage-start: #354138; --rf-stage-end: #242823; }
+.rf-work-card[data-project-tone="violet"] { --rf-stage-start: #493955; --rf-stage-end: #29222f; }
+.rf-work-card[data-project-tone="ember"] { --rf-stage-start: #52372e; --rf-stage-end: #2c211c; }
+.rf-work-card .rf-work-visual {
+  background: radial-gradient(ellipse at 45% 0%, var(--rf-stage-start, #413832), var(--rf-stage-end, #232121) 85%);
+}
+.rf-work-card .rf-work-index { color: #eee3da; }
+.rf-work-card .rf-work-image { position: relative; border-radius: .5rem; padding-block-start: .95rem; }
+.rf-work-chrome { position: absolute; inset: 0 0 auto; height: .95rem; display: flex; align-items: center; gap: .22rem; padding-inline: .6rem; background: #171514; }
+.rf-work-chrome span { width: .24rem; aspect-ratio: 1; border-radius: 50%; background: #b6a099; }
+.rf-work-card .rf-work-image img { display: block; object-fit: cover; object-position: top center; }
+@media (max-width: 767px) {
+  .rf-hero-art { aspect-ratio: 1.78; }
+  .rf-hero-grid { gap: 1.25rem; padding-block: 1.9rem 1.15rem; }
+  .rf-site #projects { padding-top: 2.65rem; }
+  .rf-work-card .rf-work-image { aspect-ratio: 16 / 11; }
+}
+
+.rf-nav-solid { background: #151311; border: 1px solid var(--border); box-shadow: 0 .5rem 1.5rem #0005; }
+@media (min-width: 768px) { .rf-hero-art { aspect-ratio: 1.08; } #projects { padding-top: clamp(2.65rem, 4vw, 4.5rem); } }
+/* Feature uses the screenshot's native ratio, avoiding matte bands or clipping. */
+.rf-work-feature .rf-work-image { aspect-ratio: auto; }
+.rf-work-feature .rf-work-image img { height: auto; aspect-ratio: 1905 / 919; object-fit: contain; }
+
+/* The second focal point is shipped work; the flowing mark frames it, not vice versa. */
+.rf-hero-art-project {
+  display: block;
+  aspect-ratio: auto;
+  padding: clamp(1.15rem, 3vw, 2.25rem) clamp(.9rem, 2.5vw, 1.8rem);
+  background: radial-gradient(ellipse at 68% 56%, #39221d, #191615 69%, #141211);
+}
+.rf-hero-art-project .rf-flow { opacity: .56; }
+.rf-hero-feature { position: relative; z-index: 1; margin: 0; }
+.rf-hero-feature-top, .rf-hero-feature figcaption {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .8rem;
+}
+.rf-hero-feature-top, .rf-hero-feature figcaption > span {
+  color: #eed2c6; font: 500 clamp(.65rem, .85vw, .73rem)/1.4 'Geist Mono', monospace; letter-spacing: .035em;
+}
+.rf-hero-feature-top { margin-bottom: .7rem; text-transform: uppercase; }
+.rf-hero-feature-mark { font: 780 1.2rem/1 'Geist', system-ui, sans-serif; color: #f5eee3; letter-spacing: -.09em; }
+.rf-hero-feature-mark span { color: var(--accent); }
+.rf-hero-feature-image { overflow: hidden; border: 1px solid #eed2c65c; border-radius: .45rem; background: #f9f4ef; box-shadow: 0 1.1rem 2.2rem #10090896; }
+.rf-hero-feature-image img { display: block; width: 100%; height: auto; }
+.rf-hero-feature figcaption { margin-top: .2rem; }
+.rf-hero-feature figcaption a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--text-primary); font-weight: 650; }
+.rf-hero-feature figcaption a:hover { text-decoration: underline; }
+@media (max-width: 767px) {
+  .rf-hero-art-project { padding: .8rem; }
+  .rf-hero-feature-top { margin-bottom: .45rem; }
 }

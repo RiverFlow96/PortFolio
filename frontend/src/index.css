@@ -365,3 +365,23 @@
   .rf-display { font-size: 2.65rem; }
   .rf-about-stats { grid-template-columns: 1fr 1fr; }
 }
+
+/* Engineering lab: actual public tools, conceptual process diagrams. */
+.rf-section-heading .rf-lab-heading { font-size: clamp(2.4rem, 5vw, 4.7rem); }
+.rf-lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.rf-lab-card { display: flex; flex-direction: column; min-width: 0; background: var(--bg-secondary); border: 1px solid var(--border); }
+.rf-lab-card:hover { border-color: var(--border-hover); }
+.rf-lab-visual { padding: clamp(1rem, 2.5vw, 2rem); background: #252320; display: flex; flex-direction: column; gap: 1rem; border-bottom: 1px solid var(--border); }
+.rf-lab-diagram { position: relative; isolation: isolate; padding: 1.25rem; background: #161514; border: 1px solid var(--border); }
+.rf-lab-diagram::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, #f5eee315 1px, transparent 1px); background-size: 18px 18px; }
+.rf-lab-diagram ol { display: grid; gap: .75rem; max-width: 19rem; margin-inline: auto; }
+.rf-lab-diagram li { position: relative; display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: .5rem; padding: .6rem .75rem; background: #242321; border: 1px solid var(--border); color: var(--text-primary); font-family: 'Geist Mono', monospace; font-size: .78rem; min-height: 2.6rem; }
+.rf-lab-number { color: var(--accent); font-size: .7rem; }
+.rf-lab-arrow { position: absolute; bottom: -.8rem; left: 50%; transform: translateX(-50%); color: var(--accent); font-size: .8rem; z-index: 1; }
+.rf-lab-card .rf-work-info { flex: 1; }
+.rf-lab-features { color: var(--text-secondary); display: grid; gap: .45rem; font-size: .88rem; line-height: 1.55; }
+.rf-lab-features li { padding-left: 1rem; position: relative; }
+.rf-lab-features li::before { content: "·"; color: var(--accent); position: absolute; left: 0; }
+.rf-skip { position: fixed; top: 1rem; left: 1rem; z-index: 10001; transform: translateY(-200%); padding: .85rem 1.2rem; background: var(--accent); color: #15100e; font-weight: 600; }
+.rf-skip:focus { transform: translateY(0); }
+@media (max-width: 760px) { .rf-lab-grid { grid-template-columns: minmax(0, 1fr); } }

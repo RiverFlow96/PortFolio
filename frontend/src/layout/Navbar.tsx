@@ -12,31 +12,51 @@ export function Navbar(): JSX.Element {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    const handleScroll = (): void => {
-      setScrolled(window.scrollY > 80);
+    const sections = ["projects", "about", "stack", "contact"];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      document.documentElement.style.setProperty("--rf-progress", String(max ? Math.min(1, y / max) : 0));
+      setScrolled(y > 80);
+      const threshold = Math.min(window.innerHeight * .35, 240);
+      const active = sections.filter(id => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= threshold;
+      });
+      const lastActive = active[active.length - 1];
+      setActiveSection(max > 0 && y >= max - 2 ? "contact" : lastActive || "");
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+      document.documentElement.style.removeProperty("--rf-progress");
+    };
   }, []);
 
   useEffect(() => {
-    const sections = ["projects", "about", "stack", "contact"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
+    if (!mobileMenuOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        document.getElementById("rf-mobile-menu-button")?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleEscape);
+    const media = window.matchMedia("(min-width: 768px)");
+    const handleResize = () => { if (media.matches) setMobileMenuOpen(false); };
+    media.addEventListener("change", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      media.removeEventListener("change", handleResize);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -59,6 +79,7 @@ export function Navbar(): JSX.Element {
   return (
     <>
       <div className="grain-overlay" aria-hidden="true" />
+      <div className="rf-reading-progress" aria-hidden="true" />
       <nav
         className={`fixed top-5 left-4 right-4 z-[100] transition-all duration-700 ${
           scrolled
@@ -70,7 +91,7 @@ export function Navbar(): JSX.Element {
       >
         <div className="max-w-5xl mx-auto px-5 py-3.5 flex justify-between items-center">
           <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-all duration-500 cursor-pointer group">
-            <RiverFlowLogo size="sm" animated={true} />
+            <RiverFlowLogo size="sm" animated={false} />
             <span className="text-base sm:text-lg font-semibold text-[var(--text-primary)] tracking-tight">
               <span className="text-[var(--accent)] group-hover:text-[var(--accent-hover)] transition-colors">&lt;</span>
               River
@@ -105,6 +126,7 @@ export function Navbar(): JSX.Element {
 
           <button
             className="cursor-pointer md:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-[var(--bg-secondary)] border border-[var(--border)] text-[var(--text-primary)] transition-all duration-300 hover:border-[var(--accent)] active:scale-[0.95]"
+            id="rf-mobile-menu-button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileMenuOpen}

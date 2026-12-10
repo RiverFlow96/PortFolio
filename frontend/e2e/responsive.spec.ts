@@ -5,14 +5,15 @@ test("tablet layout keeps navigation separate and shows the full featured image"
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const logo = page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link").first();
-  const badge = page.getByRole("status");
-  const preview = page.getByRole("region", { name: "Sección de presentación" })
+  const hero = page.getByRole("region", { name: "Sección de presentación" });
+  const badge = hero.getByText("Disponible para proyectos", { exact: true });
+  const preview = page.getByRole("region", { name: "Proyectos." })
     .getByRole("img", { name: "Captura de FreeMarket" });
-  const [logoBox, badgeBox, previewBox] = await Promise.all([
-    logo.boundingBox(),
-    badge.boundingBox(),
-    preview.boundingBox(),
-  ]);
+  const [logoBox, badgeBox] = await Promise.all([logo.boundingBox(), badge.boundingBox()]);
+  await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(hero.getByRole("link", { name: "Ver proyectos" })).toBeVisible();
+  await preview.scrollIntoViewIfNeeded();
+  const previewBox = await preview.boundingBox();
 
   expect(logoBox).not.toBeNull();
   expect(badgeBox).not.toBeNull();
@@ -22,6 +23,7 @@ test("tablet layout keeps navigation separate and shows the full featured image"
   expect(previewBox!.height).toBeGreaterThan(0);
   await expect(preview).toHaveJSProperty("naturalWidth", 1905);
   await expect(preview).toHaveCSS("object-fit", "contain");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(780);
 });
 
 test("SEO metadata and crawler files use the active Render domain", async ({ page, request }) => {

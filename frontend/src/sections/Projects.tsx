@@ -59,7 +59,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-2xl overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)] p-0 text-[var(--text-primary)] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      className="rf-case-dialog m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-3xl overflow-y-auto border border-[var(--border)] bg-[var(--bg-secondary)] p-0 text-[var(--text-primary)] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
       <div className="relative">
         <button
@@ -72,13 +72,14 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <X size={20} aria-hidden="true" />
         </button>
 
-        <div className="aspect-video overflow-hidden">
+        <div className="rf-case-preview aspect-video overflow-hidden">
           <ProjectImage project={project} />
         </div>
 
         <div className="space-y-5 p-6 sm:p-8">
           <header>
-            <h3 id="project-dialog-title" className="text-2xl font-bold sm:text-3xl">{project.title}</h3>
+            <p className="rf-kicker mb-2">RIVERFLOW / CASO DE ESTUDIO</p>
+            <h3 id="project-dialog-title" className="text-2xl font-bold sm:text-4xl">{project.title}</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Tiempo de desarrollo {project.timeToBuild}</p>
           </header>
 
@@ -99,7 +100,23 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           </div>
 
-          <ProjectLinks project={project} />
+          <section className="rf-case-section" aria-labelledby="case-architecture-heading">
+            <p className="rf-kicker">01 / ESTRUCTURA TÉCNICA</p>
+            <h4 id="case-architecture-heading" className="text-xl font-semibold">Arquitectura</h4>
+            <p className="text-sm text-[var(--text-secondary)]">Esquema conceptual de responsabilidades.</p>
+            <ol className="rf-case-layers">
+              {project.caseStudy.layers.map((layer, i) => <li key={layer.name}><span className="rf-kicker">0{i + 1}</span><div><strong>{layer.name}</strong><p>{layer.detail}</p></div></li>)}
+            </ol>
+          </section>
+          <section className="rf-case-section" aria-labelledby="case-decisions-heading">
+            <p className="rf-kicker">02 / DISEÑO DE SOLUCIÓN</p>
+            <h4 id="case-decisions-heading" className="text-xl font-semibold">Decisiones de ingeniería</h4>
+            <ul className="rf-lab-features">{project.caseStudy.decisions.map(decision => <li key={decision}>{decision}</li>)}</ul>
+          </section>
+          <div className="rf-case-section">
+            <a href={project.caseStudy.evidence} target="_blank" rel="noopener noreferrer" className="rf-work-case">Consultar código y documentación <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <ProjectLinks project={project} />
+          </div>
         </div>
       </div>
     </dialog>

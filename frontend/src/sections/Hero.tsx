@@ -80,7 +80,7 @@ export function Hero(): JSX.Element {
                 />
               </div>
               <figcaption>
-                <a href="#projects" aria-label={`Ver ${featured.title} en Proyectos`}>
+                <a href="#featured-project" aria-label={`Ver ${featured.title} en Proyectos`}>
                   {featured.title}<ArrowUpRight size={14} aria-hidden="true" />
                 </a>
                 <span>Comercio electrónico</span>

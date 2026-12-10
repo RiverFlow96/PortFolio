@@ -78,10 +78,15 @@ test("the hero presents a real featured project on mobile without hiding the pri
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const hero = page.getByRole("region", { name: "Sección de presentación" });
-  await expect(hero.getByRole("link", { name: "Ver proyectos", exact: true })).toBeInViewport();
+  const primary = hero.getByRole("link", { name: "Ver proyectos", exact: true });
+  await expect(primary).toBeInViewport();
+  await expect(primary).toHaveAttribute("href", "#projects");
   const image = hero.getByRole("img", { name: "Vista de la interfaz real de FreeMarket" });
   await expect(image).toHaveJSProperty("naturalWidth", 1905);
   await expect(image).toBeInViewport();
   await hero.getByRole("link", { name: "Ver FreeMarket en Proyectos" }).click();
-  await expect(page.getByRole("heading", { name: "Proyectos." })).toBeInViewport();
+  await expect(page).toHaveURL(/#featured-project$/);
+  const featured = page.locator("#featured-project");
+  await expect(featured.getByRole("heading", { name: "FreeMarket" })).toBeInViewport();
+  await expect(featured).toBeFocused();
 });

@@ -62,15 +62,17 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       className="rf-case-dialog m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-3xl overflow-y-auto border border-[var(--border)] bg-[var(--bg-secondary)] p-0 text-[var(--text-primary)] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
       <div className="relative">
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={() => dialogRef.current?.close()}
-          aria-label="Cerrar caso de estudio"
-          className="absolute right-4 top-4 z-10 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--bg-tertiary)] hover:border-[var(--accent)]"
-        >
-          <X size={20} aria-hidden="true" />
-        </button>
+        <div className="sticky top-0 z-10 h-0">
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Cerrar caso de estudio"
+            className="absolute right-4 top-4 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--bg-tertiary)] hover:border-[var(--accent)]"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
 
         <div className="rf-case-preview aspect-video overflow-hidden">
           <ProjectImage project={project} />
@@ -125,7 +127,14 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   return (
-    <article data-rf-reveal="card" data-rf-delay={index === 2 ? "1" : "0"} data-project-tone={["olive", "violet", "ember"][index]} className={`rf-work-card ${index === 0 ? "rf-work-feature" : ""}`}>
+    <article
+      id={index === 0 ? "featured-project" : undefined}
+      tabIndex={index === 0 ? -1 : undefined}
+      data-rf-reveal="card"
+      data-rf-delay={index === 2 ? "1" : "0"}
+      data-project-tone={["olive", "violet", "ember"][index]}
+      className={`rf-work-card ${index === 0 ? "rf-work-feature scroll-offset" : ""}`}
+    >
       <div className="rf-work-visual">
         <div className="rf-work-index"><span>PROYECTO / {String(index + 1).padStart(2, "0")}</span><span>{index === 0 ? "DESTACADO" : "DESARROLLO WEB"}</span></div>
         <div className="rf-work-image"><div className="rf-work-chrome" aria-hidden="true"><span /><span /><span /></div><ProjectImage project={project} /></div>

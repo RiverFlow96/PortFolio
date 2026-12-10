@@ -17,13 +17,13 @@
 
 ## 01 / The product
 
-<p align="center"><a href="https://portfolio-p6iv.onrender.com/"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Actual RiverFlow desktop homepage screenshot" width="100%"></a></p>
+<p align="center"><a href="https://portfolio-p6iv.onrender.com/"><picture><source media="(max-width: 600px)" srcset="docs/assets/readme/screenshots/mobile.jpg"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Actual homepage screenshot, responsive desktop or mobile view" width="100%"></picture></a></p>
 
 **Editorial design. Visible engineering.** The interface combines Geist typography, charcoal and coral, a pointer-reactive SVG field and a composition centered on selected work.
 
 <p align="center"><img src="docs/assets/readme/screenshots/projects.jpg" alt="Actual selected projects gallery screenshot" width="100%"></p>
 
-<p align="center"><img src="docs/assets/readme/screenshots/mobile.jpg" alt="Actual 390-pixel mobile homepage screenshot" width="280"> <img src="docs/assets/readme/screenshots/stack.jpg" alt="Actual portfolio technology section screenshot" width="470"></p>
+[Desktop homepage](docs/assets/readme/screenshots/desktop.jpg) · [Mobile homepage](docs/assets/readme/screenshots/mobile.jpg) · [Technology section screenshot](docs/assets/readme/screenshots/stack.jpg)
 
 Images are captured in Chromium against the real build; the interface is not recreated.
 
@@ -48,9 +48,9 @@ Images are captured in Chromium against the real build; the interface is not rec
 
 | Project | What it demonstrates |
 | --- | --- |
-| [FreeMarket](https://github.com/RiverFlow96/FreeMarket) | Commerce, buyer and seller flows |
-| [Task Manager Pro](https://github.com/RiverFlow96/FullStack-TodoList) | Productivity, authentication and AI suggestions |
-| [Restaurant Page](https://github.com/RiverFlow96/Restaurant-Page) | Menu, location and reservations |
+| [FreeMarket](https://github.com/RiverFlow96/FreeMarket) · [Demo](https://freemarket-7vy.pages.dev/) | Commerce, buyer and seller flows |
+| [Task Manager Pro](https://github.com/RiverFlow96/FullStack-TodoList) · [Demo](https://fullstack-todolist.pages.dev/) | Productivity, authentication and AI suggestions |
+| [Restaurant Page](https://github.com/RiverFlow96/Restaurant-Page) · [Demo](https://restaurant-page-11v.pages.dev/) | Menu, location and reservations |
 | [SDD Workflow Kit](https://github.com/RiverFlow96/sdd-workflow-kit) | Specification-driven development and CLI |
 | [UML Generator](https://github.com/RiverFlow96/uml-generator) | Static analysis and diagram generation |
 

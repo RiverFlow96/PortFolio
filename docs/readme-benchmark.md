@@ -42,3 +42,10 @@ Revisión textual de 20 README públicos, 10-12-2026. Selección cualitativa de 
 - [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide): animaciones automáticas finitas de menos de cinco segundos, GIF de recorrido disponible únicamente a petición y variantes explícitas estáticas.
 
 La selección se basa en los README y ejemplos publicados, no en mediciones artísticas completas de cada sitio. Los recursos SVG originales de RiverFlow se refinan con una composición asimétrica, capas de corriente, núcleo luminoso y recepción escalonada. Las variantes móviles tienen coordenadas propias, en vez de reducir una cuadrícula horizontal.
+
+### Inspección directa de recursos visuales publicados
+
+- [Immich: imagen principal](https://github.com/immich-app/immich/blob/main/design/immich-screenshots.png) (blob 6123279f2d652b0d3469921aa1bde9814acca008): se inspeccionó el montaje real de vistas de escritorio y móviles, con ventanas superpuestas y prioridad visual a la foto. RiverFlow toma la selección de vistas según contexto, no el montaje denso: muestra una captura real móvil en pantallas estrechas y enlaza las alternativas.
+- [Excalidraw: banner oscuro](https://github.com/excalidraw/excalidraw/blob/master/.github/assets/banner-dark.png) (blob 242e27aa01067cf797015669f6be23457fc1d50a): se observó la jerarquía asimétrica, fondo reticulado, contraste de titulares y composición gráfica conectada. Se aprovechan los principios de jerarquía y contraste en el banner propio; no se reutiliza su arte, código ni interfaz.
+
+Las dos imágenes de referencia se inspeccionaron directamente. Las capturas del producto RiverFlow continúan siendo los archivos auténticos del PR #6.

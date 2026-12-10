@@ -18,13 +18,13 @@
 
 ## 01 / El producto
 
-<p align="center"><a href="https://portfolio-p6iv.onrender.com/"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Captura real de la página de inicio de RiverFlow en escritorio" width="100%"></a></p>
+<p align="center"><a href="https://portfolio-p6iv.onrender.com/"><picture><source media="(max-width: 600px)" srcset="docs/assets/readme/screenshots/mobile.jpg"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Captura real del inicio, vista adaptable de escritorio o móvil" width="100%"></picture></a></p>
 
 **Diseño editorial. Ingeniería visible.** La interfaz combina tipografía Geist, carbón y coral, un campo SVG reactivo al puntero y una composición centrada en el trabajo seleccionado.
 
 <p align="center"><img src="docs/assets/readme/screenshots/projects.jpg" alt="Captura real de la galería de proyectos destacados" width="100%"></p>
 
-<p align="center"><img src="docs/assets/readme/screenshots/mobile.jpg" alt="Captura real del inicio en móvil de 390 píxeles" width="280"> <img src="docs/assets/readme/screenshots/stack.jpg" alt="Captura real de las tecnologías del portafolio" width="470"></p>
+[Inicio en escritorio](docs/assets/readme/screenshots/desktop.jpg) · [Inicio en móvil](docs/assets/readme/screenshots/mobile.jpg) · [Captura de tecnologías](docs/assets/readme/screenshots/stack.jpg)
 
 Las imágenes se capturan con Chromium sobre el build real, sin recrear la interfaz.
 
@@ -49,9 +49,9 @@ Las imágenes se capturan con Chromium sobre el build real, sin recrear la inter
 
 | Proyecto | Qué demuestra |
 | --- | --- |
-| [FreeMarket](https://github.com/RiverFlow96/FreeMarket) | Comercio electrónico y flujos de compra y venta |
-| [Task Manager Pro](https://github.com/RiverFlow96/FullStack-TodoList) | Productividad, autenticación y sugerencias mediante IA |
-| [Restaurant Page](https://github.com/RiverFlow96/Restaurant-Page) | Experiencia web para menú, ubicación y reservas |
+| [FreeMarket](https://github.com/RiverFlow96/FreeMarket) · [Demo](https://freemarket-7vy.pages.dev/) | Comercio electrónico y flujos de compra y venta |
+| [Task Manager Pro](https://github.com/RiverFlow96/FullStack-TodoList) · [Demo](https://fullstack-todolist.pages.dev/) | Productividad, autenticación y sugerencias mediante IA |
+| [Restaurant Page](https://github.com/RiverFlow96/Restaurant-Page) · [Demo](https://restaurant-page-11v.pages.dev/) | Experiencia web para menú, ubicación y reservas |
 | [SDD Workflow Kit](https://github.com/RiverFlow96/sdd-workflow-kit) | Desarrollo basado en especificaciones y CLI |
 | [UML Generator](https://github.com/RiverFlow96/uml-generator) | Análisis estático y generación de diagramas |
 

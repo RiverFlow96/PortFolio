@@ -8,6 +8,8 @@
 
 [![CI and GitHub Pages](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml) · React 18 · TypeScript · Vite 5 · Tailwind CSS 3 · MIT (declarada)
 
+![Stack del repositorio: React 18, TypeScript, Vite 5, Tailwind CSS 3 y Playwright](docs/assets/readme/stack-strip.svg)
+
 ---
 
 ## 01 / El producto
@@ -71,7 +73,6 @@ El navegador ejecuta la SPA React. El contenido editorial se empaqueta desde [po
 
 ## 05 / Ingeniería y calidad
 
-[![Estado del CI de main](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml)
 
 | Comprobación | Cobertura del proceso |
 | --- | --- |

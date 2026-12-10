@@ -20,7 +20,7 @@ export function Navbar(): JSX.Element {
   }, []);
 
   useEffect(() => {
-    const sections = ["projects", "about", "process", "stack", "contact"];
+    const sections = ["projects", "about", "stack", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

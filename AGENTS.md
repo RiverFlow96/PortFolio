@@ -26,6 +26,10 @@ npm run preview
 
 The actual CSS tokens live in `frontend/src/index.css`: near-black background, red accent, Geist type, and spring animation curves. Prefer these tokens to stale color/font references elsewhere.
 
+## Scroll motion
+
+`frontend/src/hooks/useScrollReveal.ts` observes opt-in `data-rf-reveal` elements inside the home page. Use `heading`, `card`, or `row` variants and optional `data-rf-delay` (0–2). Never hide pending content. Reveals run once, skip initially visible content, respect reduced-motion preferences and stop when a child receives focus. Keep the hero visible on initial render and avoid adding per-frame scroll listeners for decorative motion.
+
 ## Sections
 
 `frontend/src/pages/HomePage.tsx` composes Hero → Projects (including Engineering Lab) → About → HowIWork → TechStack → Contact. Preserve section IDs used by Navbar's scroll tracking.

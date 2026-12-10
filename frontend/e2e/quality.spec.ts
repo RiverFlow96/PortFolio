@@ -31,7 +31,7 @@ for (const width of [375, 780, 1440]) {
     await page.evaluate(async () => { await document.fonts.ready; });
     for (const image of await page.locator("#projects img").all()) {
       await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

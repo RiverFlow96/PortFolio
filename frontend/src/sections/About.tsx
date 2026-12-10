@@ -3,7 +3,7 @@ import { useGitHubData } from "../data/usePortfolio";
 import portfolioData from "../data/portfolio.json";
 
 export function About(): JSX.Element {
-  const { profile, social, projects } = portfolioData;
+  const { profile, social, projects, openSource } = portfolioData;
   const { user, stats, statsLoading, error } = useGitHubData();
   return (
     <section id="about" className="section-padding-lg scroll-offset" aria-labelledby="about-heading">
@@ -28,7 +28,7 @@ export function About(): JSX.Element {
             <p className="text-lg">Me interesa construir aplicaciones que resuelvan problemas concretos: desde una API y un modelo de datos hasta una interfaz accesible y fácil de usar.</p>
             <p>Trabajo con React, TypeScript, Python y Django. Exploro la integración de inteligencia artificial en aplicaciones y flujos de automatización, con especial atención a la arquitectura, las pruebas y la mantenibilidad.</p>
             <div className="rf-about-stats">
-              <div><strong>{projects.length.toString().padStart(2, "0")}</strong><span>Proyectos seleccionados</span></div>
+              <div><strong>{(projects.length + openSource.length).toString().padStart(2, "0")}</strong><span>Proyectos seleccionados</span></div>
               <div><strong>{stats?.totalRepos ?? "—"}</strong><span>Repositorios públicos</span></div>
               <div><strong>{stats?.totalStars ?? "—"}</strong><span>Stars en GitHub</span></div>
             </div>

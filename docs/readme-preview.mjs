@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
 const require = createRequire(join(root, "frontend/package.json"));
 const { chromium } = require("@playwright/test");
 const output = join(root, "readme-evidence");
@@ -36,7 +36,7 @@ try {
         links: [...document.querySelectorAll("a[href]")].map(a => a.getAttribute("href"))
       }));
       results.push({ theme, ...metrics });
-      if (metrics.document > width || metrics.localImages.some(i => !i.loaded || !i.alt)) throw new Error("README visual validation failed " + theme + " " + width);
+      if (metrics.document > width || metrics.localImages.length < 9 || metrics.localImages.some(i => !i.loaded || !i.alt)) throw new Error("README visual validation failed " + theme + " " + width);
       await page.screenshot({ path: join(output, theme + "-" + width + ".png"), fullPage: true, animations: "disabled" });
       await page.close();
     }

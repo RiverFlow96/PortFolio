@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -410,4 +408,21 @@
 .rf-case-layers p { margin-top: .2rem; color: var(--text-secondary); font-size: .85rem; }
 @media (prefers-reduced-motion: reduce) {
   .rf-flow, .rf-art-word, .rf-case-dialog { transform: none !important; animation: none !important; }
+}
+
+/* Keep typography readable and spacing proportionate across viewports. */
+.rf-site .section-padding-lg { padding-inline: 0; }
+.rf-work-info, .rf-lab-card { overflow-wrap: anywhere; }
+.rf-site .rf-kicker { font-size: .75rem; }
+.rf-site .rf-work-index { font-size: .72rem; }
+.rf-site .rf-work-tech { font-size: .78rem; }
+.rf-site .rf-social a { min-height: 44px; }
+.rf-site .grain-overlay { position: absolute; opacity: .018; max-height: 100vh; z-index: 1; }
+@media (max-width: 767px) {
+  .rf-site .container-main { padding-inline: clamp(1rem, 5vw, 1.5rem); }
+  .rf-site .section-padding-lg { padding-block: clamp(3.5rem, 8vw, 5rem); }
+  .rf-site .rf-section-heading { gap: 1rem; }
+  .rf-site .rf-kicker { font-size: .7rem; }
+  .rf-site .grain-overlay { display: none; }
+  .rf-site .glass-strong { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }

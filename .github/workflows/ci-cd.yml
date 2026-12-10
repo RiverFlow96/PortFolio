@@ -77,6 +77,51 @@ jobs:
           }
           JS
 
+      - name: Upload responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-visual-evidence
+          path: frontend/test-results/**/portfolio.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Lighthouse baseline (mobile and desktop)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          mkdir -p quality-reports
+          export CHROME_PATH="$(node --input-type=module -e 'import { chromium } from "@playwright/test"; console.log(chromium.executablePath())')"
+          node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          site="http://127.0.0.1:4173${VITE_BASE_PATH}"
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null "$site"
+          npx --yes lighthouse@12.6.1 "$site" --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=quality-reports/mobile --quiet
+          npx --yes lighthouse@12.6.1 "$site" --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=quality-reports/desktop --quiet
+          node --input-type=module <<'JS'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const lines = ['## Lighthouse baseline (lab measurements)', '', '| Profile | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |', '|---|---:|---:|---:|---:|---:|---:|---:|'];
+          for (const profile of ['mobile','desktop']) {
+            const report = JSON.parse(readFileSync('quality-reports/' + profile + '.report.json', 'utf8'));
+            const score = key => Math.round((report.categories[key]?.score ?? 0) * 100);
+            const audit = key => report.audits[key]?.displayValue ?? 'n/a';
+            lines.push('| ' + [profile,score('performance'),score('accessibility'),score('best-practices'),score('seo'),audit('largest-contentful-paint'),audit('cumulative-layout-shift'),audit('total-blocking-time')].join(' | ') + ' |');
+          }
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          console.log(lines.join('\n'));
+          JS
+
+      - name: Upload Lighthouse baseline
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-baseline
+          path: frontend/quality-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5

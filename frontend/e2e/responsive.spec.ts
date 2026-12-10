@@ -58,3 +58,17 @@ test("mobile navigation opens and the page has no horizontal overflow", async ({
   await expect(page.getByRole("navigation", { name: "Navegación móvil" }).getByRole("link", { name: "Sobre mí" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+test("editorial signal respects reduced motion and sticky navigation remains opaque", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const signal = page.locator(".rf-flow-signal").first();
+  await expect(signal).toHaveCSS("animation-name", "rf-signal-pass");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(signal).toHaveCSS("animation-name", "none");
+
+  const navigation = page.getByRole("navigation", { name: "Navegación principal" });
+  await page.evaluate(() => scrollTo(0, 100));
+  await expect(navigation).toHaveCSS("background-color", "rgb(21, 19, 17)");
+});

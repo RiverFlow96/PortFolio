@@ -2,6 +2,12 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { PointerEvent } from "react";
 import portfolioData from "../data/portfolio.json";
 
+// Projected curves give the identity an asymmetric, folded silhouette.
+const flowPath = (i: number) =>
+  `M -42 ${391 + i * 3} C ${108 + i * 2} ${459 - i * 4}, 419 ${362 + i * 3}, ${347 + i * 3} ${219 + i}
+  C ${277 - i * 2} ${81 + i}, ${130 + i} ${130 + i * 3}, ${200 + i * 2} ${239 - i * 4}
+  C ${260 + i} ${355 - i * 2}, 416 ${169 + i}, 530 ${84 + i * 5}`;
+
 export function Hero(): JSX.Element {
   const { profile, cta, social } = portfolioData;
   const moveFlow = (event: PointerEvent<HTMLDivElement>) => {
@@ -38,22 +44,29 @@ export function Hero(): JSX.Element {
             <div className="rf-flow-light" />
             <svg className="rf-flow" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
               <defs>
-                <linearGradient id="rf-flow-color" x1="0" y1="0" x2="1" y2="1">
-                  <stop stopColor="#fbf6eb" stopOpacity=".13" />
-                  <stop offset=".48" stopColor="#ff5449" />
-                  <stop offset="1" stopColor="#fbf6eb" stopOpacity=".24" />
+                <linearGradient id="rf-flow-color" x1="0%" y1="90%" x2="100%" y2="5%">
+                  <stop stopColor="#6c3b37" stopOpacity=".3" />
+                  <stop offset=".48" stopColor="#ff6c59" />
+                  <stop offset=".74" stopColor="#ffd0ad" />
+                  <stop offset="1" stopColor="#e86756" stopOpacity=".26" />
                 </linearGradient>
+                <radialGradient id="rf-flow-halo">
+                  <stop stopColor="#a94435" stopOpacity=".48" />
+                  <stop offset="1" stopColor="#673531" stopOpacity="0" />
+                </radialGradient>
               </defs>
-              {Array.from({ length: 24 }, (_, i) => (
-                <path key={i} d={`M -45 ${35 + i * 10} C 155 ${-90 + i * 15}, 395 ${95 + i * 8}, 224 ${245 + i * 4} S 125 ${440 + i * 5}, 540 ${400 + i * 7}`} stroke="url(#rf-flow-color)" strokeWidth=".8" opacity={0.4 + i / 48} />
+              <ellipse cx="266" cy="250" rx="240" ry="210" fill="url(#rf-flow-halo)" />
+              <path d="M36 260H444M240 78V442" stroke="#f5e8db" strokeOpacity=".10" />
+              {Array.from({ length: 26 }, (_, i) => (
+                <path key={i} d={flowPath(i)} stroke="url(#rf-flow-color)" strokeWidth={i % 5 === 0 ? "1.55" : ".75"} opacity={0.3 + i / 50} />
               ))}
-              <circle cx="240" cy="260" r="165" stroke="#f5e8db" strokeOpacity=".12" strokeDasharray="2 8" />
-              <circle cx="240" cy="260" r="108" stroke="#f5e8db" strokeOpacity=".09" />
-              <path d="M240 72V448M52 260H428" stroke="#f5e8db" strokeOpacity=".09" />
+              {[6, 13, 20].map((line, index) => (
+                <path key={line} d={flowPath(line)} pathLength="100" className="rf-flow-signal" style={{ animationDelay: `${index * 160}ms` }} />
+              ))}
             </svg>
-            <div className="rf-art-label"><span>FIG. 01 / FLOW FIELD</span><span>INPUT → OUTPUT</span></div>
+            <div className="rf-art-label"><span>01 / RIVERFLOW STUDIO</span><span>CAMPO DE FLUJO</span></div>
             <div className="rf-art-word">RF<span>.</span></div>
-            <div className="rf-art-bottom"><span>DESIGN<br />ENGINEERING</span><span>RF / SYSTEM 01</span></div>
+            <div className="rf-art-bottom"><span>DISEÑO<br />INGENIERÍA</span><span>RIVERFLOW / RF</span></div>
           </div>
         </div>
         <div className="rf-hero-bottom">

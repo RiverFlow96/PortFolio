@@ -4,11 +4,9 @@
 
 **Software con propósito.** Un portafolio editorial e interactivo que reúne aplicaciones web, herramientas open source y decisiones de ingeniería de Yordany Almeda Riveron.
 
-[**Explorar portafolio en vivo ↗**](https://portfolio-p6iv.onrender.com/) · [Código](frontend/src/) · [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [English](README-en.md)
+[**Explorar portafolio en vivo**](https://portfolio-p6iv.onrender.com/) · [Código](frontend/src/) · [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [English](README-en.md)
 
-[![CI and GitHub Pages](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml) · React 18 · TypeScript · Vite 5 · Tailwind CSS 3 · MIT (declarada)
-
-![Stack del repositorio: React 18, TypeScript, Vite 5, Tailwind CSS 3 y Playwright](docs/assets/readme/stack-strip.svg)
+[![CI and GitHub Pages](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml)
 
 ---
 
@@ -26,7 +24,10 @@ Las imágenes se capturan con Chromium sobre el build real, sin recrear la inter
 
 ### Recorrido interactivo
 
-![Demostración real: navegación, scroll y apertura de un caso de estudio](docs/assets/readme/demos/tour.gif)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme/screenshots/case-study.jpg">
+  <img src="docs/assets/readme/demos/tour.gif" alt="Demostración real: navegación, scroll y apertura de un caso de estudio">
+</picture>
 
 [Alternativa estática: caso de estudio](docs/assets/readme/screenshots/case-study.jpg) · [Abrir el sitio](https://portfolio-p6iv.onrender.com/)
 
@@ -52,8 +53,6 @@ Las imágenes se capturan con Chromium sobre el build real, sin recrear la inter
 | [UML Generator](https://github.com/RiverFlow96/uml-generator) | Análisis estático y generación de diagramas |
 
 ## 03 / Tecnología
-
-![Flujo tecnológico: TypeScript, React, Tailwind CSS y Vite; validación con Vitest, Playwright y Lighthouse](docs/assets/readme/tech-flow.svg)
 
 | Capa | Stack del portafolio |
 | --- | --- |
@@ -148,6 +147,6 @@ docs/
 
 **Yordany Almeda Riveron · RiverFlow** — [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [Portafolio](https://portfolio-p6iv.onrender.com/)
 
-Licencia MIT declarada en la documentación previa; no se encontró un archivo LICENSE en la raíz al realizar la revisión.
+El repositorio no contiene un archivo LICENSE. La licencia queda pendiente de confirmación del propietario.
 
 [Referencias y decisiones de diseño](docs/readme-benchmark.md) · [Validación y reproducción de recursos](docs/readme-validation.md)

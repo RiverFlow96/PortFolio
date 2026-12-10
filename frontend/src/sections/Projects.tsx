@@ -125,17 +125,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   return (
-    <article data-rf-reveal="card" data-rf-delay={index === 2 ? "1" : "0"} className={`rf-work-card ${index === 0 ? "rf-work-feature" : ""}`}>
+    <article data-rf-reveal="card" data-rf-delay={index === 2 ? "1" : "0"} data-project-tone={["olive", "violet", "ember"][index]} className={`rf-work-card ${index === 0 ? "rf-work-feature" : ""}`}>
       <div className="rf-work-visual">
         <div className="rf-work-index"><span>PROYECTO / {String(index + 1).padStart(2, "0")}</span><span>{index === 0 ? "DESTACADO" : "DESARROLLO WEB"}</span></div>
-        <div className="rf-work-image"><ProjectImage project={project} /></div>
+        <div className="rf-work-image"><div className="rf-work-chrome" aria-hidden="true"><span /><span /><span /></div><ProjectImage project={project} /></div>
         <div className="rf-work-index"><span>CAPTURA DE PRODUCTO</span><span>{project.timeToBuild}</span></div>
       </div>
       <div className="rf-work-info">
         <span className="rf-kicker">{index === 0 ? "01 / Comercio electrónico" : index === 1 ? "02 / Productividad e IA" : "03 / Experiencia web"}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <p className="text-sm">{project.problem}</p>
         <ul aria-label="Tecnologías" className="rf-work-tech">
           {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
         </ul>

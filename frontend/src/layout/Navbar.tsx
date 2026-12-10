@@ -20,7 +20,7 @@ export function Navbar(): JSX.Element {
   }, []);
 
   useEffect(() => {
-    const sections = ["about", "projects", "stack", "contact"];
+    const sections = ["projects", "about", "process", "stack", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -48,8 +48,8 @@ export function Navbar(): JSX.Element {
   }, [mobileMenuOpen]);
 
   const navItems: NavItem[] = [
-    { label: "Sobre mí", href: "#about" },
     { label: "Proyectos", href: "#projects" },
+    { label: "Sobre mí", href: "#about" },
     { label: "Tecnologías", href: "#stack" },
     { label: "Contacto", href: "#contact" },
   ];
@@ -87,6 +87,7 @@ export function Navbar(): JSX.Element {
                 <a
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive ? "location" : undefined}
                   className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-500 cursor-pointer ${
                     isActive
                       ? "text-[var(--text-primary)]"

@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("initial HTML exposes canonical metadata before scripts execute", async ({ browser }) => {
+test("initial HTML exposes canonical metadata before scripts execute", async ({ browser, request }) => {
+  const response = await request.get("/");
+  expect(response.ok()).toBeTruthy();
+  const html = await response.text();
+  // Playwright text locators intentionally skip noscript content; verify the server response directly.
+  expect(html).toMatch(/<noscript>[^]*Activa JavaScript[^]*<\/noscript>/i);
+  expect(html).toContain('href="https://github.com/RiverFlow96"');
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();
@@ -13,7 +19,8 @@ test("initial HTML exposes canonical metadata before scripts execute", async ({ 
     const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) || "{}");
     expect(data.alternateName).toBe("RiverFlow");
     expect(data["@type"]).toBe("Person");
-    await expect(page.getByText("Activa JavaScript", { exact: false })).toBeVisible();
+    await expect(page.locator("#root")).toBeEmpty();
+    await expect(page.locator("noscript")).toHaveText(/Activa JavaScript/);
   } finally {
     await context.close();
   }

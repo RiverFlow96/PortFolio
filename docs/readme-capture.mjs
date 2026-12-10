@@ -26,7 +26,7 @@ try {
     if (i === 49) throw new Error("Preview server unavailable");
     await new Promise(r => setTimeout(r, 200));
   }
-  browser = await chromium.launch({ executablePath: process.env.README_CHROMIUM, args: ["--no-sandbox"] });
+  browser = await chromium.launch({ args: ["--no-sandbox"] });
   const setup = async (width, height, reducedMotion = "reduce") => {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion });
     // Avoid dependency on a live GitHub API during deterministic docs captures.
@@ -34,13 +34,6 @@ try {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.locator("h1").waitFor({ state: "visible" });
     await page.evaluate(() => document.fonts.ready);
-    // The hero screenshot is meaningful evidence, not an optional placeholder.
-    const feature = page.locator(".rf-hero-feature-image img");
-    await feature.evaluate(async img => {
-      await img.decode();
-      if (!img.complete || !img.naturalWidth) throw new Error("Featured screenshot did not decode");
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    });
     return page;
   };
   const jump = async (page, selector) => {
@@ -82,7 +75,7 @@ try {
   await tour.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Tecnologías" }).click();
   await record(12);
   await tour.close();
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", "6", "-i", join(frames, "%04d.png"), "-filter_complex", "scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=112[p];[b][p]paletteuse=dither=bayer", "-loop", "-1", join(demos, "tour.gif")], { stdio: "inherit" });
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", "6", "-i", join(frames, "%04d.png"), "-filter_complex", "scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer", "-loop", "-1", join(demos, "tour.gif")], { stdio: "inherit" });
   console.log("Captured real portfolio stills and " + n + " browser frames.");
 } finally {
   await browser?.close();

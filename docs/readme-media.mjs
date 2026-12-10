@@ -3,6 +3,11 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 const root = "docs/assets/readme";
 const manifestPath = join(root, "media-manifest.json");
+const pkg=JSON.parse(await readFile("frontend/package.json","utf8"));
+for(const [name,major] of [["react",18],["vite",5],["tailwindcss",3],["typescript",5]]){
+ const declared=pkg.dependencies?.[name]||pkg.devDependencies?.[name]||"";
+ if(Number(declared.match(/\d+/)?.[0])!==major) throw Error("Technology diagram version requires review: "+name+" "+declared);
+}
 const required = ["screenshots/desktop.jpg","screenshots/projects.jpg","screenshots/mobile.jpg","screenshots/stack.jpg","screenshots/case-study.jpg","demos/tour.gif"];
 const git = (...args) => execFileSync("git",args,{encoding:"utf8"}).trim();
 const hashes = {};

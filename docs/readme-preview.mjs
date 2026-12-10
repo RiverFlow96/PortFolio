@@ -121,7 +121,7 @@ try{
    const page=await browser.newPage({viewport:{width,height:900},colorScheme:"dark",reducedMotion:motion,deviceScaleFactor:1});
    try{
     // Only the target picture, so motion starts on demand and stays visible.
-    const single=await browser.newPage();await single.setContent(markup);
+    const single=await browser.newPage();await single.route('https://**/*',r=>r.abort());await single.setContent(markup,{waitUntil:'domcontentloaded'});
     const html=await single.locator("picture").filter({has:single.locator(`img[src*="${stem}.svg"],img[src*="${stem}-en.svg"]`)}).first().evaluate(e=>e.outerHTML);
     await single.close();
     await routeLocal(page,root,html,"dark",lang);
@@ -157,6 +157,22 @@ try{
     }catch(e){report.live.push({url,lang,motion,result:"unverified",error:String(e)});}finally{await page.close();}
    }
   }
+ }
+ // Real before/after composites made from original full-page Chromium screenshots.
+ for(const lang of ["es","en"])for(const theme of themes)for(const width of [1440,390]){
+  const page=await browser.newPage({viewport:{width:width===1440?1280:820,height:900},deviceScaleFactor:1});
+  const names=["before","after"].map(v=>`${v}-${lang}-${theme}-${width}-no-preference.png`);
+  try{
+   await page.route("http://compare.local/**",async r=>{
+    const path=new URL(r.request().url()).pathname;
+    if(path==="/")return r.fulfill({contentType:"text/html",body:`<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:12px;background:#242321;color:#f5eee3;font:18px system-ui;display:flex;gap:12px;align-items:flex-start}section{flex:1;min-width:0}img{width:100%;display:block}h2{font-size:18px;margin:0 0 8px}</style>${names.map((n,i)=>`<section><h2>${i===0?"BEFORE / PR #6":"AFTER / BILINGUAL REFINEMENT"}</h2><img src="/${n}"></section>`).join("")}`});
+    const file=path.slice(1);if(!names.includes(file))return r.abort();
+    return r.fulfill({contentType:"image/png",body:await readFile(join(output,file))});
+   });
+   await page.goto("http://compare.local/",{waitUntil:"load"});
+   await page.locator("img").evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+   await page.screenshot({path:join(output,`comparison-${lang}-${theme}-${width}.png`),fullPage:true});
+  }finally{await page.close();}
  }
  const urls=[...urlSet].sort();
  for(let i=0;i<urls.length;i+=5)report.links.push(...await Promise.all(urls.slice(i,i+5).map(probe)));

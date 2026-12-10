@@ -64,13 +64,7 @@ Las imágenes se capturan con Chromium sobre el build real, sin recrear la inter
   <img src="docs/assets/readme/tech-flow.svg" alt="Flujo tecnológico: TypeScript, React, Tailwind CSS, Vite, Vitest, Playwright y Lighthouse" width="100%">
 </picture>
 
-| Capa | Stack del portafolio |
-| --- | --- |
-| Interfaz | React 18, React Router 6, Tailwind CSS 3 |
-| Lenguaje y construcción | TypeScript, Vite 5, PostCSS |
-| Iconografía | Lucide React, React Icons |
-| Calidad | Vitest, Testing Library, Playwright, Lighthouse |
-| Entrega | GitHub Actions, Render, GitHub Pages |
+**Herramientas complementarias:** React Router 6, PostCSS, Lucide React, React Icons y Testing Library. La entrega utiliza GitHub Actions, Render y GitHub Pages.
 
 Python, Django, PostgreSQL, Java y automatización con IA aparecen en los **proyectos del autor**, no como dependencias de esta SPA.
 

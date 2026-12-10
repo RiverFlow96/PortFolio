@@ -9,12 +9,12 @@ import { Contact } from "../sections/Contact";
 
 export function HomePage() {
   return (
-    <div className="bg-[#0a0a0f] min-h-screen text-white">
+    <div className="rf-site min-h-screen">
       <Navbar />
       <main>
         <Hero />
-        <About />
         <Projects />
+        <About />
         <HowIWork />
         <TechStack />
         <Contact />

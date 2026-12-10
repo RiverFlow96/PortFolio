@@ -100,13 +100,13 @@ export function Contact(): JSX.Element {
       </div>
 
       <div className="container-main relative z-10">
-        <div className="rf-section-heading">
+        <div className="rf-section-heading" data-rf-reveal="heading">
           <div><span className="rf-kicker">05 / CONTACTO</span><h2 id="contact-heading">¿Hablamos<span className="rf-accent">?</span></h2></div>
           <p>Estoy abierto a oportunidades de desarrollo, colaboraciones y proyectos. Cuéntame qué quieres construir.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          <div className="space-y-8">
+          <div className="space-y-8" data-rf-reveal="card">
             <h3 className="text-xl font-semibold text-[var(--text-primary)]">
               Conectemos
             </h3>
@@ -158,7 +158,7 @@ export function Contact(): JSX.Element {
             </div>
           </div>
 
-          <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-5 sm:p-8">
+          <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-5 sm:p-8" data-rf-reveal="card" data-rf-delay="1">
             <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-6">
               Envía un mensaje
             </h3>

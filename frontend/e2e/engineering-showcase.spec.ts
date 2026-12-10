@@ -14,8 +14,11 @@ test("engineering lab presents verified public repositories on narrow screens", 
 test("keyboard navigation skips to main content and restores focus after case study", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Saltar al contenido" });
+  // DOMContentLoaded can precede React committing the initial tree.
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(skip).toBeAttached();
+  await page.keyboard.press("Tab");
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();

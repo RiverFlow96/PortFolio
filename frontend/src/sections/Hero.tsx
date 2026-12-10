@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import portfolioData from "../data/portfolio.json";
 
 // Projected curves give the identity an asymmetric, folded silhouette.
@@ -11,6 +11,24 @@ const flowPath = (i: number) =>
 export function Hero(): JSX.Element {
   const { profile, cta, social, projects } = portfolioData;
   const featured = projects[0];
+  const signature = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const art = signature.current;
+    if (!art) return;
+    const start = () => { art.dataset.rfMotion = "ready"; };
+    if (!("IntersectionObserver" in window)) {
+      start();
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting || entry.intersectionRatio < .28) return;
+      start();
+      observer.disconnect();
+    }, { threshold: .28 });
+    observer.observe(art);
+    return () => observer.disconnect();
+  }, []);
   const moveFlow = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -41,35 +59,42 @@ export function Hero(): JSX.Element {
               <a className="rf-button" href={cta.secondary.href}>{cta.secondary.text}<ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="rf-hero-art rf-hero-art-project" onPointerMove={moveFlow} onPointerLeave={resetFlow}>
-            <div className="rf-flow-light" aria-hidden="true" />
-            <svg className="rf-flow" aria-hidden="true" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="rf-flow-color" x1="0%" y1="90%" x2="100%" y2="5%">
-                  <stop stopColor="#6c3b37" stopOpacity=".3" />
-                  <stop offset=".48" stopColor="#ff6c59" />
-                  <stop offset=".74" stopColor="#ffd0ad" />
-                  <stop offset="1" stopColor="#e86756" stopOpacity=".26" />
-                </linearGradient>
-                <radialGradient id="rf-flow-halo">
-                  <stop stopColor="#a94435" stopOpacity=".48" />
-                  <stop offset="1" stopColor="#673531" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <ellipse cx="266" cy="250" rx="240" ry="210" fill="url(#rf-flow-halo)" />
-              <path d="M36 260H444M240 78V442" stroke="#f5e8db" strokeOpacity=".10" />
-              {Array.from({ length: 26 }, (_, i) => (
-                <path key={i} d={flowPath(i)} stroke="url(#rf-flow-color)" strokeWidth={i % 5 === 0 ? "1.55" : ".75"} opacity={0.3 + i / 50} />
-              ))}
-              {[6, 13, 20].map((line, index) => (
-                <path key={line} d={flowPath(line)} pathLength="100" className="rf-flow-signal" style={{ animationDelay: `${index * 160}ms` }} />
-              ))}
-            </svg>
+          <div className="rf-hero-showcase">
+            <div
+              ref={signature}
+              className="rf-hero-art rf-hero-signature"
+              onPointerMove={moveFlow}
+              onPointerLeave={resetFlow}
+              aria-hidden="true"
+            >
+              <div className="rf-flow-light" aria-hidden="true" />
+              <svg className="rf-flow" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="rf-flow-color" x1="0%" y1="90%" x2="100%" y2="5%">
+                    <stop stopColor="#6c3b37" stopOpacity=".3" />
+                    <stop offset=".48" stopColor="#ff6c59" />
+                    <stop offset=".74" stopColor="#ffd0ad" />
+                    <stop offset="1" stopColor="#e86756" stopOpacity=".26" />
+                  </linearGradient>
+                  <radialGradient id="rf-flow-halo">
+                    <stop stopColor="#a94435" stopOpacity=".48" />
+                    <stop offset="1" stopColor="#673531" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="266" cy="250" rx="240" ry="210" fill="url(#rf-flow-halo)" />
+                <path d="M36 260H444M240 78V442" stroke="#f5e8db" strokeOpacity=".10" />
+                {Array.from({ length: 26 }, (_, i) => (
+                  <path key={i} d={flowPath(i)} stroke="url(#rf-flow-color)" strokeWidth={i % 5 === 0 ? "1.55" : ".75"} opacity={0.3 + i / 50} />
+                ))}
+                {[6, 13, 20].map((line, index) => (
+                  <path key={line} d={flowPath(line)} pathLength="100" className="rf-flow-signal" style={{ animationDelay: `${index * 160}ms` }} />
+                ))}
+              </svg>
+              <div className="rf-art-label"><span>FIG. 01 / FLOW FIELD</span><span>RIVERFLOW</span></div>
+              <div className="rf-art-word"><span className="rf-signature-type">RF<b>.</b></span></div>
+              <div className="rf-art-bottom"><span>DISEÑO · INGENIERÍA</span><span>ENTRADA → SALIDA</span></div>
+            </div>
             <figure className="rf-hero-feature">
-              <div className="rf-hero-feature-top">
-                <span>01 / Proyecto destacado</span>
-                <span className="rf-hero-feature-mark" aria-hidden="true">RF<span>.</span></span>
-              </div>
               <div className="rf-hero-feature-image">
                 <img
                   src={`${import.meta.env.BASE_URL}${featured.image}`}
@@ -80,10 +105,10 @@ export function Hero(): JSX.Element {
                 />
               </div>
               <figcaption>
+                <span className="rf-hero-feature-eyebrow">Proyecto destacado</span>
                 <a href="#featured-project" aria-label={`Ver ${featured.title} en Proyectos`}>
                   {featured.title}<ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-                <span>Comercio electrónico</span>
               </figcaption>
             </figure>
           </div>

@@ -234,7 +234,29 @@
         "Gestión de productos",
         "Carrito de compra",
         "Gestión de pedidos"
-      ]
+      ],
+      "caseStudy": {
+        "layers": [
+          {
+            "name": "Interfaz",
+            "detail": "React · flujos de compra y venta"
+          },
+          {
+            "name": "API",
+            "detail": "Django REST Framework · autenticación JWT"
+          },
+          {
+            "name": "Dominio",
+            "detail": "Usuarios, categorías y productos"
+          }
+        ],
+        "decisions": [
+          "Separar los flujos de proveedores y compradores según su rol.",
+          "Organizar el backend en aplicaciones Django para usuarios, categorías y productos.",
+          "Mantener la interfaz y la API en directorios independientes."
+        ],
+        "evidence": "https://github.com/RiverFlow96/FreeMarket/tree/development"
+      }
     },
     {
       "title": "Task Manager Pro",
@@ -258,7 +280,29 @@
         "API REST",
         "Creación y edición de tareas",
         "Prioridades"
-      ]
+      ],
+      "caseStudy": {
+        "layers": [
+          {
+            "name": "Interfaz",
+            "detail": "React · Zustand · Zod"
+          },
+          {
+            "name": "API",
+            "detail": "Django REST · JWT · drf-spectacular"
+          },
+          {
+            "name": "Asistente",
+            "detail": "OpenRouter / LLM · sugerencias de tareas"
+          }
+        ],
+        "decisions": [
+          "Utilizar grupos de tareas y estado global para organizar la experiencia.",
+          "Validar formularios mediante esquemas Zod y proteger las rutas autenticadas.",
+          "Separar las aplicaciones de cuentas, tareas y asistente; documentar la API con Swagger y ReDoc."
+        ],
+        "evidence": "https://github.com/RiverFlow96/FullStack-TodoList/blob/main/README.md"
+      }
     },
     {
       "title": "Sitio web para restaurante",
@@ -282,7 +326,28 @@
         "Reservas de mesa",
         "Carta del restaurante",
         "Formulario de contacto"
-      ]
+      ],
+      "caseStudy": {
+        "layers": [
+          {
+            "name": "Interfaz",
+            "detail": "React · menú y ubicación"
+          },
+          {
+            "name": "Interacción",
+            "detail": "Formulario de reservas"
+          },
+          {
+            "name": "Backend",
+            "detail": "Django · gestión de reservas"
+          }
+        ],
+        "decisions": [
+          "Reunir menú, ubicación y reservas en una experiencia adaptada a móviles.",
+          "Separar la presentación del sitio de la gestión de reservas."
+        ],
+        "evidence": "https://github.com/RiverFlow96/Restaurant-Page"
+      }
     }
   ],
   "openSource": [

@@ -385,3 +385,29 @@
 .rf-skip { position: fixed; top: 1rem; left: 1rem; z-index: 10001; transform: translateY(-200%); padding: .85rem 1.2rem; background: var(--accent); color: #15100e; font-weight: 600; }
 .rf-skip:focus { transform: translateY(0); }
 @media (max-width: 760px) { .rf-lab-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Interaction system: progressive enhancement, no scroll hijacking. */
+.rf-reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 110; pointer-events: none; background: var(--accent); transform-origin: left; transform: scaleX(var(--rf-progress, 0)); }
+.rf-hero-art { --rf-pointer-x: 50%; --rf-pointer-y: 50%; --rf-tilt-x: 0deg; --rf-tilt-y: 0deg; }
+.rf-flow-light { position: absolute; inset: 0; pointer-events: none; opacity: .6; background: radial-gradient(circle at var(--rf-pointer-x) var(--rf-pointer-y), #ff62582a, transparent 43%); }
+.rf-art-word { transition: transform .45s var(--spring-snappy); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rf-hero-art:hover .rf-flow { transform: perspective(600px) rotateX(var(--rf-tilt-x)) rotateY(var(--rf-tilt-y)) scale(1.06); }
+  .rf-hero-art:hover .rf-art-word { transform: perspective(600px) rotateX(var(--rf-tilt-x)) rotateY(var(--rf-tilt-y)); }
+  .rf-button svg, .rf-work-case svg { transition: transform .2s var(--spring-snappy); }
+  .rf-button:hover svg, .rf-work-case:hover svg { transform: translate(2px, -2px); }
+  .rf-case-dialog[open] { animation: rf-case-in .28s var(--spring-snappy); }
+  @keyframes rf-case-in { from { opacity: .5; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+}
+.rf-case-dialog { border-radius: .5rem; overscroll-behavior: contain; }
+.rf-case-preview { background: #111110; border-bottom: 1px solid var(--border); }
+.rf-case-preview img { object-fit: contain; }
+.rf-case-section { border-top: 1px solid var(--border); padding-top: 1.25rem; display: grid; gap: .8rem; }
+.rf-case-layers { display: grid; gap: 1px; border: 1px solid var(--border); background: var(--border); }
+.rf-case-layers li { display: flex; align-items: start; gap: .8rem; background: var(--bg-tertiary); padding: 1rem; }
+.rf-case-layers li > span { color: var(--accent); padding-top: .2rem; }
+.rf-case-layers strong { font-weight: 600; color: var(--text-primary); }
+.rf-case-layers p { margin-top: .2rem; color: var(--text-secondary); font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) {
+  .rf-flow, .rf-art-word, .rf-case-dialog { transform: none !important; animation: none !important; }
+}

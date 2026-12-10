@@ -1,8 +1,22 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import type { PointerEvent } from "react";
 import portfolioData from "../data/portfolio.json";
 
 export function Hero(): JSX.Element {
   const { profile, cta, social } = portfolioData;
+  const moveFlow = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+    event.currentTarget.style.setProperty("--rf-pointer-x", `${x * 100}%`);
+    event.currentTarget.style.setProperty("--rf-pointer-y", `${y * 100}%`);
+    event.currentTarget.style.setProperty("--rf-tilt-x", `${(y - .5) * -7}deg`);
+    event.currentTarget.style.setProperty("--rf-tilt-y", `${(x - .5) * 7}deg`);
+  };
+  const resetFlow = (event: PointerEvent<HTMLDivElement>) => {
+    ["--rf-pointer-x", "--rf-pointer-y", "--rf-tilt-x", "--rf-tilt-y"].forEach(property => event.currentTarget.style.removeProperty(property));
+  };
   return (
     <section className="rf-hero scroll-offset" aria-label="Sección de presentación">
       <div className="container-main rf-hero-inner">
@@ -20,7 +34,8 @@ export function Hero(): JSX.Element {
               <a className="rf-button" href={cta.secondary.href}>{cta.secondary.text}<ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="rf-hero-art" aria-hidden="true">
+          <div className="rf-hero-art" aria-hidden="true" onPointerMove={moveFlow} onPointerLeave={resetFlow}>
+            <div className="rf-flow-light" />
             <svg className="rf-flow" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="rf-flow-color" x1="0" y1="0" x2="1" y2="1">
@@ -38,7 +53,7 @@ export function Hero(): JSX.Element {
             </svg>
             <div className="rf-art-label"><span>FIG. 01 / FLOW FIELD</span><span>INPUT → OUTPUT</span></div>
             <div className="rf-art-word">RF<span>.</span></div>
-            <div className="rf-art-bottom"><span>DESIGN<br />ENGINEERING</span><span>01 — 03</span></div>
+            <div className="rf-art-bottom"><span>DESIGN<br />ENGINEERING</span><span>RF / SYSTEM 01</span></div>
           </div>
         </div>
         <div className="rf-hero-bottom">

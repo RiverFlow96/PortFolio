@@ -104,34 +104,25 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   );
 }
 
-function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] transition-colors hover:border-[var(--border-hover)]">
-      <div className="aspect-video overflow-hidden rounded-t-2xl">
-        <ProjectImage project={project} />
+    <article className={`rf-work-card ${index === 0 ? "rf-work-feature" : ""}`}>
+      <div className="rf-work-visual">
+        <div className="rf-work-index"><span>PROYECTO / {String(index + 1).padStart(2, "0")}</span><span>{index === 0 ? "DESTACADO" : "DESARROLLO WEB"}</span></div>
+        <div className="rf-work-image"><ProjectImage project={project} /></div>
+        <div className="rf-work-index"><span>CAPTURA DE PRODUCTO</span><span>{project.timeToBuild}</span></div>
       </div>
-
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <h3 className="text-lg font-semibold text-[var(--text-primary)]">{project.title}</h3>
-        <p className="text-sm leading-relaxed text-[var(--text-muted)]">{project.description}</p>
-        <ul aria-label="Tecnologías" className="flex flex-wrap gap-2">
-          {project.tech.map((tech) => (
-            <li key={tech} className="rounded-lg border border-[var(--border)] bg-[var(--bg-tertiary)] px-2.5 py-1 text-xs text-[var(--text-secondary)]">{tech}</li>
-          ))}
+      <div className="rf-work-info">
+        <span className="rf-kicker">{index === 0 ? "01 / Comercio electrónico" : index === 1 ? "02 / Productividad e IA" : "03 / Experiencia web"}</span>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <p className="text-sm">{project.problem}</p>
+        <ul aria-label="Tecnologías" className="rf-work-tech">
+          {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
         </ul>
-
-        <div className="mt-auto border-t border-[var(--border)] pt-2">
+        <div className="rf-work-actions">
           <ProjectLinks project={project} />
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            aria-label={`Ver caso de estudio de ${project.title}`}
-            onClick={(event) => {
-              event.currentTarget.focus();
-              onOpen();
-            }}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4 hover:decoration-2"
-          >
+          <button type="button" aria-haspopup="dialog" aria-label={`Ver caso de estudio de ${project.title}`} onClick={(event) => { event.currentTarget.focus(); onOpen(); }} className="rf-work-case cursor-pointer">
             Ver caso de estudio <ArrowUpRight size={16} aria-hidden="true" />
           </button>
         </div>
@@ -142,37 +133,22 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 
 export function Projects(): JSX.Element {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
   return (
-    <section id="projects" className="section-padding-lg scroll-offset relative" aria-labelledby="projects-heading">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute bottom-0 right-1/4 h-[600px] w-[600px] bg-[radial-gradient(circle_at_center,_var(--accent-subtle)_0%,_transparent_70%)]" />
-      </div>
-
-      <div className="container-main relative z-10">
-        <h2 id="projects-heading" className="mb-10 text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-          Proyectos
-        </h2>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {portfolioData.projects.map((project) => (
-            <ProjectCard key={project.title} project={project} onOpen={() => setSelectedProject(project)} />
+    <section id="projects" className="section-padding-lg scroll-offset" aria-labelledby="projects-heading">
+      <div className="container-main">
+        <div className="rf-section-heading">
+          <div><span className="rf-kicker">01 / TRABAJO SELECCIONADO</span><h2 id="projects-heading">Proyectos<span className="rf-accent">.</span></h2></div>
+          <p>Productos reales, problemas concretos y decisiones de ingeniería. Explora las demos, el código y la historia detrás de cada proyecto.</p>
+        </div>
+        <div className="rf-work-grid">
+          {portfolioData.projects.map((project, index) => (
+            <ProjectCard key={project.title} project={project} index={index} onOpen={() => setSelectedProject(project)} />
           ))}
         </div>
-
-        <div className="mt-12 text-center">
-          <a
-            href={`https://github.com/${portfolioData.config.githubUsername}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-          >
-            Ver más en GitHub
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+        <div className="mt-8 flex justify-end">
+          <a href={`https://github.com/${portfolioData.config.githubUsername}`} target="_blank" rel="noopener noreferrer" className="rf-button">Ver más en GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </div>
-
       {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
     </section>
   );

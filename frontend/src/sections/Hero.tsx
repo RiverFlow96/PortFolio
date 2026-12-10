@@ -1,181 +1,54 @@
-import { useEffect, useState, useRef } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import portfolioData from "../data/portfolio.json";
-import { useMergedProfile, useCTA } from "../data/usePortfolio";
 
 export function Hero(): JSX.Element {
-  const profile = useMergedProfile();
-  const cta = useCTA();
-  const featuredProject = portfolioData.projects[0];
-  const [text, setText] = useState("");
-  const [isTypingComplete, setIsTypingComplete] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    setIsLoaded(true);
-    let index = 0;
-    const fullText = profile.tagline;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setText(fullText);
-      setIsTypingComplete(true);
-      return;
-    }
-    const interval = setInterval(() => {
-      if (index <= fullText.length) {
-        setText(fullText.slice(0, index));
-        index++;
-      } else {
-        clearInterval(interval);
-        setIsTypingComplete(true);
-      }
-    }, 50);
-    return () => clearInterval(interval);
-  }, [profile.tagline]);
-
-  const scrollToNext = (): void => {
-    document.getElementById("about")?.scrollIntoView();
-  };
-
+  const { profile, cta, social } = portfolioData;
   return (
-    <section
-      ref={sectionRef}
-      className="min-h-[100dvh] pt-24 pb-16 flex items-center justify-center relative overflow-hidden"
-      aria-label="Sección de presentación"
-    >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,_var(--accent-dim)_0%,_transparent_70%)] opacity-60" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,_var(--accent-dim)_0%,_transparent_70%)] opacity-40" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] bg-[radial-gradient(circle_at_center,_var(--accent-subtle)_0%,_transparent_50%)] animate-float" />
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6 relative z-10">
-        <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-16 items-center">
-          <div className="space-y-8">
-            <div
-              className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[var(--accent-dim)] border border-[var(--border-hover)] transition-all duration-700 ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
-              role="status"
-            >
-              <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-              <span className="text-sm text-[var(--accent)] font-medium tracking-tight">
-                {profile.title}
-              </span>
-            </div>
-
-            <div
-              className={`space-y-4 transition-all duration-700 delay-150 ${isLoaded ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"}`}
-            >
-              <p className="text-sm font-medium text-[var(--text-muted)] uppercase tracking-widest">
-                Hola, soy
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-[var(--text-primary)] tracking-tight leading-[1.1]">
-                <span className="block">{profile.name}</span>
-                <span className="text-gradient block mt-2">
-                  {profile.displayName}
-                </span>
-              </h1>
-            </div>
-
-            <div
-              className={`transition-all duration-700 delay-300 ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-            >
-              <p className="text-xl sm:text-2xl text-[var(--text-secondary)] font-light min-h-[2.5rem]">
-                {text}
-                <span
-                  className={`inline-block w-[2px] h-6 bg-[var(--accent)] ml-1 align-middle ${isTypingComplete ? "animate-blink" : ""}`}
-                  aria-hidden="true"
-                />
-              </p>
-            </div>
-
-            <p
-              className={`text-base text-[var(--text-muted)] leading-relaxed max-w-lg transition-all duration-700 delay-450 ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-            >
-              {profile.bio[0]}
-            </p>
-
-            <div
-              className={`flex flex-col sm:flex-row gap-4 transition-all duration-700 delay-550 ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-            >
-              <a
-                href={cta.primary.href}
-                className="group cursor-pointer inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[var(--accent)] text-[var(--text-primary)] font-semibold rounded-full transition-all duration-500 hover:bg-[var(--accent-hover)] hover:shadow-xl hover:shadow-[var(--accent-dim)] active:scale-[0.98]"
-              >
-                {cta.primary.text}
-                <svg
-                  className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
-              </a>
-              <a
-                href={cta.secondary.href}
-                className="group cursor-pointer inline-flex items-center justify-center gap-2.5 px-8 py-4 border border-[var(--border)] text-[var(--text-primary)] font-semibold rounded-full transition-all duration-500 hover:border-[var(--accent)] hover:bg-[var(--accent-subtle)] active:scale-[0.98]"
-              >
-                {cta.secondary.text}
-                <svg
-                  className="w-4 h-4 opacity-60"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M7 17l10-10m0 0v6m0-6h-6"
-                  />
-                </svg>
-              </a>
+    <section className="rf-hero scroll-offset" aria-label="Sección de presentación">
+      <div className="container-main rf-hero-inner">
+        <div className="rf-hero-top">
+          <span className="rf-kicker">RF / PORTAFOLIO DIGITAL</span>
+          <span className="rf-kicker"><i className="rf-status-dot" aria-hidden="true" /> {profile.status}</span>
+        </div>
+        <div className="rf-hero-grid">
+          <div className="rf-hero-content">
+            <p className="rf-kicker rf-eyebrow">Yordany Almeda Riveron · Full stack</p>
+            <h1 className="rf-display">Construyo<br />software<span className="rf-accent">.</span><br /><span className="rf-outline">Con propósito.</span></h1>
+            <p className="rf-intro">Soy <strong>RiverFlow</strong>, desarrollador full stack. Creo aplicaciones web, APIs y automatizaciones con IA, desde la arquitectura hasta la interfaz.</p>
+            <div className="rf-actions">
+              <a className="rf-button rf-button-primary" href={cta.primary.href}>{cta.primary.text}<ArrowDown size={17} aria-hidden="true" /></a>
+              <a className="rf-button" href={cta.secondary.href}>{cta.secondary.text}<ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-
-          <div
-            className={`hidden md:flex justify-end transition-all duration-1000 delay-300 ${isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-[var(--accent)] blur-[100px] opacity-20 rounded-full" />
-              <div className="relative w-[min(34vw,480px)] aspect-[1.7/1] rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--bg-secondary)]">
-                <img
-                  src={`${import.meta.env.BASE_URL}${featuredProject.image}`}
-                  alt={`Captura de ${featuredProject.title}`}
-                  className="w-full h-full object-contain object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent" />
-              </div>
-              <div
-                className="absolute -bottom-6 -right-6 glass rounded-2xl px-5 py-3 animate-float"
-                style={{ animationDelay: "0.5s" }}
-              >
-                <p className="text-xs text-[var(--text-muted)]">Proyecto destacado</p>
-                <p className="text-sm font-semibold text-[var(--text-primary)]">
-                  {featuredProject.title}
-                </p>
-              </div>
-            </div>
+          <div className="rf-hero-art" aria-hidden="true">
+            <svg className="rf-flow" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="rf-flow-color" x1="0" y1="0" x2="1" y2="1">
+                  <stop stopColor="#fbf6eb" stopOpacity=".13" />
+                  <stop offset=".48" stopColor="#ff5449" />
+                  <stop offset="1" stopColor="#fbf6eb" stopOpacity=".24" />
+                </linearGradient>
+              </defs>
+              {Array.from({ length: 24 }, (_, i) => (
+                <path key={i} d={`M -45 ${35 + i * 10} C 155 ${-90 + i * 15}, 395 ${95 + i * 8}, 224 ${245 + i * 4} S 125 ${440 + i * 5}, 540 ${400 + i * 7}`} stroke="url(#rf-flow-color)" strokeWidth=".8" opacity={0.4 + i / 48} />
+              ))}
+              <circle cx="240" cy="260" r="165" stroke="#f5e8db" strokeOpacity=".12" strokeDasharray="2 8" />
+              <circle cx="240" cy="260" r="108" stroke="#f5e8db" strokeOpacity=".09" />
+              <path d="M240 72V448M52 260H428" stroke="#f5e8db" strokeOpacity=".09" />
+            </svg>
+            <div className="rf-art-label"><span>FIG. 01 / FLOW FIELD</span><span>INPUT → OUTPUT</span></div>
+            <div className="rf-art-word">RF<span>.</span></div>
+            <div className="rf-art-bottom"><span>DESIGN<br />ENGINEERING</span><span>01 — 03</span></div>
           </div>
         </div>
+        <div className="rf-hero-bottom">
+          <span className="rf-kicker">REACT / TYPESCRIPT / PYTHON / DJANGO</span>
+          <div className="rf-social">{social.filter(item => item.icon !== "facebook").map(item => (
+            <a href={item.href} key={item.label} target={item.icon === "mail" ? undefined : "_blank"} rel={item.icon === "mail" ? undefined : "noopener noreferrer"}>{item.label}<ArrowUpRight size={12} aria-hidden="true" /></a>
+          ))}</div>
+        </div>
+        <a href="#projects" className="rf-scroll" aria-label="Desplazarse a la sección Proyectos">Explorar trabajo <ArrowDown size={14} aria-hidden="true" /></a>
       </div>
-
-      <button
-        onClick={scrollToNext}
-        className="cursor-pointer absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-[var(--text-muted)] hover:text-[var(--accent)] transition-all duration-500 animate-fade-in delay-1000"
-        aria-label="Desplazarse a la sección Sobre mí"
-      >
-        <span className="text-xs uppercase tracking-[0.2em]">Desliza para explorar</span>
-        <svg className="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="m6 9 6 6 6-6" />
-        </svg>
-      </button>
     </section>
   );
 }

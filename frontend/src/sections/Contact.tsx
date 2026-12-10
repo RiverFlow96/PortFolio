@@ -100,24 +100,10 @@ export function Contact(): JSX.Element {
       </div>
 
       <div className="container-main relative z-10">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="text-[var(--accent)] font-mono text-lg">#</span>
-          <span className="text-[var(--text-muted)] font-mono text-sm tracking-wider">
-            contact
-          </span>
+        <div className="rf-section-heading">
+          <div><span className="rf-kicker">05 / CONTACTO</span><h2 id="contact-heading">¿Hablamos<span className="rf-accent">?</span></h2></div>
+          <p>Estoy abierto a oportunidades de desarrollo, colaboraciones y proyectos. Cuéntame qué quieres construir.</p>
         </div>
-
-        <h2
-          id="contact-heading"
-          className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-6 tracking-tight"
-        >
-          ¿Habl<span className="text-gradient">amos</span>?
-        </h2>
-
-        <p className="text-[var(--text-secondary)] mb-16 max-w-xl text-lg">
-          Estoy abierto a nuevas oportunidades, colaboraciones y proyectos
-          desafiantes. Escríbeme.
-        </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           <div className="space-y-8">
@@ -172,7 +158,7 @@ export function Contact(): JSX.Element {
             </div>
           </div>
 
-          <div className="glass rounded-3xl p-5 sm:p-8 hover:border-[var(--border-hover)] transition-all duration-500">
+          <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-5 sm:p-8">
             <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-6">
               Envía un mensaje
             </h3>
@@ -181,7 +167,7 @@ export function Contact(): JSX.Element {
             </p>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label htmlFor="contact-name" className="sr-only">Tu nombre</label>
+                <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--text-secondary)]">Tu nombre</label>
                 <input
                   type="text"
                   id="contact-name"
@@ -199,7 +185,7 @@ export function Contact(): JSX.Element {
                 )}
               </div>
               <div className="space-y-2">
-                <label htmlFor="contact-email" className="sr-only">Tu correo electrónico</label>
+                <label htmlFor="contact-email" className="block text-sm font-medium text-[var(--text-secondary)]">Tu correo electrónico</label>
                 <input
                   type="email"
                   id="contact-email"
@@ -217,7 +203,7 @@ export function Contact(): JSX.Element {
                 )}
               </div>
               <div className="space-y-2">
-                <label htmlFor="contact-message" className="sr-only">Tu mensaje</label>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-[var(--text-secondary)]">Tu mensaje</label>
                 <textarea
                   id="contact-message"
                   aria-invalid={!!errors.message}

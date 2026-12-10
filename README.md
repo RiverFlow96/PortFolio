@@ -14,7 +14,7 @@
 
 <p align="center"><a href="https://portfolio-p6iv.onrender.com/"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Captura real de la página de inicio de RiverFlow en escritorio" width="100%"></a></p>
 
-**Diseño editorial. Ingeniería visible.** La interfaz combina tipografía Geist, carbón y coral, un campo SVG reactivo al puntero y una composición centrada en el trabajo seleccionado.
+**Diseño editorial. Ingeniería visible.** La interfaz combina tipografía Geist, carbón y coral, un campo SVG reactivo al puntero que enmarca un proyecto real.
 
 <p align="center"><img src="docs/assets/readme/screenshots/projects.jpg" alt="Captura real de la galería de proyectos destacados" width="100%"></p>
 

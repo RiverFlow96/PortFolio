@@ -72,3 +72,16 @@ test("editorial signal respects reduced motion and sticky navigation remains opa
   await page.evaluate(() => scrollTo(0, 100));
   await expect(navigation).toHaveCSS("background-color", "rgb(21, 19, 17)");
 });
+
+test("the hero presents a real featured project on mobile without hiding the primary action", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const hero = page.getByRole("region", { name: "Sección de presentación" });
+  await expect(hero.getByRole("link", { name: "Ver proyectos", exact: true })).toBeInViewport();
+  const image = hero.getByRole("img", { name: "Vista de la interfaz real de FreeMarket" });
+  await expect(image).toHaveJSProperty("naturalWidth", 1905);
+  await expect(image).toBeInViewport();
+  await hero.getByRole("link", { name: "Ver FreeMarket en Proyectos" }).click();
+  await expect(page.getByRole("heading", { name: "Proyectos." })).toBeInViewport();
+});

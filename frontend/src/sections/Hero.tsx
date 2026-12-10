@@ -9,7 +9,8 @@ const flowPath = (i: number) =>
   C ${260 + i} ${355 - i * 2}, 416 ${169 + i}, 530 ${84 + i * 5}`;
 
 export function Hero(): JSX.Element {
-  const { profile, cta, social } = portfolioData;
+  const { profile, cta, social, projects } = portfolioData;
+  const featured = projects[0];
   const moveFlow = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -40,9 +41,9 @@ export function Hero(): JSX.Element {
               <a className="rf-button" href={cta.secondary.href}>{cta.secondary.text}<ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="rf-hero-art" aria-hidden="true" onPointerMove={moveFlow} onPointerLeave={resetFlow}>
-            <div className="rf-flow-light" />
-            <svg className="rf-flow" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
+          <div className="rf-hero-art rf-hero-art-project" onPointerMove={moveFlow} onPointerLeave={resetFlow}>
+            <div className="rf-flow-light" aria-hidden="true" />
+            <svg className="rf-flow" aria-hidden="true" viewBox="0 0 480 520" fill="none" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="rf-flow-color" x1="0%" y1="90%" x2="100%" y2="5%">
                   <stop stopColor="#6c3b37" stopOpacity=".3" />
@@ -64,9 +65,27 @@ export function Hero(): JSX.Element {
                 <path key={line} d={flowPath(line)} pathLength="100" className="rf-flow-signal" style={{ animationDelay: `${index * 160}ms` }} />
               ))}
             </svg>
-            <div className="rf-art-label"><span>01 / RIVERFLOW STUDIO</span><span>CAMPO DE FLUJO</span></div>
-            <div className="rf-art-word">RF<span>.</span></div>
-            <div className="rf-art-bottom"><span>DISEÑO<br />INGENIERÍA</span><span>RIVERFLOW / RF</span></div>
+            <figure className="rf-hero-feature">
+              <div className="rf-hero-feature-top">
+                <span>01 / Proyecto destacado</span>
+                <span className="rf-hero-feature-mark" aria-hidden="true">RF<span>.</span></span>
+              </div>
+              <div className="rf-hero-feature-image">
+                <img
+                  src={`${import.meta.env.BASE_URL}${featured.image}`}
+                  width={1905}
+                  height={919}
+                  alt={`Vista de la interfaz real de ${featured.title}`}
+                  fetchPriority="high"
+                />
+              </div>
+              <figcaption>
+                <a href="#projects" aria-label={`Ver ${featured.title} en Proyectos`}>
+                  {featured.title}<ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <span>Comercio electrónico</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div className="rf-hero-bottom">

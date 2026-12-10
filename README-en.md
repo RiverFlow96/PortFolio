@@ -14,7 +14,7 @@
 
 <p align="center"><a href="https://portfolio-p6iv.onrender.com/"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Real desktop screenshot of the RiverFlow home page" width="100%"></a></p>
 
-**Editorial design. Visible engineering.** Geist typography, a charcoal and coral palette, and a responsive SVG Flow Field frame the selected work.
+**Editorial design. Visible engineering.** Geist typography, a charcoal and coral palette, and a responsive SVG Flow Field frame a real project in the hero.
 
 <p align="center"><img src="docs/assets/readme/screenshots/projects.jpg" alt="Real screenshot of the selected-work gallery" width="100%"></p>
 

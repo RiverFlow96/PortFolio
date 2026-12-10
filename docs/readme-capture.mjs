@@ -34,6 +34,13 @@ try {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.locator("h1").waitFor({ state: "visible" });
     await page.evaluate(() => document.fonts.ready);
+    // The hero screenshot is meaningful evidence, not an optional placeholder.
+    const feature = page.locator(".rf-hero-feature-image img");
+    await feature.evaluate(async img => {
+      await img.decode();
+      if (!img.complete || !img.naturalWidth) throw new Error("Featured screenshot did not decode");
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
     return page;
   };
   const jump = async (page, selector) => {

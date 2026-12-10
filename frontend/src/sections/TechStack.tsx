@@ -9,13 +9,13 @@ export function TechStack(): JSX.Element {
   return (
     <section id="stack" className="section-padding-lg scroll-offset" aria-labelledby="stack-heading">
       <div className="container-main">
-        <div className="rf-section-heading">
+        <div className="rf-section-heading" data-rf-reveal="heading">
           <div><span className="rf-kicker">04 / CAJA DE HERRAMIENTAS</span><h2 id="stack-heading">Tecnologías<span className="rf-accent">.</span></h2></div>
           <p>Herramientas que utilizo en mis proyectos, organizadas por responsabilidad técnica.</p>
         </div>
         <div className="grid gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-3">
           {groups.map((group, index) => (
-            <div key={group.label} className="bg-[var(--bg-secondary)] p-6 sm:p-8">
+            <div key={group.label} data-rf-reveal="card" data-rf-delay={index} className="bg-[var(--bg-secondary)] p-6 sm:p-8">
               <p className="rf-kicker text-[var(--accent)]">0{index + 1} / STACK</p>
               <h3 className="mt-4 text-2xl font-semibold tracking-tight">{group.label}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{group.description}</p>

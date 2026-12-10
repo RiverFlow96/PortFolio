@@ -125,7 +125,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   return (
-    <article className={`rf-work-card ${index === 0 ? "rf-work-feature" : ""}`}>
+    <article data-rf-reveal="card" data-rf-delay={index === 2 ? "1" : "0"} className={`rf-work-card ${index === 0 ? "rf-work-feature" : ""}`}>
       <div className="rf-work-visual">
         <div className="rf-work-index"><span>PROYECTO / {String(index + 1).padStart(2, "0")}</span><span>{index === 0 ? "DESTACADO" : "DESARROLLO WEB"}</span></div>
         <div className="rf-work-image"><ProjectImage project={project} /></div>
@@ -153,13 +153,13 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
 function OpenSourceShowcase() {
   return (
     <section id="open-source" aria-labelledby="open-source-heading" className="mt-16 scroll-offset">
-      <div className="rf-section-heading">
+      <div className="rf-section-heading" data-rf-reveal="heading">
         <div><span className="rf-kicker">01.B / ENGINEERING LAB</span><h2 id="open-source-heading" className="rf-lab-heading">Open source<span className="rf-accent">.</span></h2></div>
         <p>Herramientas para desarrolladores: automatizar la documentación, entender el código y hacer el trabajo de ingeniería reproducible.</p>
       </div>
       <div className="rf-lab-grid">
         {portfolioData.openSource.map((project, index) => (
-          <article key={project.slug} id={project.slug} className="rf-lab-card scroll-offset">
+          <article key={project.slug} id={project.slug} data-rf-reveal="card" data-rf-delay={index} className="rf-lab-card scroll-offset">
             <div className="rf-lab-visual">
               <div className="rf-work-index"><span>LAB / {String(index + 1).padStart(2, "0")}</span><span>PUBLIC REPOSITORY</span></div>
               <div className="rf-lab-diagram" aria-label="Flujo conceptual de la herramienta">
@@ -187,7 +187,7 @@ export function Projects(): JSX.Element {
   return (
     <section id="projects" className="section-padding-lg scroll-offset" aria-labelledby="projects-heading">
       <div className="container-main">
-        <div className="rf-section-heading">
+        <div className="rf-section-heading" data-rf-reveal="heading">
           <div><span className="rf-kicker">01 / TRABAJO SELECCIONADO</span><h2 id="projects-heading">Proyectos<span className="rf-accent">.</span></h2></div>
           <p>Productos reales, problemas concretos y decisiones de ingeniería. Explora las demos, el código y la historia detrás de cada proyecto.</p>
         </div>

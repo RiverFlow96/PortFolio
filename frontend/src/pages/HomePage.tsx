@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 import { Navbar } from "../layout/Navbar";
 import { Footer } from "../layout/Footer";
 import { Hero } from "../sections/Hero";
@@ -8,11 +10,13 @@ import { Projects } from "../sections/Projects";
 import { Contact } from "../sections/Contact";
 
 export function HomePage() {
+  const mainRef = useRef<HTMLElement>(null);
+  useScrollReveal(mainRef);
   return (
     <div className="rf-site min-h-screen">
       <a href="#main-content" className="rf-skip">Saltar al contenido</a>
       <Navbar />
-      <main id="main-content" tabIndex={-1}>
+      <main ref={mainRef} id="main-content" tabIndex={-1}>
         <Hero />
         <Projects />
         <About />

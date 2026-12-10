@@ -426,3 +426,45 @@
   .rf-site .grain-overlay { display: none; }
   .rf-site .glass-strong { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* Scroll choreography: only animate elements when they enter the viewport.
+   Pending elements remain visible, and focused elements never animate. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rf-reveal-state="animated"]:not(:focus-within) {
+    --rf-reveal-distance: 28px;
+    --rf-reveal-duration: 640ms;
+    --rf-reveal-delay: 0ms;
+    animation: rf-scroll-rise var(--rf-reveal-duration) var(--spring-snappy) var(--rf-reveal-delay) backwards;
+  }
+  [data-rf-reveal="heading"][data-rf-reveal-state="animated"]:not(:focus-within) {
+    --rf-reveal-distance: 22px;
+    --rf-reveal-duration: 720ms;
+  }
+  [data-rf-reveal="row"][data-rf-reveal-state="animated"]:not(:focus-within) {
+    --rf-reveal-distance: 16px;
+    --rf-reveal-duration: 520ms;
+  }
+  [data-rf-reveal-state="animated"][data-rf-delay="1"]:not(:focus-within) { --rf-reveal-delay: 80ms; }
+  [data-rf-reveal-state="animated"][data-rf-delay="2"]:not(:focus-within) { --rf-reveal-delay: 160ms; }
+  [data-rf-reveal="heading"][data-rf-reveal-state="animated"] h2 {
+    animation: rf-scroll-heading 760ms var(--spring-snappy) backwards;
+  }
+  @keyframes rf-scroll-rise {
+    from { opacity: .25; transform: translateY(var(--rf-reveal-distance)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes rf-scroll-heading {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 -4% -20% -4%); }
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  [data-rf-reveal-state="animated"]:not(:focus-within) {
+    --rf-reveal-delay: 0ms;
+    --rf-reveal-distance: 14px;
+    --rf-reveal-duration: 480ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-rf-reveal], [data-rf-reveal] h2 { animation: none !important; opacity: 1; transform: none; clip-path: none; }
+}

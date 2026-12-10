@@ -1,4 +1,9 @@
-<p align="center"><img src="docs/assets/readme/banner.svg" alt="RiverFlow — Code. Design. Automate. Portafolio personal de ingeniería full stack" width="100%"></p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/assets/readme/banner-mobile-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme/banner-static.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/readme/banner-mobile.svg">
+  <img src="docs/assets/readme/banner.svg" alt="RiverFlow — Code. Design. Automate. Portafolio de ingeniería full stack" width="100%">
+</picture>
 
 # RiverFlow · PortFolio
 
@@ -6,29 +11,28 @@
 
 [**Explorar portafolio en vivo ↗**](https://portfolio-p6iv.onrender.com/) · [Código](frontend/src/) · [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [English](README-en.md)
 
-[![CI and GitHub Pages](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml) · React 18 · TypeScript · Vite 5 · Tailwind CSS 3 · MIT (declarada)
+[![CI and GitHub Pages](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml)
 
-![Stack del repositorio: React 18, TypeScript, Vite 5, Tailwind CSS 3 y Playwright](docs/assets/readme/stack-strip.svg)
 
 ---
 
 ## 01 / El producto
 
-<p align="center"><a href="https://portfolio-p6iv.onrender.com/"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Captura real de la página de inicio de RiverFlow en escritorio" width="100%"></a></p>
+<p align="center"><a href="https://portfolio-p6iv.onrender.com/"><picture><source media="(max-width: 600px)" srcset="docs/assets/readme/screenshots/mobile.jpg"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Captura real del inicio, vista adaptable de escritorio o móvil" width="100%"></picture></a></p>
 
 **Diseño editorial. Ingeniería visible.** La interfaz combina tipografía Geist, carbón y coral, un campo SVG reactivo al puntero y una composición centrada en el trabajo seleccionado.
 
 <p align="center"><img src="docs/assets/readme/screenshots/projects.jpg" alt="Captura real de la galería de proyectos destacados" width="100%"></p>
 
-<p align="center"><img src="docs/assets/readme/screenshots/mobile.jpg" alt="Captura real de la página de inicio en un móvil de 390 píxeles" width="32%"> <img src="docs/assets/readme/screenshots/stack.jpg" alt="Captura real de las tecnologías del portafolio" width="64%"></p>
+[Inicio en escritorio](docs/assets/readme/screenshots/desktop.jpg) · [Inicio en móvil](docs/assets/readme/screenshots/mobile.jpg) · [Captura de tecnologías](docs/assets/readme/screenshots/stack.jpg)
 
 Las imágenes se capturan con Chromium sobre el build real, sin recrear la interfaz.
 
 ### Recorrido interactivo
 
-![Demostración real: navegación, scroll y apertura de un caso de estudio](docs/assets/readme/demos/tour.gif)
+![Captura real del caso de estudio de FreeMarket](docs/assets/readme/screenshots/case-study.jpg)
 
-[Alternativa estática: caso de estudio](docs/assets/readme/screenshots/case-study.jpg) · [Abrir el sitio](https://portfolio-p6iv.onrender.com/)
+[Reproducir recorrido real (GIF finito, a petición)](docs/assets/readme/demos/tour.gif) · [Abrir el sitio](https://portfolio-p6iv.onrender.com/)
 
 ## 02 / Experiencia y proyectos
 
@@ -45,29 +49,33 @@ Las imágenes se capturan con Chromium sobre el build real, sin recrear la inter
 
 | Proyecto | Qué demuestra |
 | --- | --- |
-| [FreeMarket](https://github.com/RiverFlow96/FreeMarket) | Comercio electrónico y flujos de compra y venta |
-| [Task Manager Pro](https://github.com/RiverFlow96/FullStack-TodoList) | Productividad, autenticación y sugerencias mediante IA |
-| [Restaurant Page](https://github.com/RiverFlow96/Restaurant-Page) | Experiencia web para menú, ubicación y reservas |
+| [FreeMarket](https://github.com/RiverFlow96/FreeMarket) · [Demo](https://freemarket-7vy.pages.dev/) | Comercio electrónico y flujos de compra y venta |
+| [Task Manager Pro](https://github.com/RiverFlow96/FullStack-TodoList) · [Demo](https://fullstack-todolist.pages.dev/) | Productividad, autenticación y sugerencias mediante IA |
+| [Restaurant Page](https://github.com/RiverFlow96/Restaurant-Page) · [Demo](https://restaurant-page-11v.pages.dev/) | Experiencia web para menú, ubicación y reservas |
 | [SDD Workflow Kit](https://github.com/RiverFlow96/sdd-workflow-kit) | Desarrollo basado en especificaciones y CLI |
 | [UML Generator](https://github.com/RiverFlow96/uml-generator) | Análisis estático y generación de diagramas |
 
 ## 03 / Tecnología
 
-![Flujo tecnológico: TypeScript, React, Tailwind CSS y Vite; validación con Vitest, Playwright y Lighthouse](docs/assets/readme/tech-flow.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/assets/readme/tech-flow-mobile-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme/tech-flow-static.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/readme/tech-flow-mobile.svg">
+  <img src="docs/assets/readme/tech-flow.svg" alt="Flujo tecnológico: TypeScript, React, Tailwind CSS, Vite, Vitest, Playwright y Lighthouse" width="100%">
+</picture>
 
-| Capa | Stack del portafolio |
-| --- | --- |
-| Interfaz | React 18, React Router 6, Tailwind CSS 3 |
-| Lenguaje y construcción | TypeScript, Vite 5, PostCSS |
-| Iconografía | Lucide React, React Icons |
-| Calidad | Vitest, Testing Library, Playwright, Lighthouse |
-| Entrega | GitHub Actions, Render, GitHub Pages |
+**Herramientas complementarias:** React Router 6, PostCSS, Lucide React, React Icons y Testing Library. La entrega utiliza GitHub Actions, Render y GitHub Pages.
 
 Python, Django, PostgreSQL, Java y automatización con IA aparecen en los **proyectos del autor**, no como dependencias de esta SPA.
 
 ## 04 / Arquitectura
 
-![Arquitectura: código fuente → build estático → hosting → navegador; datos locales, GitHub API y FormSubmit; CI valida y publica GitHub Pages](docs/assets/readme/architecture.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/assets/readme/architecture-mobile-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme/architecture-static.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/readme/architecture-mobile.svg">
+  <img src="docs/assets/readme/architecture.svg" alt="Arquitectura: código fuente, build, hosting, navegador, contenido local, GitHub API y FormSubmit" width="100%">
+</picture>
 
 El navegador ejecuta la SPA React. El contenido editorial se empaqueta desde [portfolio.json](frontend/src/data/portfolio.json). Los datos públicos se consultan mediante GitHub y el contacto utiliza FormSubmit. Render sirve el sitio principal; GitHub Pages es un despliegue alternativo. No existe un backend Django en este repositorio.
 
@@ -148,6 +156,6 @@ docs/
 
 **Yordany Almeda Riveron · RiverFlow** — [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [Portafolio](https://portfolio-p6iv.onrender.com/)
 
-Licencia MIT declarada en la documentación previa; no se encontró un archivo LICENSE en la raíz al realizar la revisión.
+**Licencia: pendiente de confirmación del propietario.** La documentación anterior mencionaba MIT, pero no se ha encontrado un archivo LICENSE ni una autorización expresa para formalizar esa elección. No se añade ni revoca una licencia mediante esta revisión.
 
 [Referencias y decisiones de diseño](docs/readme-benchmark.md) · [Validación y reproducción de recursos](docs/readme-validation.md)

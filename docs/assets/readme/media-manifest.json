@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sourceCommit": "2949c235c92a4f40cae22b38dffe76c4805b8402",
+  "provenance": "Media committed in merged PR #6; PR #6 changed documentation only. Source freshness checks compare the complete frontend tree against the recorded commit.",
+  "files": {
+    "screenshots/desktop.jpg": "84048ccfb299e94761a69851c7b0ce82bcabe68c",
+    "screenshots/projects.jpg": "9d7e069897fe2c538a4178b20734dd591a21e986",
+    "screenshots/mobile.jpg": "12929e2500c9559c7a1c95c68385bf9658bf1f05",
+    "screenshots/stack.jpg": "99b6e21dd69577e71b1ca6f8f3f4c0aad80155e8",
+    "screenshots/case-study.jpg": "1e0460fe4ea9e6f999c26d99f2fa330be2ab456a",
+    "demos/tour.gif": "a33bcfd830a854c5b74fcf431563d40289dd4b69"
+  }
+}

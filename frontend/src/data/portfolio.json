@@ -52,36 +52,123 @@
     }
   ],
   "stats": [
-    { "label": "Proyectos", "value": 4, "suffix": "+", "color": "cyan" },
-    { "label": "Tecnologías", "value": 15, "suffix": "+", "color": "pink" },
-    { "label": "Años exp.", "value": 3, "suffix": "+", "color": "emerald" },
-    { "label": "Commits", "value": 500, "suffix": "+", "color": "cyan" },
-    { "label": "Líneas código", "value": 50, "suffix": "K+", "color": "pink" },
-    { "label": "Coffee ☕", "value": null, "suffix": "∞", "color": "emerald" }
+    {
+      "label": "Proyectos",
+      "value": 4,
+      "suffix": "+",
+      "color": "cyan"
+    },
+    {
+      "label": "Tecnologías",
+      "value": 15,
+      "suffix": "+",
+      "color": "pink"
+    },
+    {
+      "label": "Años exp.",
+      "value": 3,
+      "suffix": "+",
+      "color": "emerald"
+    },
+    {
+      "label": "Commits",
+      "value": 500,
+      "suffix": "+",
+      "color": "cyan"
+    },
+    {
+      "label": "Líneas código",
+      "value": 50,
+      "suffix": "K+",
+      "color": "pink"
+    },
+    {
+      "label": "Coffee ☕",
+      "value": null,
+      "suffix": "∞",
+      "color": "emerald"
+    }
   ],
   "philosophy": [
-    { "icon": "cyan", "text": "Performance First" },
-    { "icon": "pink", "text": "Clean, Maintainable Code" },
-    { "icon": "emerald", "text": "User-Focused Design" }
+    {
+      "icon": "cyan",
+      "text": "Performance First"
+    },
+    {
+      "icon": "pink",
+      "text": "Clean, Maintainable Code"
+    },
+    {
+      "icon": "emerald",
+      "text": "User-Focused Design"
+    }
   ],
   "tech": {
     "frontend": [
-      { "name": "React", "icon": "SiReact", "color": "#61dafb" },
-      { "name": "TypeScript", "icon": "SiTypescript", "color": "#3178c6" },
-      { "name": "JavaScript", "icon": "SiJavascript", "color": "#f7df1e" },
-      { "name": "HTML", "icon": "SiHtml5", "color": "#e34c26" },
-      { "name": "CSS", "icon": "SiCss", "color": "#563d7c" }
+      {
+        "name": "React",
+        "icon": "SiReact",
+        "color": "#61dafb"
+      },
+      {
+        "name": "TypeScript",
+        "icon": "SiTypescript",
+        "color": "#3178c6"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "SiJavascript",
+        "color": "#f7df1e"
+      },
+      {
+        "name": "HTML",
+        "icon": "SiHtml5",
+        "color": "#e34c26"
+      },
+      {
+        "name": "CSS",
+        "icon": "SiCss",
+        "color": "#563d7c"
+      }
     ],
     "backend": [
-      { "name": "Django", "icon": "SiDjango", "color": "#092e20" },
-      { "name": "Python", "icon": "SiPython", "color": "#3776ab" },
-      { "name": "PostgreSQL", "icon": "SiPostgresql", "color": "#336791" }
+      {
+        "name": "Django",
+        "icon": "SiDjango",
+        "color": "#092e20"
+      },
+      {
+        "name": "Python",
+        "icon": "SiPython",
+        "color": "#3776ab"
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "SiPostgresql",
+        "color": "#336791"
+      }
     ],
     "tools": [
-      { "name": "Git", "icon": "SiGit", "color": "#f1502f" },
-      { "name": "GitHub", "icon": "SiGithub", "color": "#ffffff" },
-      { "name": "VS Code", "icon": "Code", "color": "#007acc" },
-      { "name": "Docker", "icon": "SiDocker", "color": "#2496ed" }
+      {
+        "name": "Git",
+        "icon": "SiGit",
+        "color": "#f1502f"
+      },
+      {
+        "name": "GitHub",
+        "icon": "SiGithub",
+        "color": "#ffffff"
+      },
+      {
+        "name": "VS Code",
+        "icon": "Code",
+        "color": "#007acc"
+      },
+      {
+        "name": "Docker",
+        "icon": "SiDocker",
+        "color": "#2496ed"
+      }
     ]
   },
   "terminal": {
@@ -109,8 +196,14 @@
     }
   },
   "cta": {
-    "primary": { "text": "Ver proyectos", "href": "#projects" },
-    "secondary": { "text": "Contactar", "href": "#contact" }
+    "primary": {
+      "text": "Ver proyectos",
+      "href": "#projects"
+    },
+    "secondary": {
+      "text": "Contactar",
+      "href": "#contact"
+    }
   },
   "contact": {
     "email": "yordanyalmeda8@gmail.com",
@@ -125,7 +218,13 @@
       "problem": "Proveedores y compradores necesitaban flujos distintos dentro de la misma plataforma de comercio electrónico.",
       "solution": "Implementé autenticación con JWT en Django REST y diferencié el acceso a las funciones de venta y compra por rol. En React, organicé los flujos en torno a la gestión de productos, el carrito y los pedidos.",
       "description": "Plataforma de comercio electrónico con flujos para proveedores y compradores.",
-      "tech": ["Django", "React", "PostgreSQL", "Tailwind", "JWT"],
+      "tech": [
+        "Django",
+        "React",
+        "PostgreSQL",
+        "Tailwind",
+        "JWT"
+      ],
       "github": "https://github.com/RiverFlow96/FreeMarket",
       "demo": "https://freemarket-7vy.pages.dev/",
       "timeToBuild": "~3 meses",
@@ -143,7 +242,13 @@
       "problem": "La gestión manual de prioridades y próximos pasos dificulta organizar una lista de tareas.",
       "solution": "Integré sugerencias por IA y un sistema de prioridades. La aplicación usa una API REST con validación para gestionar tareas y autenticación con JWT.",
       "description": "Gestor de tareas con prioridades, sugerencias por IA y autenticación.",
-      "tech": ["Django", "React", "PostgreSQL", "Tailwind", "AI/ML"],
+      "tech": [
+        "Django",
+        "React",
+        "PostgreSQL",
+        "Tailwind",
+        "AI/ML"
+      ],
       "github": "https://github.com/RiverFlow96/FullStack-TodoList",
       "demo": "https://fullstack-todolist.pages.dev/",
       "timeToBuild": "~2 meses",
@@ -161,7 +266,13 @@
       "problem": "Quien visita el sitio de un restaurante necesita consultar el menú, encontrar el local y reservar desde el móvil.",
       "solution": "Reuní el menú, la ubicación y el formulario de reservas en una página adaptable a móviles. Django se encarga de gestionar las reservas.",
       "description": "Sitio adaptable a móviles con menú, ubicación y reservas de mesa.",
-      "tech": ["Django", "React", "PostgreSQL", "Tailwind", "Maps API"],
+      "tech": [
+        "Django",
+        "React",
+        "PostgreSQL",
+        "Tailwind",
+        "Maps API"
+      ],
       "github": "https://github.com/RiverFlow96/Restaurant-Page",
       "demo": "https://restaurant-page-11v.pages.dev/",
       "timeToBuild": "~1 mes",
@@ -171,6 +282,55 @@
         "Reservas de mesa",
         "Carta del restaurante",
         "Formulario de contacto"
+      ]
+    }
+  ],
+  "openSource": [
+    {
+      "slug": "sdd-workflow-kit",
+      "title": "SDD Workflow Kit",
+      "category": "Ingeniería de software · CLI",
+      "description": "Kit portable para transformar requisitos en especificaciones, planes y tareas verificables, pensado para equipos y agentes de programación.",
+      "github": "https://github.com/RiverFlow96/sdd-workflow-kit",
+      "tech": [
+        "Python",
+        "Markdown",
+        "CLI"
+      ],
+      "steps": [
+        "Especificar",
+        "Planificar",
+        "Ejecutar",
+        "Verificar"
+      ],
+      "features": [
+        "Inicialización sin sobrescribir archivos existentes",
+        "Validación de estructura y diagnóstico de instalaciones",
+        "Actualizaciones explícitas y configuración local por proyecto"
+      ]
+    },
+    {
+      "slug": "uml-generator",
+      "title": "UML Class Diagram Generator",
+      "category": "Análisis estático · Automatización",
+      "description": "Herramienta que analiza el código fuente de proyectos Python y Java y genera diagramas de clases sin ejecutar el proyecto.",
+      "github": "https://github.com/RiverFlow96/uml-generator",
+      "tech": [
+        "Python",
+        "Java",
+        "UML",
+        "Excalidraw"
+      ],
+      "steps": [
+        "Código fuente",
+        "Análisis",
+        "Relaciones",
+        "PNG / Excalidraw"
+      ],
+      "features": [
+        "Detección de clases, miembros y relaciones",
+        "Exclusión configurable de archivos",
+        "Exportación a PNG y formato editable de Excalidraw"
       ]
     }
   ]

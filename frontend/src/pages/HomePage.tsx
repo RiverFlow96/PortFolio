@@ -10,8 +10,9 @@ import { Contact } from "../sections/Contact";
 export function HomePage() {
   return (
     <div className="rf-site min-h-screen">
+      <a href="#main-content" className="rf-skip">Saltar al contenido</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Projects />
         <About />

@@ -172,8 +172,8 @@ const liveDemos = [
     preview: "pos",
   },
   {
-    slug: "netsy-crm",
-    title: "Netsy CRM AI",
+    slug: "crm-personal",
+    title: "CRM Personal",
     category: "CRM · Atención al cliente con IA",
     description: "Plataforma omnicanal con inbox de atención, CRM, agenda y asistente de IA.",
     url: "https://crm-personal-dev-7ryo.onrender.com",
@@ -201,7 +201,7 @@ function LiveDemoShowcase() {
                     <div className="pos-main"><div className="pos-title"><b>Nueva venta</b><span>Buscar productos…</span></div><div className="pos-content"><div className="pos-items">{["Café molido","Leche entera","Pan artesanal","Queso"].map((name,i)=><div key={name}><i style={{background:["#d8c6a2","#e3eaf5","#e8d8c8","#eee4ca"][i]}}/><span>{name}<small>Producto · Disponible</small></span><b>${(3+i*1.5).toFixed(2)}</b></div>)}</div><aside><b>Resumen</b><span>4 artículos</span><strong>Total&nbsp;&nbsp; $16.50</strong><button>Completar venta</button></aside></div></div>
                   </div>
                 ) : (
-                  <div className="crm-screen"><aside><b>NETSY</b>{["Inbox","Contactos","Agenda","Campañas"].map(x=><span key={x}>{x}</span>)}</aside><div className="crm-list"><b>Conversaciones</b>{["María Gómez","Carlos Pérez","Ana Rodríguez"].map((x,i)=><span key={x}><i style={{background:["#a4c8b8","#e7c29e","#b1bce3"][i]}}/>{x}<small>{["Consulta sobre el servicio","Necesito reservar una cita","Gracias por la información"][i]}</small></span>)}</div><div className="crm-chat"><b>María Gómez <small>WhatsApp · En línea</small></b><p>Hola, quisiera conocer más sobre sus servicios.</p><p>¡Hola María! Claro, con gusto te ayudo.</p><div>Escribe un mensaje…</div></div></div>
+                  <div className="crm-screen"><aside><b>CRM</b>{["Inbox","Contactos","Agenda","Campañas"].map(x=><span key={x}>{x}</span>)}</aside><div className="crm-list"><b>Conversaciones</b>{["María Gómez","Carlos Pérez","Ana Rodríguez"].map((x,i)=><span key={x}><i style={{background:["#a4c8b8","#e7c29e","#b1bce3"][i]}}/>{x}<small>{["Consulta sobre el servicio","Necesito reservar una cita","Gracias por la información"][i]}</small></span>)}</div><div className="crm-chat"><b>María Gómez <small>WhatsApp · En línea</small></b><p>Hola, quisiera conocer más sobre sus servicios.</p><p>¡Hola María! Claro, con gusto te ayudo.</p><div>Escribe un mensaje…</div></div></div>
                 )}
               </div>
             </div>

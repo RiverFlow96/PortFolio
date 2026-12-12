@@ -17,7 +17,7 @@ const services = [
     icon: Workflow,
     title: "Integraciones y automatización",
     description: "Conexión entre servicios, datos y asistentes de IA cuando aportan valor a un proceso concreto.",
-    example: "Netsy CRM AI · Open source",
+    example: "CRM Personal · Open source",
   },
 ];
 

@@ -159,3 +159,63 @@
   .rf-editorial .rf-about-profile h3 { overflow-wrap: anywhere; }
   .rf-editorial .rf-lab-diagram { padding: .75rem; }
 }
+
+/* Cinematic hero: the sculpture is the artwork, not a dashboard card. */
+.rf-editorial .rf-hero-cinema {
+  background: radial-gradient(ellipse at 77% 45%, #2b1a17 0, #171311 32%, #111110 68%);
+}
+.rf-editorial .rf-hero-cinema .rf-hero-grid { gap: clamp(1rem,2vw,2rem); grid-template-columns: minmax(0,1.02fr) minmax(0,1fr); }
+.rf-editorial .rf-hero-cinema .rf-display { font-size: clamp(3.3rem,8.05vw,9rem); line-height: .91; }
+.rf-editorial .rf-hero-title-accent { color: #ff705c; }
+.rf-editorial .rf-hero-title-accent .rf-accent { color: #f5f0e6; }
+.rf-editorial .rf-hero-cinema .rf-outline { color: #e8d7c5; }
+.rf-editorial .rf-hero-cinema .rf-hero-showcase { background: transparent; overflow: visible; }
+.rf-editorial .rf-hero-cinema .rf-hero-signature {
+  aspect-ratio: 1.28; background: transparent; border: none; isolation: isolate;
+}
+.rf-editorial .rf-hero-cinema .rf-hero-signature::before {
+  background: radial-gradient(circle at 50% 50%, #fa674023, transparent 60%);
+  opacity: 1; mask-image: none;
+}
+.rf-editorial .rf-hero-cinema .rf-flow { opacity: 1; }
+.rf-editorial .rf-hero-cinema .rf-flow-light { opacity: .45; }
+.rf-editorial .rf-hero-cinema .rf-art-word {
+  position: absolute; bottom: 2.4rem; left: 1rem; font-size: clamp(1.8rem,3.2vw,3.1rem);
+  letter-spacing: -.1em; text-shadow: none;
+}
+.rf-editorial .rf-hero-cinema .rf-art-label, .rf-editorial .rf-hero-cinema .rf-art-bottom {
+  color: #cbb7ac; font-size: .65rem; text-shadow: 0 1px 6px #111;
+}
+.rf-editorial .rf-hero-cinema .rf-hero-feature {
+  margin-inline: .8rem; background: #211a17; border: 1px solid #cba99b40;
+}
+.rf-editorial .rf-hero-cinema .rf-hero-feature-image { border-color: #f5f0e650; }
+.rf-editorial .rf-hero-cinema .rf-button-primary { padding-inline: 1.35rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .rf-editorial .rf-hero-signature[data-rf-motion="ready"] .rf-sculpture {
+    transform-box: fill-box; transform-origin: center;
+    animation: rf-sculpture-enter 1.25s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes rf-sculpture-enter {
+    from { transform: scale(.91) rotate(-8deg); opacity: .65; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .rf-editorial .rf-hero-cinema .rf-display { font-size: clamp(3.3rem,7.4vw,6rem); }
+}
+@media (max-width: 767px) {
+  .rf-editorial .rf-hero-cinema .rf-hero-grid { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+  .rf-editorial .rf-hero-cinema .rf-display { font-size: clamp(2.85rem,12vw,5.5rem); }
+  .rf-editorial .rf-hero-cinema .rf-hero-signature { aspect-ratio: 1.95; }
+  .rf-editorial .rf-hero-cinema .rf-art-word { left: .25rem; bottom: 1.45rem; font-size: 1.7rem; }
+  .rf-editorial .rf-hero-cinema .rf-art-label, .rf-editorial .rf-hero-cinema .rf-art-bottom { left: .25rem; right: .25rem; font-size: .55rem; }
+  .rf-editorial .rf-hero-cinema .rf-hero-feature { margin-inline: 0; }
+  .rf-editorial .rf-hero-cinema .rf-button-primary { padding-inline: .9rem; }
+}
+@media (max-width: 360px) {
+  .rf-editorial .rf-hero-cinema .rf-display { font-size: 2.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-editorial .rf-sculpture { animation: none !important; transform: none !important; }
+}

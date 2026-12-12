@@ -13,11 +13,12 @@ test("initial HTML exposes canonical metadata before scripts execute", async ({ 
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
-    await expect(canonical).toHaveAttribute("href", "https://portfolio-p6iv.onrender.com/");
+    await expect(canonical).toHaveAttribute("href", "https://riverflow.dpdns.org/");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /automatización con IA/);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /https:\/\/portfolio-p6iv\.onrender\.com\//);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /https:\/\/riverflow\.dpdns\.org\//);
     const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) || "{}");
     expect(data.alternateName).toBe("RiverFlow");
+    expect(data.url).toBe("https://riverflow.dpdns.org/");
     expect(data["@type"]).toBe("Person");
     await expect(page.locator("#root")).toBeEmpty();
     const fallback = page.locator("body noscript");
@@ -48,3 +49,10 @@ for (const width of [375, 780, 1440]) {
     await page.screenshot({ path: testInfo.outputPath("portfolio.png"), fullPage: true, animations: "disabled" });
   });
 }
+
+test("project demo links use the custom domains", async ({ page }) => {
+  await page.goto("/");
+  const projects = page.locator("#projects");
+  await expect(projects.locator('a[href="https://freemarket.riverflow.dpdns.org/"]').first()).toBeAttached();
+  await expect(projects.locator('a[href="https://restaurant.riverflow.dpdns.org/"]').first()).toBeAttached();
+});

@@ -125,6 +125,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   );
 }
 
+const contributions = [
+  "Autenticación y permisos por rol, API de productos y flujos de compra.",
+  "API de tareas y prioridades, autenticación y sugerencias con IA.",
+  "Menú, ubicación y reservas móviles con gestión desde Django.",
+];
+
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   return (
     <article
@@ -139,6 +145,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
       <div className="rf-work-info">
         <h3>{project.title}</h3>
         <p>{project.description}</p>
+        <p className="project-contribution"><strong>Mi aportación</strong>{contributions[index]}</p>
         <ul aria-label="Tecnologías" className="rf-work-tech">
           {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
         </ul>
@@ -180,7 +187,7 @@ function LiveDemoShowcase() {
     <section className="live-demos" aria-labelledby="live-demos-heading">
       <div className="rf-section-heading">
         <h2 id="live-demos-heading">Aplicaciones en vivo<span className="rf-accent">.</span></h2>
-        <p>Demos web de productos full stack en desarrollo.</p>
+        <p>Dos productos en desarrollo para operaciones comerciales y atención al cliente.</p>
       </div>
       <div className="live-demo-grid">
         {liveDemos.map((demo) => (

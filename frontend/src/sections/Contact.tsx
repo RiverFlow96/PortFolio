@@ -98,7 +98,7 @@ export function Contact(): JSX.Element {
       <div className="container-main contact-grid">
         <div data-rf-reveal="heading">
           <h2 id="contact-heading">¿Hablamos?</h2>
-          <p>Cuéntame qué quieres construir.</p>
+          <p>¿Necesitas lanzar un producto, mejorar una aplicación o conectar tus herramientas? Cuéntame el problema y en qué etapa está tu proyecto.</p>
           <a className="direct" href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a>
           <div className="channels">
               {socials.map(
@@ -187,7 +187,7 @@ export function Contact(): JSX.Element {
                   aria-invalid={!!errors.message}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
                   aria-required="true"
-                  placeholder="Tu mensaje... *"
+                  placeholder="Cuéntame qué necesitas, quién usará el producto y en qué etapa está tu proyecto. *"
                   rows={5}
                   value={formData.message}
                   onChange={(e) => handleChange("message", e.target.value)}

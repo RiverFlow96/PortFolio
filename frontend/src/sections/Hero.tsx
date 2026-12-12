@@ -12,9 +12,10 @@ export function Hero() {
         <div className="lead">
           <p className="available">{data.profile.status}</p>
           <h1><span>Desarrollador</span> <em>Full Stack</em></h1>
-          <p className="intro">Soy <strong>{data.profile.displayName}</strong>. Construyo aplicaciones web con React y Django, desde la interfaz hasta la API y la base de datos.</p>
+          <p className="intro">Soy <strong>{data.profile.displayName}</strong>. Desarrollo aplicaciones para ventas, operaciones y atención al cliente. Me encargo de la interfaz, la API y los datos.</p>
           <div className="actions">
             <a className="primary" href="#projects">Ver proyectos <ArrowDown size={18} /></a>
+            <a className="hero-contact" href="#contact">Hablemos de tu proyecto</a>
             {data.social.map(item => {
               const Icon = icons[item.icon as keyof typeof icons];
               return Icon && <a key={item.icon} aria-label={item.label} href={item.href}><Icon size={21} /></a>;

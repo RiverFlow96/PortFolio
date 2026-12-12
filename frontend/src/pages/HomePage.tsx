@@ -3,6 +3,7 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 import { Navbar } from "../layout/Navbar";
 import { Footer } from "../layout/Footer";
 import { Hero } from "../sections/Hero";
+import { Services } from "../sections/Services";
 import { About } from "../sections/About";
 import { HowIWork } from "../sections/HowIWork";
 import { TechStack } from "../sections/TechStack";
@@ -18,6 +19,7 @@ export function HomePage() {
       <Navbar />
       <main ref={mainRef} id="main-content" tabIndex={-1}>
         <Hero />
+        <Services />
         <Projects />
         <About />
         <HowIWork />

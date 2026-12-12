@@ -190,7 +190,7 @@
         "description": "Show help"
       },
       "contact": {
-        "output": "📧 Email: yordanyalmeda8@gmail.com\n💼 LinkedIn: linkedin.com/in/riverflow96\n🐙 GitHub: github.com/RiverFlow96\n🌐 Portfolio: portfolio-p6iv.onrender.com\n\nReady to discuss your next project?",
+        "output": "📧 Email: yordanyalmeda8@gmail.com\n💼 LinkedIn: linkedin.com/in/riverflow96\n🐙 GitHub: github.com/RiverFlow96\n🌐 Portfolio: riverflow.dpdns.org\n\nReady to discuss your next project?",
         "description": "Contact information"
       }
     }
@@ -226,7 +226,7 @@
         "JWT"
       ],
       "github": "https://github.com/RiverFlow96/FreeMarket",
-      "demo": "https://freemarket-7vy.pages.dev/",
+      "demo": "https://freemarket.riverflow.dpdns.org/",
       "timeToBuild": "~3 meses",
       "features": [
         "Autenticación con JWT",
@@ -318,7 +318,7 @@
         "Maps API"
       ],
       "github": "https://github.com/RiverFlow96/Restaurant-Page",
-      "demo": "https://restaurant-page-11v.pages.dev/",
+      "demo": "https://restaurant.riverflow.dpdns.org/",
       "timeToBuild": "~1 mes",
       "features": [
         "Diseño adaptable",

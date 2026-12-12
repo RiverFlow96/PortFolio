@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-p6iv.onrender.com/sitemap.xml
+Sitemap: https://riverflow.dpdns.org/sitemap.xml
 
 # Crawl-delay: 1
 

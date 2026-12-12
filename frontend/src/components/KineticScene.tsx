@@ -10,29 +10,30 @@ void main(){
   float t=u_time*.20;
   float r=length(vec2(x*.68,z*.62));
   float y=.20*sin(x*1.12+z*.68+t)+.16*sin(x*2.0-z*1.3+t*.9);
-  y+=.62*exp(-pow((x-.6*sin(z*.45+t*.5))/1.5,2.0))*sin(z*.8-x*.65+t);
+  float ridge=(x-.6*sin(z*.45+t*.5))/1.5;
+  y+=1.18*exp(-ridge*ridge)*sin(z*.8-x*.65+t);
   float influence=exp(-length(vec2(x-u_pointer.x*4.0,z-u_pointer.y*3.0))*1.15);
   y+=influence*.55;
   float angle=.42+u_pointer.x*.11;
   float xx=x*cos(angle)-z*sin(angle);
   float zz=x*sin(angle)+z*cos(angle);
-  float yy=y*.95+zz*.48;
+  float yy=y*1.32+zz*.51;
   float depth=9.0+zz*.48-y*.28;
   float perspective=4.9/depth;
   float offset=mix(.46,.08,u_mobile);
   gl_Position=vec4(xx*perspective/u_aspect+offset, yy*perspective-.10+u_mobile*.12,0.,1.);
-  gl_PointSize=clamp((1.2+1.6*perspective)*u_dpr,1.,4.5);
+  gl_PointSize=clamp((2.1+2.2*perspective)*u_dpr,1.,4.5);
   v_light=.40+.60*pow(.5+.5*sin(x*3.6+z*2.1+t*1.7),3.0);
-  v_depth=(1.0-smoothstep(2.8,5.5,r)) * smoothstep(0.,1.,u_intro) * (.65+.35*influence);
+  v_depth=(1.0-smoothstep(2.8,5.5,r)) * smoothstep(0.,1.,u_intro) * (.88+.12*influence);
 }`;
 const fragment = `
 precision mediump float;
 varying float v_light, v_depth;
 void main(){
   float d=length(gl_PointCoord-.5);
-  float alpha=(1.-smoothstep(.14,.5,d))*v_depth;
-  vec3 color=mix(vec3(.25,.30,.76),vec3(.82,.88,1.),v_light);
-  gl_FragColor=vec4(color,alpha*(.48+.52*v_light));
+  float alpha=(1.-smoothstep(.22,.5,d))*v_depth;
+  vec3 color=mix(vec3(.38,.42,.91),vec3(.88,.93,1.),v_light);
+  gl_FragColor=vec4(color,alpha*(.70+.30*v_light));
 }`;
 function compile(gl: WebGLRenderingContext, type: number, code: string) {
   const shader=gl.createShader(type);

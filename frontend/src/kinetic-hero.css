@@ -64,3 +64,16 @@
  .kinetic-scene[data-renderer="fallback"]::before {inset:40% -10% 5% 5%;}
 }
 @media(max-width:360px){ .kinetic-title {font-size:3.25rem;} .kinetic-copy {padding-bottom:6rem;} .kinetic-meta {font-size:.56rem;} }
+
+.kinetic-title {letter-spacing:-.065em;}
+.kinetic-scene canvas {opacity:1;}
+.kinetic-inner {pointer-events:auto;}
+.kinetic-scene:has(.kinetic-pause) {z-index:2;}
+.kinetic-scene:has(.kinetic-pause) canvas,.kinetic-scene:has(.kinetic-pause)::after {z-index:-1;}
+/* Keep the scene below the copy and expose only its pause button above the scene. */
+.kinetic-scene:has(.kinetic-pause) {z-index:0;}
+.kinetic-inner {z-index:1;pointer-events:none;}
+.kinetic-copy > *, .kinetic-meta > *, .kinetic-foot > * {pointer-events:auto;}
+.kinetic-pause {bottom:15%;}
+.kinetic-scene-caption {bottom:21%;}
+@media(max-width:767px){.kinetic-pause{bottom:17%;}.kinetic-scene-caption{bottom:24%;}}

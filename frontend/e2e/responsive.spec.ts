@@ -59,18 +59,15 @@ test("mobile navigation opens and the page has no horizontal overflow", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
-test("editorial signal respects reduced motion and sticky navigation remains opaque", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+test("kinetic scene respects reduced motion and sticky navigation remains opaque", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  const signal = page.locator(".rf-flow-signal").first();
-  await expect(signal).toHaveCSS("animation-name", "rf-signal-pass");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(signal).toHaveCSS("animation-name", "none");
-
-  const navigation = page.getByRole("navigation", { name: "Navegación principal" });
-  await page.evaluate(() => scrollTo(0, 100));
-  await expect(navigation).toHaveCSS("background-color", "rgb(21, 19, 17)");
+  await expect(page.locator(".kinetic-scene")).toHaveAttribute("data-motion","reduced");
+  await expect(page.locator(".kinetic-pause")).toHaveCount(0);
+  const nav=page.getByRole("navigation",{name:"Navegación principal"});
+  await page.evaluate(()=>scrollTo(0,100));
+  await expect(nav).toHaveCSS("background-color","rgb(21, 19, 17)");
 });
 
 test("the hero presents a real featured project on mobile without hiding the primary action", async ({ page }) => {
@@ -91,27 +88,16 @@ test("the hero presents a real featured project on mobile without hiding the pri
   await expect(featured).toBeFocused();
 });
 
-test("Flow Field traces a real sequence once and ignores touch and reduced motion", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const field = page.locator(".rf-hero-signature");
-  await expect(field).toHaveAttribute("data-rf-motion", "ready");
-  const pulse = field.locator(".rf-flow-signal").first();
-  const sample = await pulse.evaluate(element => {
-    const animation = element.getAnimations()[0];
-    animation.pause();
-    animation.currentTime = 620;
-    const first = getComputedStyle(element).strokeDashoffset;
-    animation.currentTime = 1510;
-    const second = getComputedStyle(element).strokeDashoffset;
-    return { first, second, repeats: animation.effect?.getTiming().iterations };
+test("kinetic hero preserves content without WebGL",async({page})=>{
+  await page.addInitScript(()=>{
+    const original=HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype,"getContext",{value:function(this:HTMLCanvasElement,type:string,...args:unknown[]){
+      if(type==="webgl"||type==="webgl2")return null;
+      return Reflect.apply(original,this,[type,...args]);
+    }});
   });
-  expect(sample.first).not.toEqual(sample.second);
-  expect(sample.repeats).toBe(1);
-  await field.dispatchEvent("pointermove", { pointerType: "touch", clientX: 50, clientY: 80 });
-  expect(await field.evaluate(el => el.style.getPropertyValue("--rf-tilt-x"))).toBe("");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(pulse).toHaveCSS("animation-name", "none");
-  await expect(field.locator(".rf-signature-type")).toHaveCSS("animation-name", "none");
+  await page.goto("/");
+  await expect(page.locator(".kinetic-scene")).toHaveAttribute("data-renderer","fallback");
+  await expect(page.getByRole("heading",{level:1})).toBeVisible();
+  await expect(page.getByRole("link",{name:"Ver proyectos",exact:true})).toBeVisible();
 });

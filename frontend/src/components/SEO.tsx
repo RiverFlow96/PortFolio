@@ -15,7 +15,7 @@ export function SEO({
   title = "RiverFlow | Desarrollo web full stack",
   description = "Portafolio de desarrollo web con React, TypeScript y Django.",
   image,
-  url = "https://portfolio-p6iv.onrender.com/",
+  url = "https://riverflow.dpdns.org/",
   type = "website",
   author = "RiverFlow",
   schema

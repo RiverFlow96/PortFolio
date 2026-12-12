@@ -26,10 +26,10 @@ test("tablet layout keeps navigation separate and shows the full featured image"
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(780);
 });
 
-test("SEO metadata and crawler files use the active Render domain", async ({ page, request }) => {
+test("SEO metadata and crawler files use the active custom domain", async ({ page, request }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  const siteUrl = "https://portfolio-p6iv.onrender.com/";
+  const siteUrl = "https://riverflow.dpdns.org/";
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", siteUrl);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", siteUrl);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(

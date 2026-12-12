@@ -2,7 +2,7 @@
 
 > Static single-page portfolio built with React 18, Vite, and TypeScript.
 
-**Live site:** [portfolio-p6iv.onrender.com](https://portfolio-p6iv.onrender.com/)
+**Live site:** [riverflow.dpdns.org](https://riverflow.dpdns.org/)
 
 ## Local development
 
@@ -35,7 +35,7 @@ npm run build
 
 ## Deployment
 
-Render serves the frontend from `frontend/`. Configure the service to install dependencies with `npm ci`, run `npm run build`, and serve `frontend/dist`. GitHub Pages remains an alternate repository deployment.
+Cloudflare Pages is the primary public deployment. Use `frontend/` as the root directory, `npm ci` to install dependencies, `npm run build` to build, and `dist/` as the output directory. Render and GitHub Pages remain alternate deployments.
 
 ## License
 

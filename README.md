@@ -4,7 +4,7 @@
 
 **Software con propósito.** Un portafolio editorial e interactivo que reúne aplicaciones web, herramientas open source y decisiones de ingeniería de Yordany Almeda Riveron.
 
-[**Explorar portafolio en vivo ↗**](https://portfolio-p6iv.onrender.com/) · [Código](frontend/src/) · [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [English](README-en.md)
+[**Explorar portafolio en vivo ↗**](https://riverflow.dpdns.org/) · [Código](frontend/src/) · [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [English](README-en.md)
 
 [![CI and GitHub Pages](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/RiverFlow96/PortFolio/actions/workflows/ci-cd.yml) · React 18 · TypeScript · Vite 5 · Tailwind CSS 3 · MIT (declarada)
 
@@ -14,7 +14,7 @@
 
 ## 01 / El producto
 
-<p align="center"><a href="https://portfolio-p6iv.onrender.com/"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Captura real de la página de inicio de RiverFlow en escritorio" width="100%"></a></p>
+<p align="center"><a href="https://riverflow.dpdns.org/"><img src="docs/assets/readme/screenshots/desktop.jpg" alt="Captura real de la página de inicio de RiverFlow en escritorio" width="100%"></a></p>
 
 **Diseño editorial. Ingeniería visible.** La interfaz combina tipografía Geist, carbón y coral, un campo SVG reactivo al puntero y una composición centrada en el trabajo seleccionado.
 
@@ -28,7 +28,7 @@ Las imágenes se capturan con Chromium sobre el build real, sin recrear la inter
 
 ![Demostración real: navegación, scroll y apertura de un caso de estudio](docs/assets/readme/demos/tour.gif)
 
-[Alternativa estática: caso de estudio](docs/assets/readme/screenshots/case-study.jpg) · [Abrir el sitio](https://portfolio-p6iv.onrender.com/)
+[Alternativa estática: caso de estudio](docs/assets/readme/screenshots/case-study.jpg) · [Abrir el sitio](https://riverflow.dpdns.org/)
 
 ## 02 / Experiencia y proyectos
 
@@ -138,7 +138,8 @@ docs/
 - Actualiza el contenido en [portfolio.json](frontend/src/data/portfolio.json).
 - La API pública de GitHub se consulta desde el navegador; no requiere un token privado.
 - FormSubmit puede solicitar la confirmación de la dirección receptora antes del primer envío.
-- Render: raíz `frontend/`, instalación `npm ci`, build `npm run build`, publicación de `dist/`.
+- Cloudflare Pages (dominio principal): raíz `frontend/`, build `npm run build`, publicación de `dist/`.
+- Render (alternativa existente): raíz `frontend/`, instalación `npm ci`, build `npm run build`, publicación de `dist/`.
 - GitHub Pages: el CI usa `VITE_BASE_PATH=/PortFolio/`.
 - Al cambiar el dominio, actualiza canonical, JSON-LD, robots y sitemap de manera coordinada.
 
@@ -146,7 +147,7 @@ docs/
 
 ## 07 / Autoría
 
-**Yordany Almeda Riveron · RiverFlow** — [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [Portafolio](https://portfolio-p6iv.onrender.com/)
+**Yordany Almeda Riveron · RiverFlow** — [GitHub](https://github.com/RiverFlow96) · [LinkedIn](https://linkedin.com/in/riverflow96) · [Portafolio](https://riverflow.dpdns.org/)
 
 Licencia MIT declarada en la documentación previa; no se encontró un archivo LICENSE en la raíz al realizar la revisión.
 

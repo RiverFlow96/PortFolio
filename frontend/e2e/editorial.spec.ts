@@ -39,16 +39,18 @@ for (const width of [320, 390, 780, 1440]) {
   });
 }
 
-test("cinematic sculpture is generated locally and remains static with reduced motion", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("kinetic scene exposes a pause control when WebGL is available",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto("/");
-  const field = page.locator(".rf-hero-signature");
-  const sculpture = field.locator('[data-rf-sculpture="torus-knot"]');
-  await expect(sculpture).toBeVisible();
-  await expect(sculpture.locator("path:not(.rf-flow-signal)")).toHaveCount(1344);
-  await expect(sculpture).toHaveCSS("animation-name", "none");
-  await field.dispatchEvent("pointermove", { pointerType: "mouse", clientX: 50, clientY: 50 });
-  expect(await field.evaluate(el => el.style.getPropertyValue("--rf-tilt-x"))).toBe("");
-  await expect(page.getByRole("link", { name: "Ver proyectos", exact: true })).toBeInViewport();
+  const scene=page.locator(".kinetic-scene");
+  await expect(scene).toBeAttached();
+  await expect(scene.locator("canvas")).toBeVisible();
+  if(await scene.getAttribute("data-renderer")==="webgl"){
+    await page.getByRole("button",{name:"Pausar animación"}).click();
+    await expect(scene).toHaveAttribute("data-motion","paused");
+    await page.getByRole("button",{name:"Reanudar animación"}).click();
+    await expect(scene).toHaveAttribute("data-motion","active");
+  }
+  await expect(page.getByRole("link",{name:"Ver proyectos",exact:true})).toBeInViewport();
 });

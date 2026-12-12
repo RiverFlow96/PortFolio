@@ -148,3 +148,14 @@
   .rf-editorial .rf-flow, .rf-editorial .rf-art-word, .rf-editorial .rf-signature-type { animation: none !important; transform: none !important; }
   .rf-editorial .rf-work-card img { transform: none !important; }
 }
+
+/* Keep large display type and animated headings within the narrow layout. */
+.rf-editorial .rf-section-heading > *, .rf-editorial .rf-work-info, .rf-editorial .rf-lab-visual { min-width: 0; }
+.rf-editorial .rf-section-heading h2 { overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .rf-editorial .rf-section-heading h2 { font-size: clamp(2.25rem, 11vw, 2.65rem); }
+  .rf-editorial #contact .rf-section-heading h2 { font-size: 2.65rem; }
+  .rf-editorial .rf-hero-top { flex-wrap: wrap; }
+  .rf-editorial .rf-about-profile h3 { overflow-wrap: anywhere; }
+  .rf-editorial .rf-lab-diagram { padding: .75rem; }
+}

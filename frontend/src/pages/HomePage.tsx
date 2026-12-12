@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import "../riverflow-editorial.css";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { Navbar } from "../layout/Navbar";
 import { Footer } from "../layout/Footer";

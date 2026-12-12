@@ -141,6 +141,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
         <div className="rf-work-index"><span>CAPTURA DE PRODUCTO</span><span>{project.timeToBuild}</span></div>
       </div>
       <div className="rf-work-info">
+        <span className="rf-editorial-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <span className="rf-kicker">{index === 0 ? "01 / Comercio electrónico" : index === 1 ? "02 / Productividad e IA" : "03 / Experiencia web"}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
@@ -163,7 +164,7 @@ function OpenSourceShowcase() {
     <section id="open-source" aria-labelledby="open-source-heading" className="mt-16 scroll-offset">
       <div className="rf-section-heading" data-rf-reveal="heading">
         <div><span className="rf-kicker">01.B / ENGINEERING LAB</span><h2 id="open-source-heading" className="rf-lab-heading">Open source<span className="rf-accent">.</span></h2></div>
-        <p>Herramientas para desarrolladores: automatizar la documentación, entender el código y hacer el trabajo de ingeniería reproducible.</p>
+        <p>El taller de RiverFlow: herramientas para documentar, comprender y hacer reproducible el trabajo de ingeniería.</p>
       </div>
       <div className="rf-lab-grid">
         {portfolioData.openSource.map((project, index) => (
@@ -197,7 +198,7 @@ export function Projects(): JSX.Element {
       <div className="container-main">
         <div className="rf-section-heading" data-rf-reveal="heading">
           <div><span className="rf-kicker">01 / TRABAJO SELECCIONADO</span><h2 id="projects-heading">Proyectos<span className="rf-accent">.</span></h2></div>
-          <p>Productos reales, problemas concretos y decisiones de ingeniería. Explora las demos, el código y la historia detrás de cada proyecto.</p>
+          <p>Una selección de productos reales. Cada uno tiene una historia: el problema, las decisiones de arquitectura y la experiencia que construí.</p>
         </div>
         <div className="rf-work-grid">
           {portfolioData.projects.map((project, index) => (

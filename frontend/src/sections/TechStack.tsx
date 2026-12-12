@@ -13,7 +13,7 @@ export function TechStack(): JSX.Element {
           <div><span className="rf-kicker">04 / CAJA DE HERRAMIENTAS</span><h2 id="stack-heading">Tecnologías<span className="rf-accent">.</span></h2></div>
           <p>Herramientas que utilizo en mis proyectos, organizadas por responsabilidad técnica.</p>
         </div>
-        <div className="grid gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-3">
+        <div className="rf-stack-grid grid gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-3">
           {groups.map((group, index) => (
             <div key={group.label} data-rf-reveal="card" data-rf-delay={index} className="bg-[var(--bg-secondary)] p-6 sm:p-8">
               <p className="rf-kicker text-[var(--accent)]">0{index + 1} / STACK</p>

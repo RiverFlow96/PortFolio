@@ -3,10 +3,14 @@ import { useEffect, useRef, type PointerEvent } from "react";
 import portfolioData from "../data/portfolio.json";
 
 // Projected curves give the identity an asymmetric, folded silhouette.
-const flowPath = (i: number) =>
-  `M -42 ${391 + i * 3} C ${108 + i * 2} ${459 - i * 4}, 419 ${362 + i * 3}, ${347 + i * 3} ${219 + i}
-  C ${277 - i * 2} ${81 + i}, ${130 + i} ${130 + i * 3}, ${200 + i * 2} ${239 - i * 4}
-  C ${260 + i} ${355 - i * 2}, 416 ${169 + i}, 530 ${84 + i * 5}`;
+const flowPath = (i: number) => {
+  // A ruled, folded ribbon: the family of curves is drawn in screen space.
+  const t = i / 41;
+  return `M ${-55 + t * 98} ${412 - t * 112}
+    C ${120 + t * 95} ${470 - t * 85}, ${454 - t * 56} ${365 - t * 185}, ${324 - t * 80} ${161 + t * 82}
+    C ${224 - t * 97} ${9 + t * 78}, ${84 + t * 96} ${86 + t * 153}, ${172 + t * 120} ${268 + t * 21}
+    S ${404 + t * 35} ${217 - t * 128}, 535 ${38 + t * 146}`;
+};
 
 export function Hero(): JSX.Element {
   const { profile, cta, social, projects } = portfolioData;
@@ -46,14 +50,14 @@ export function Hero(): JSX.Element {
     <section className="rf-hero scroll-offset" aria-label="Sección de presentación">
       <div className="container-main rf-hero-inner">
         <div className="rf-hero-top">
-          <span className="rf-kicker">RF / PORTAFOLIO DIGITAL</span>
+          <span className="rf-kicker">RIVERFLOW / PORTAFOLIO DIGITAL</span>
           <span className="rf-kicker"><i className="rf-status-dot" aria-hidden="true" /> {profile.status}</span>
         </div>
         <div className="rf-hero-grid">
           <div className="rf-hero-content">
-            <p className="rf-kicker rf-eyebrow">Yordany Almeda Riveron · Full stack</p>
-            <h1 className="rf-display">Construyo<br />software<span className="rf-accent">.</span><br /><span className="rf-outline">Con propósito.</span></h1>
-            <p className="rf-intro">Soy <strong>RiverFlow</strong>, desarrollador full stack. Creo aplicaciones web, APIs y automatizaciones con IA, desde la arquitectura hasta la interfaz.</p>
+            <p className="rf-kicker rf-eyebrow">Yordany Almeda Riveron / Ingeniería de software</p>
+            <h1 className="rf-display">Software<br />que fluye<span className="rf-accent">.</span><br /><span className="rf-outline">De la idea al sistema.</span></h1>
+            <p className="rf-intro">Soy <strong>RiverFlow</strong>. Diseño y construyo aplicaciones web, APIs y automatizaciones con IA. Del primer diagrama a la experiencia final.</p>
             <div className="rf-actions">
               <a className="rf-button rf-button-primary" href={cta.primary.href}>{cta.primary.text}<ArrowDown size={17} aria-hidden="true" /></a>
               <a className="rf-button" href={cta.secondary.href}>{cta.secondary.text}<ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -83,16 +87,16 @@ export function Hero(): JSX.Element {
                 </defs>
                 <ellipse cx="266" cy="250" rx="240" ry="210" fill="url(#rf-flow-halo)" />
                 <path d="M36 260H444M240 78V442" stroke="#f5e8db" strokeOpacity=".10" />
-                {Array.from({ length: 26 }, (_, i) => (
-                  <path key={i} d={flowPath(i)} stroke="url(#rf-flow-color)" strokeWidth={i % 5 === 0 ? "1.55" : ".75"} opacity={0.3 + i / 50} />
+                {Array.from({ length: 42 }, (_, i) => (
+                  <path key={i} d={flowPath(i)} stroke="url(#rf-flow-color)" strokeWidth={i % 5 === 0 ? "1.55" : ".75"} opacity={0.28 + i / 65} />
                 ))}
-                {[6, 13, 20].map((line, index) => (
+                {[9, 22, 35].map((line, index) => (
                   <path key={line} d={flowPath(line)} pathLength="100" className="rf-flow-signal" style={{ animationDelay: `${index * 160}ms` }} />
                 ))}
               </svg>
               <div className="rf-art-label"><span>FIG. 01 / FLOW FIELD</span><span>RIVERFLOW</span></div>
               <div className="rf-art-word"><span className="rf-signature-type">RF<b>.</b></span></div>
-              <div className="rf-art-bottom"><span>DISEÑO · INGENIERÍA</span><span>ENTRADA → SALIDA</span></div>
+              <div className="rf-art-bottom"><span>FORMA / FLUJO</span><span>ENTRADA → SALIDA</span></div>
             </div>
             <figure className="rf-hero-feature">
               <div className="rf-hero-feature-image">
@@ -114,7 +118,7 @@ export function Hero(): JSX.Element {
           </div>
         </div>
         <div className="rf-hero-bottom">
-          <span className="rf-kicker">REACT / TYPESCRIPT / PYTHON / DJANGO</span>
+          <span className="rf-kicker">FULL STACK / IA / AUTOMATIZACIÓN</span>
           <div className="rf-social">{social.filter(item => item.icon !== "facebook").map(item => (
             <a href={item.href} key={item.label} target={item.icon === "mail" ? undefined : "_blank"} rel={item.icon === "mail" ? undefined : "noopener noreferrer"}>{item.label}<ArrowUpRight size={12} aria-hidden="true" /></a>
           ))}</div>

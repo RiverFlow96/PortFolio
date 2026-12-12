@@ -12,7 +12,7 @@ export function HowIWork(): JSX.Element {
           <div><span className="rf-kicker">03 / METODOLOGÍA</span><h2 id="process-heading">Cómo trabajo<span className="rf-accent">.</span></h2></div>
           <p>Mi enfoque conecta diseño, desarrollo y validación. Cada decisión técnica debe tener un motivo.</p>
         </div>
-        <ol className="border-t border-[var(--border)]">
+        <ol className="rf-process-list border-t border-[var(--border)]">
           {steps.map((step, index) => (
             <li key={step.title} data-rf-reveal="row" data-rf-delay={index} className="grid gap-4 border-b border-[var(--border)] py-7 md:grid-cols-[5rem_1fr_1.2fr] md:items-start">
               <span className="font-mono text-sm text-[var(--accent)]">0{index + 1} /</span>

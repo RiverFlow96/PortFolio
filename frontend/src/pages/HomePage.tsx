@@ -13,7 +13,7 @@ export function HomePage() {
   const mainRef = useRef<HTMLElement>(null);
   useScrollReveal(mainRef);
   return (
-    <div className="rf-site min-h-screen">
+    <div className="rf-site rf-editorial min-h-screen">
       <a href="#main-content" className="rf-skip">Saltar al contenido</a>
       <Navbar />
       <main ref={mainRef} id="main-content" tabIndex={-1}>

@@ -24,8 +24,8 @@ export function About(): JSX.Element {
             </div>
           </div>
           <div className="rf-about-body" data-rf-reveal="card" data-rf-delay="1">
-            <span className="rf-kicker">DE LA IDEA AL PRODUCTO</span>
-            <p className="text-lg">Me interesa construir aplicaciones que resuelvan problemas concretos: desde una API y un modelo de datos hasta una interfaz accesible y fácil de usar.</p>
+            <span className="rf-kicker">PERSPECTIVA / SISTEMAS</span>
+            <p className="rf-about-statement">Me interesa construir aplicaciones que resuelvan problemas concretos: desde una API y un modelo de datos hasta una interfaz accesible y fácil de usar.</p>
             <p>Trabajo con React, TypeScript, Python y Django. Exploro la integración de inteligencia artificial en aplicaciones y flujos de automatización, con especial atención a la arquitectura, las pruebas y la mantenibilidad.</p>
             <div className="rf-about-stats">
               <div><strong>{(projects.length + openSource.length).toString().padStart(2, "0")}</strong><span>Proyectos seleccionados</span></div>

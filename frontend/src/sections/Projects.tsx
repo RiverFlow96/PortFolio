@@ -153,6 +153,67 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
   );
 }
 
+
+const liveDemos = [
+  {
+    slug: "pos-retail",
+    title: "POS Retail Platform",
+    category: "Punto de venta · Retail",
+    description: "Sistema de punto de venta para administrar productos, inventario y operaciones de tienda.",
+    url: "https://pos-retail-web.onrender.com",
+    tech: ["React", "TypeScript", "Django", "PostgreSQL"],
+    preview: "pos",
+  },
+  {
+    slug: "netsy-crm",
+    title: "Netsy CRM AI",
+    category: "CRM · Atención al cliente con IA",
+    description: "Plataforma omnicanal con inbox de atención, CRM, agenda y asistente de IA.",
+    url: "https://crm-personal-dev-7ryo.onrender.com",
+    tech: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
+    preview: "crm",
+  },
+];
+
+function LiveDemoShowcase() {
+  return (
+    <section className="live-demos" aria-labelledby="live-demos-heading">
+      <div className="rf-section-heading">
+        <h2 id="live-demos-heading">Aplicaciones en vivo<span className="rf-accent">.</span></h2>
+        <p>Demos web de productos full stack en desarrollo.</p>
+      </div>
+      <div className="live-demo-grid">
+        {liveDemos.map((demo) => (
+          <article className="live-demo-card" key={demo.slug}>
+            <div className={`live-demo-preview ${demo.preview}`} aria-hidden="true">
+              <div className="demo-window">
+                <div className="demo-bar"><i /><i /><i /><span>{demo.preview === "pos" ? "Caja / Nueva venta" : "Bandeja / Conversaciones"}</span></div>
+                {demo.preview === "pos" ? (
+                  <div className="pos-screen">
+                    <div className="pos-side"><b>RF</b><span>⌂</span><span>▦</span><span>▤</span><span>⚙</span></div>
+                    <div className="pos-main"><div className="pos-title"><b>Nueva venta</b><span>Buscar productos…</span></div><div className="pos-content"><div className="pos-items">{["Café molido","Leche entera","Pan artesanal","Queso"].map((name,i)=><div key={name}><i style={{background:["#d8c6a2","#e3eaf5","#e8d8c8","#eee4ca"][i]}}/><span>{name}<small>Producto · Disponible</small></span><b>${(3+i*1.5).toFixed(2)}</b></div>)}</div><aside><b>Resumen</b><span>4 artículos</span><strong>Total&nbsp;&nbsp; $16.50</strong><button>Completar venta</button></aside></div></div>
+                  </div>
+                ) : (
+                  <div className="crm-screen"><aside><b>NETSY</b>{["Inbox","Contactos","Agenda","Campañas"].map(x=><span key={x}>{x}</span>)}</aside><div className="crm-list"><b>Conversaciones</b>{["María Gómez","Carlos Pérez","Ana Rodríguez"].map((x,i)=><span key={x}><i style={{background:["#a4c8b8","#e7c29e","#b1bce3"][i]}}/>{x}<small>{["Consulta sobre el servicio","Necesito reservar una cita","Gracias por la información"][i]}</small></span>)}</div><div className="crm-chat"><b>María Gómez <small>WhatsApp · En línea</small></b><p>Hola, quisiera conocer más sobre sus servicios.</p><p>¡Hola María! Claro, con gusto te ayudo.</p><div>Escribe un mensaje…</div></div></div>
+                )}
+              </div>
+            </div>
+            <div className="live-demo-info">
+              <span className="rf-kicker">{demo.category}</span>
+              <h3>{demo.title}</h3>
+              <p>{demo.description}</p>
+              <ul className="rf-work-tech" aria-label={`Tecnologías de ${demo.title}`}>{demo.tech.map(tag=><li key={tag}>{tag}</li>)}</ul>
+              <a className="rf-work-case" href={demo.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir demo web de ${demo.title} en pestaña nueva`}>
+                Abrir demo web <ExternalLink size={16} aria-hidden="true"/>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function OpenSourceShowcase() {
   return (
     <section id="open-source" aria-labelledby="open-source-heading" className="mt-16 scroll-offset">
@@ -199,6 +260,7 @@ export function Projects(): JSX.Element {
             <ProjectCard key={project.title} project={project} index={index} onOpen={() => setSelectedProject(project)} />
           ))}
         </div>
+        <LiveDemoShowcase />
         <OpenSourceShowcase />
         <div className="mt-8 flex justify-end">
           <a href={`https://github.com/${portfolioData.config.githubUsername}`} target="_blank" rel="noopener noreferrer" className="rf-button">Ver más en GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>

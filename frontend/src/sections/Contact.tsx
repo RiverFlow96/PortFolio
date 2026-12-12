@@ -95,22 +95,12 @@ export function Contact(): JSX.Element {
       className="section-padding-lg scroll-offset relative"
       aria-labelledby="contact-heading"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,_var(--accent-dim)_0%,_transparent_70%)]" />
-      </div>
-
-      <div className="container-main relative z-10">
-        <div className="rf-section-heading" data-rf-reveal="heading">
-          <div><span className="rf-kicker">05 / CONTACTO</span><h2 id="contact-heading">¿Hablamos<span className="rf-accent">?</span></h2></div>
-          <p>Estoy abierto a oportunidades de desarrollo, colaboraciones y proyectos. Cuéntame qué quieres construir.</p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          <div className="space-y-8" data-rf-reveal="card">
-            <h3 className="text-xl font-semibold text-[var(--text-primary)]">
-              Conectemos
-            </h3>
-            <div className="flex flex-col gap-3">
+      <div className="container-main contact-grid">
+        <div data-rf-reveal="heading">
+          <h2 id="contact-heading">¿Hablamos?</h2>
+          <p>Cuéntame qué quieres construir.</p>
+          <a className="direct" href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a>
+          <div className="channels">
               {socials.map(
                 (social: { label: string; href: string; icon: string }) => (
                   <a
@@ -145,20 +135,8 @@ export function Contact(): JSX.Element {
                 ),
               )}
             </div>
-            <div className="p-6 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border)]">
-              <p className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider mb-2">
-                Correo directo
-              </p>
-              <a
-                href={`mailto:${contactConfig.email}`}
-                className="text-lg text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors font-medium [overflow-wrap:anywhere]"
-              >
-                {contactConfig.email}
-              </a>
-            </div>
           </div>
-
-          <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-5 sm:p-8" data-rf-reveal="card" data-rf-delay="1">
+          <div className="message" data-rf-reveal="card">
             <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-6">
               Envía un mensaje
             </h3>
@@ -231,7 +209,6 @@ export function Contact(): JSX.Element {
               </button>
             </form>
           </div>
-        </div>
       </div>
     </section>
   );

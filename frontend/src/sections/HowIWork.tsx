@@ -9,8 +9,7 @@ export function HowIWork(): JSX.Element {
     <section id="process" className="section-padding-lg scroll-offset" aria-labelledby="process-heading">
       <div className="container-main">
         <div className="rf-section-heading" data-rf-reveal="heading">
-          <div><span className="rf-kicker">03 / METODOLOGÍA</span><h2 id="process-heading">Cómo trabajo<span className="rf-accent">.</span></h2></div>
-          <p>Mi enfoque conecta diseño, desarrollo y validación. Cada decisión técnica debe tener un motivo.</p>
+          <div><h2 id="process-heading">Cómo trabajo<span className="rf-accent">.</span></h2></div>
         </div>
         <ol className="rf-process-list border-t border-[var(--border)]">
           {steps.map((step, index) => (

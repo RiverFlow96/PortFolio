@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ExternalLink, Github, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, X, LayoutGrid, Rows } from "lucide-react";
 import portfolioData from "../data/portfolio.json";
 
 type Project = (typeof portfolioData.projects)[number];
@@ -135,14 +135,8 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
       data-project-tone={["olive", "violet", "ember"][index]}
       className={`rf-work-card ${index === 0 ? "rf-work-feature scroll-offset" : ""}`}
     >
-      <div className="rf-work-visual">
-        <div className="rf-work-index"><span>PROYECTO / {String(index + 1).padStart(2, "0")}</span><span>{index === 0 ? "DESTACADO" : "DESARROLLO WEB"}</span></div>
-        <div className="rf-work-image"><div className="rf-work-chrome" aria-hidden="true"><span /><span /><span /></div><ProjectImage project={project} /></div>
-        <div className="rf-work-index"><span>CAPTURA DE PRODUCTO</span><span>{project.timeToBuild}</span></div>
-      </div>
+      <div className="rf-work-visual"><ProjectImage project={project} /></div>
       <div className="rf-work-info">
-        <span className="rf-editorial-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-        <span className="rf-kicker">{index === 0 ? "01 / Comercio electrónico" : index === 1 ? "02 / Productividad e IA" : "03 / Experiencia web"}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <ul aria-label="Tecnologías" className="rf-work-tech">
@@ -163,24 +157,20 @@ function OpenSourceShowcase() {
   return (
     <section id="open-source" aria-labelledby="open-source-heading" className="mt-16 scroll-offset">
       <div className="rf-section-heading" data-rf-reveal="heading">
-        <div><span className="rf-kicker">01.B / ENGINEERING LAB</span><h2 id="open-source-heading" className="rf-lab-heading">Open source<span className="rf-accent">.</span></h2></div>
-        <p>El taller de RiverFlow: herramientas para documentar, comprender y hacer reproducible el trabajo de ingeniería.</p>
+        <div><h2 id="open-source-heading" className="rf-lab-heading">Open source<span className="rf-accent">.</span></h2></div>
+        <p>Herramientas para documentar código y organizar el desarrollo de software.</p>
       </div>
       <div className="rf-lab-grid">
         {portfolioData.openSource.map((project, index) => (
           <article key={project.slug} id={project.slug} data-rf-reveal="card" data-rf-delay={index} className="rf-lab-card scroll-offset">
-            <div className="rf-lab-visual">
-              <div className="rf-work-index"><span>LAB / {String(index + 1).padStart(2, "0")}</span><span>PUBLIC REPOSITORY</span></div>
-              <div className="rf-lab-diagram" aria-label="Flujo conceptual de la herramienta">
-                <ol>{project.steps.map((step, i) => <li key={step}><span className="rf-lab-number">0{i + 1}</span><span>{step}</span>{i !== project.steps.length - 1 && <span className="rf-lab-arrow" aria-hidden="true">↓</span>}</li>)}</ol>
-              </div>
-              <p className="rf-kicker">Esquema conceptual · flujo de trabajo</p>
-            </div>
             <div className="rf-work-info">
               <span className="rf-kicker">{project.category}</span>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
-              <ul className="rf-lab-features">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+              <details><summary>Cómo funciona</summary>
+                <p>{project.steps.join(" → ")}</p>
+                <ul className="rf-lab-features">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+              </details>
               <ul className="rf-work-tech" aria-label="Tecnologías">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
               <div className="rf-work-actions"><a href={project.github} target="_blank" rel="noopener noreferrer" className="rf-button" aria-label={`Código de ${project.title} (nueva pestaña)`}>Ver repositorio <Github size={16} aria-hidden="true" /></a></div>
             </div>
@@ -192,15 +182,19 @@ function OpenSourceShowcase() {
 }
 
 export function Projects(): JSX.Element {
+  const [list, setList] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   return (
     <section id="projects" className="section-padding-lg scroll-offset" aria-labelledby="projects-heading">
       <div className="container-main">
         <div className="rf-section-heading" data-rf-reveal="heading">
-          <div><span className="rf-kicker">01 / TRABAJO SELECCIONADO</span><h2 id="projects-heading">Proyectos<span className="rf-accent">.</span></h2></div>
-          <p>Una selección de productos reales. Cada uno tiene una historia: el problema, las decisiones de arquitectura y la experiencia que construí.</p>
+          <h2 id="projects-heading">Proyectos<span className="rf-accent">.</span></h2>
+          <div role="group" aria-label="Vista de proyectos" className="switch">
+            <button aria-label="Cuadrícula" aria-pressed={!list} onClick={() => setList(false)}><LayoutGrid size={19} /></button>
+            <button aria-label="Lista" aria-pressed={list} onClick={() => setList(true)}><Rows size={19} /></button>
+          </div>
         </div>
-        <div className="rf-work-grid">
+        <div className={list ? "rf-work-grid list" : "rf-work-grid"}>
           {portfolioData.projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} onOpen={() => setSelectedProject(project)} />
           ))}

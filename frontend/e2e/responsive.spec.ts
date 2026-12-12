@@ -59,59 +59,46 @@ test("mobile navigation opens and the page has no horizontal overflow", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
-test("editorial signal respects reduced motion and sticky navigation remains opaque", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const signal = page.locator(".rf-flow-signal").first();
-  await expect(signal).toHaveCSS("animation-name", "rf-signal-pass");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(signal).toHaveCSS("animation-name", "none");
-
-  const navigation = page.getByRole("navigation", { name: "Navegación principal" });
-  await page.evaluate(() => scrollTo(0, 100));
-  await expect(navigation).toHaveCSS("background-color", "rgb(21, 19, 17)");
-});
-
-test("the hero presents a real featured project on mobile without hiding the primary action", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const hero = page.getByRole("region", { name: "Sección de presentación" });
-  const primary = hero.getByRole("link", { name: "Ver proyectos", exact: true });
-  await expect(primary).toBeInViewport();
-  await expect(primary).toHaveAttribute("href", "#projects");
-  const image = hero.getByRole("img", { name: "Vista de la interfaz real de FreeMarket" });
-  await expect(image).toHaveJSProperty("naturalWidth", 1905);
-  await expect(image).toBeInViewport();
-  await hero.getByRole("link", { name: "Ver FreeMarket en Proyectos" }).click();
-  await expect(page).toHaveURL(/#featured-project$/);
-  const featured = page.locator("#featured-project");
-  await expect(featured.getByRole("heading", { name: "FreeMarket" })).toBeInViewport();
-  await expect(featured).toBeFocused();
-});
-
-test("Flow Field traces a real sequence once and ignores touch and reduced motion", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const field = page.locator(".rf-hero-signature");
-  await expect(field).toHaveAttribute("data-rf-motion", "ready");
-  const pulse = field.locator(".rf-flow-signal").first();
-  const sample = await pulse.evaluate(element => {
-    const animation = element.getAnimations()[0];
-    animation.pause();
-    animation.currentTime = 620;
-    const first = getComputedStyle(element).strokeDashoffset;
-    animation.currentTime = 1510;
-    const second = getComputedStyle(element).strokeDashoffset;
-    return { first, second, repeats: animation.effect?.getTiming().iterations };
+for (const width of [390, 1440]) {
+  test(`source preview and project navigation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const editor = page.locator(".editor");
+    await expect(editor).toContainText("URLSearchParams");
+    await editor.getByRole("button", { name: "views.py" }).click();
+    await expect(editor).toContainText("get_queryset");
+    await expect(editor.getByRole("link")).toHaveAttribute("href", /views.py#L28-L36$/);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const primary = page.getByRole("link", { name: "Ver proyectos", exact: true });
+    await expect(primary).toBeInViewport();
+    await primary.click();
+    await expect(page).toHaveURL(/#projects$/);
+    await expect(page.locator("#projects-heading")).toBeInViewport();
+    await expect(page.locator("header")).toHaveCSS("background-color", "rgb(248, 249, 252)");
   });
-  expect(sample.first).not.toEqual(sample.second);
-  expect(sample.repeats).toBe(1);
-  await field.dispatchEvent("pointermove", { pointerType: "touch", clientX: 50, clientY: 80 });
-  expect(await field.evaluate(el => el.style.getPropertyValue("--rf-tilt-x"))).toBe("");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(pulse).toHaveCSS("animation-name", "none");
-  await expect(field.locator(".rf-signature-type")).toHaveCSS("animation-name", "none");
+}
+
+test("mobile list hides previews and keeps demos accessible", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lista", exact: true }).click();
+  await expect(page.locator(".rf-work-visual").first()).toBeHidden();
+  await expect(page.getByRole("link", { name: /Demo de FreeMarket/ })).toBeVisible();
+});
+
+test("source walkthrough follows the request and stops on manual selection", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  const demo = page.locator(".walkthrough");
+  await expect(page.locator(".lead em")).toHaveCSS("animation-name", "none");
+  await demo.click();
+  await expect(page.locator(".source-row[data-highlight=true]").first()).toContainText("URLSearchParams");
+  await demo.click();
+  await expect(demo).toContainText("Continuar");
+  await demo.click();
+  await expect(demo).toContainText("Django prepara", {timeout:10000});
+  await page.getByRole("button",{name:"useProducts.ts"}).click();
+  await expect(demo).toContainText("Ver flujo de búsqueda");
+  await expect(page.locator(".source-row[data-highlight=true]")).toHaveCount(0);
 });

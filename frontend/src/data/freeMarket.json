@@ -1,0 +1,36 @@
+[
+  {
+    "file": "useProducts.ts",
+    "path": "frontend/src/hooks/useProducts.ts",
+    "line": 34,
+    "lines": [
+      "const params = new URLSearchParams();",
+      "if (searchTerm) {",
+      "  params.set('search', searchTerm);",
+      "}",
+      "const queryString = params.toString();",
+      "const url = queryString",
+      "  ? `/api/v1/products/?${queryString}`",
+      "  : \"/api/v1/products/\";",
+      "",
+      "const cacheKey = url;",
+      "const cached = productCache.get(cacheKey);"
+    ]
+  },
+  {
+    "file": "views.py",
+    "path": "backend/apps/products/views.py",
+    "line": 28,
+    "lines": [
+      "def get_queryset(self):",
+      "    queryset = Product.objects.select_related(",
+      "        \"category\", \"seller\"",
+      "    ).prefetch_related(\"images\")",
+      "",
+      "    # Search filter - ahora como query param ?search= en lugar de acción",
+      "    search = self.request.query_params.get(\"search\", None)",
+      "    if search:",
+      "        queryset = queryset.filter(name__icontains=search)"
+    ]
+  }
+]

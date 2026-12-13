@@ -33,7 +33,6 @@ export function Contact(): JSX.Element {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
-  const [activationPending, setActivationPending] = useState(false);
   const mailtoFallback = `mailto:${contactConfig.email}?subject=${encodeURIComponent(contactConfig.subject)}&body=${encodeURIComponent(`${formData.message.trim()}\n\nNombre: ${formData.name.trim()}\nCorreo: ${formData.email.trim()}`)}`;
 
   const validateForm = (): boolean => {
@@ -54,14 +53,10 @@ export function Contact(): JSX.Element {
   const handleSubmit = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
     if (status === "loading" || !validateForm()) return;
-    setActivationPending(false);
 
     setStatus("loading");
     try {
-      const endpoint = window.location.origin === "https://riverflow.dpdns.org"
-        ? "/api/contact"
-        : `https://formsubmit.co/ajax/${encodeURIComponent(contactConfig.email)}`;
-      const response = await fetch(endpoint, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -71,19 +66,11 @@ export function Contact(): JSX.Element {
           name: formData.name.trim(),
           email: formData.email.trim(),
           message: formData.message.trim(),
-          _subject: contactConfig.subject,
-          _replyto: formData.email.trim(),
-          _template: "table",
         }),
       });
 
-      const result: { success?: boolean | string; message?: string } = await response.json();
-      if (typeof result.message === "string" && /needs activation|not activated|activation required|will be activ(?:ated|ed)|confirm your (?:form|email)/i.test(result.message)) {
-        setActivationPending(true);
-        setStatus("error");
-        return;
-      }
-      if (!response.ok || (result.success !== true && result.success !== "true")) {
+      const result: { success?: boolean } = await response.json();
+      if (!response.ok || result.success !== true) {
         throw new Error("No se pudo enviar el mensaje");
       }
 
@@ -97,7 +84,6 @@ export function Contact(): JSX.Element {
   const handleChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setStatus("idle");
-    setActivationPending(false);
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
@@ -153,7 +139,7 @@ export function Contact(): JSX.Element {
               Envía un mensaje
             </h3>
             <p className="text-sm text-[var(--text-muted)] mb-5">
-              El mensaje se enviará a mi correo mediante <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--text-secondary)]">FormSubmit</a>.
+              Recibiré tu mensaje por correo a través de Resend.
             </p>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
@@ -221,7 +207,7 @@ export function Contact(): JSX.Element {
               </button>
               {status === "error" && (
                 <div role="alert" className="space-y-2 text-sm text-[var(--text-secondary)]">
-                  <p>{activationPending ? "El servicio de correo está pendiente de activación. No podemos confirmar la entrega de tu mensaje." : "No hemos podido confirmar la entrega. Tu mensaje sigue aquí."}</p>
+                  <p>No hemos podido confirmar la entrega. Tu mensaje sigue aquí.</p>
                   <a href={mailtoFallback} className="underline text-[var(--text-primary)]">Enviar desde mi aplicación de correo</a>
                 </div>
               )}

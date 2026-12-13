@@ -14,7 +14,7 @@ test("initial HTML exposes canonical metadata before scripts execute", async ({ 
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", "https://riverflow.dpdns.org/");
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /automatización con IA/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /aplicaciones para ventas, operaciones y atención al cliente/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /https:\/\/riverflow\.dpdns\.org\//);
     const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) || "{}");
     expect(data.alternateName).toBe("RiverFlow");

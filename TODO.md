@@ -2,7 +2,7 @@
 
 ## Producto y frontend
 
-- [ ] Verificar la entrega real del formulario por email. La integración FormSubmit y los estados de éxito/error están implementados y probados con mocks; falta completar la activación de FormSubmit y confirmar la recepción del mensaje en la bandeja destino.
+- [ ] Verificar la entrega real del formulario por email. La integración Resend mediante Cloudflare Pages y los estados de éxito/error están implementados; falta confirmar la recepción del mensaje en la bandeja destino.
 - [x] Actualizar canonical, Open Graph, Twitter Cards, JSON-LD, `robots.txt` y sitemap al dominio activo `https://riverflow.dpdns.org/`.
 - [x] Retirar Google Analytics porque solo tenía el ID de ejemplo `G-XXXXXXXXXX`.
 - [x] Compartir la solicitud GitHub entre consumidores durante la vida de la página.

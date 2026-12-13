@@ -55,6 +55,7 @@ export function Contact(): JSX.Element {
     e.preventDefault();
     if (status === "loading" || !validateForm()) return;
 
+    setDeliveryError(null);
     setStatus("loading");
     try {
       const response = await fetch("/api/contact", {
@@ -210,7 +211,7 @@ export function Contact(): JSX.Element {
               </button>
               {status === "error" && (
                 <div role="alert" className="space-y-2 text-sm text-[var(--text-secondary)]">
-                  <p>{deliveryError === "missing_key" ? "El servicio de correo no tiene su clave configurada." : deliveryError === "provider_rejected" ? "El proveedor de correo rechazó la solicitud." : deliveryError === "network" ? "El servidor no pudo conectarse con el proveedor de correo." : "No hemos podido confirmar la entrega. Tu mensaje sigue aquí."}</p>
+                  <p>{deliveryError === "missing_key" ? "El servicio de correo no tiene su clave configurada." : deliveryError === "provider_auth" ? "El proveedor de correo rechazó la autorización del servidor." : deliveryError === "rate_limited" ? "El servicio de correo está temporalmente ocupado. Intenta más tarde." : deliveryError === "provider_rejected" ? "El proveedor de correo rechazó la solicitud." : deliveryError === "network" ? "El servidor no pudo conectarse con el proveedor de correo." : "No hemos podido confirmar la entrega. Tu mensaje sigue aquí."}</p>
                   <a href={mailtoFallback} className="underline text-[var(--text-primary)]">Enviar desde mi aplicación de correo</a>
                 </div>
               )}

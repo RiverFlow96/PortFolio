@@ -16,6 +16,18 @@ describe("contact function", () => {
     expect(response.status).toBe(400);
     expect(fetch).not.toHaveBeenCalled();
   });
+  it("rejects a populated honeypot without sending email", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    const response = await onRequestPost({request:request({name:"QA",email:"qa@example.com",message:"A test contact message",website:"spam.example"}),env});
+    expect(response.status).toBe(400);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it("rejects oversized content without Content-Length", async () => {
+    vi.stubGlobal("fetch",vi.fn());
+    const response = await onRequestPost({request:request({message:"x".repeat(33000)}),env});
+    expect(response.status).toBe(413);
+    expect(fetch).not.toHaveBeenCalled();
+  });
   it.each([[401,"provider_auth"],[403,"provider_auth"],[500,"provider_rejected"],[429,"rate_limited"]])("reports upstream %i safely", async (status,code) => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("sensitive upstream body",{status})));
     const response = await onRequestPost({request:request(),env});

@@ -6,8 +6,10 @@ test("English is the default and Spanish selection persists", async ({ page }) =
   await expect(page.getByRole("heading", {level:1})).toHaveText("Full Stack Developer");
   await expect(page.getByRole("button", {name:"English"})).toHaveAttribute("aria-pressed","true");
   await expect(page.getByRole("heading", {name:"Live applications."})).toBeVisible();
+  await expect(page.getByRole("link", {name:"Download CV (PDF)"})).toHaveAttribute("href", /CV-EN\.pdf$/);
   await page.getByRole("button", {name:"Español"}).click();
   await expect(page.locator("html")).toHaveAttribute("lang","es");
+  await expect(page.getByRole("link", {name:"Descargar CV (PDF)"})).toHaveAttribute("href", /CV-ES\.pdf$/);
   await expect(page.getByRole("heading", {level:1})).toHaveText("Desarrollador Full Stack");
   await page.reload();
   await expect(page.getByRole("button", {name:"Español"})).toHaveAttribute("aria-pressed","true");

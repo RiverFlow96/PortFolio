@@ -34,8 +34,8 @@ test("SEO metadata and crawler files use the active custom domain", async ({ pag
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const siteUrl = "https://riverflow.dpdns.org/";
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", siteUrl);
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", siteUrl);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", siteUrl + "es/");
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", siteUrl + "es/");
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     "content",
     `${siteUrl}Ecommerce-Screenshot.png`,

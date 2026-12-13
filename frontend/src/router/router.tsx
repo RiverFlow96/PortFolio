@@ -6,6 +6,7 @@ export function Router() {
         <BrowserRouter basename={import.meta.env.BASE_URL}>
             <Routes>
                 <Route path="/" Component={HomePage} />
+                <Route path="/es" Component={HomePage} />
             </Routes>
         </BrowserRouter>
     );

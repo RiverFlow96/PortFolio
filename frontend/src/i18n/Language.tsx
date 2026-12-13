@@ -12,10 +12,19 @@ const description = { en: "Yordany Almeda Riveron builds applications for sales,
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() => {
+    if (window.location.pathname.replace(/\/$/, "").endsWith("/es")) return "es";
     try { return localStorage.getItem(key) === "es" ? "es" : "en"; } catch { return "en"; }
   });
   useEffect(() => {
     try { localStorage.setItem(key, language); } catch { /* storage can be unavailable */ }
+    const base = import.meta.env.BASE_URL;
+    const localizedPath = base + (language === "es" ? "es/" : "");
+    if (location.pathname !== localizedPath) {
+      history.replaceState(history.state, "", localizedPath + location.search + location.hash);
+    }
+    const canonical = "https://riverflow.dpdns.org/" + (language === "es" ? "es/" : "");
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical);
     document.documentElement.lang = language;
     document.title = title[language];
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {

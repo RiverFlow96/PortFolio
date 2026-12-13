@@ -29,11 +29,17 @@ export async function onRequestPost({ request, env }) {
         text: "Nombre: " + name.trim() + "\nCorreo: " + email + "\n\n" + message.trim(),
       }),
     });
-    if (!response.ok) return fail(response.status === 429 ? 429 : 502, response.status === 429 ? "rate_limited" : "provider_rejected");
+    // A 502 can be replaced with a generic edge error page; preserve the
+    // structured failure contract using 424 (failed dependency).
+    if (!response.ok) {
+      if (response.status === 429) return fail(429, "rate_limited");
+      if (response.status === 401 || response.status === 403) return fail(424, "provider_auth");
+      return fail(424, "provider_rejected");
+    }
     const result = await response.json();
-    if (typeof result.id !== "string" || !result.id.trim()) return fail(502);
+    if (typeof result.id !== "string" || !result.id.trim()) return fail(424, "provider_response");
     return Response.json({ success: true });
   } catch {
-    return fail(502, "network");
+    return fail(424, "network");
   }
 }

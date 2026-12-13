@@ -22,6 +22,13 @@ describe("contact function", () => {
     expect(response.status).toBe(status===429?429:424);
     expect(await response.json()).toEqual({success:false,code});
   });
+  it("never follows a provider redirect containing credentials", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null,{status:302,headers:{Location:"https://example.com"}})));
+    const response = await onRequestPost({request:request(),env});
+    expect(response.status).toBe(424);
+    expect(await response.json()).toEqual({success:false,code:"provider_rejected"});
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
   it("preserves a structured network error", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("sensitive details")));
     const response = await onRequestPost({request:request(),env});
@@ -32,5 +39,6 @@ describe("contact function", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({id:"message-id"})));
     const response = await onRequestPost({request:request(),env});
     expect(await response.json()).toEqual({success:true});
+    expect(fetch).toHaveBeenCalledWith("https://api.resend.com/emails", expect.objectContaining({redirect:"manual"}));
   });
 });

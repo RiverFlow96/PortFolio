@@ -33,6 +33,7 @@ export function Contact(): JSX.Element {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [deliveryError, setDeliveryError] = useState<string | null>(null);
   const mailtoFallback = `mailto:${contactConfig.email}?subject=${encodeURIComponent(contactConfig.subject)}&body=${encodeURIComponent(`${formData.message.trim()}\n\nNombre: ${formData.name.trim()}\nCorreo: ${formData.email.trim()}`)}`;
 
   const validateForm = (): boolean => {
@@ -69,11 +70,13 @@ export function Contact(): JSX.Element {
         }),
       });
 
-      const result: { success?: boolean } = await response.json();
+      const result: { success?: boolean; code?: string } = await response.json();
       if (!response.ok || result.success !== true) {
+        setDeliveryError(result.code || "unknown");
         throw new Error("No se pudo enviar el mensaje");
       }
 
+      setDeliveryError(null);
       setFormData({ name: "", email: "", message: "" });
       setStatus("success");
     } catch {
@@ -207,7 +210,7 @@ export function Contact(): JSX.Element {
               </button>
               {status === "error" && (
                 <div role="alert" className="space-y-2 text-sm text-[var(--text-secondary)]">
-                  <p>No hemos podido confirmar la entrega. Tu mensaje sigue aquí.</p>
+                  <p>{deliveryError === "missing_key" ? "El servicio de correo no tiene su clave configurada." : deliveryError === "provider_rejected" ? "El proveedor de correo rechazó la solicitud." : deliveryError === "network" ? "El servidor no pudo conectarse con el proveedor de correo." : "No hemos podido confirmar la entrega. Tu mensaje sigue aquí."}</p>
                   <a href={mailtoFallback} className="underline text-[var(--text-primary)]">Enviar desde mi aplicación de correo</a>
                 </div>
               )}

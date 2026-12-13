@@ -33,6 +33,8 @@ export function Contact(): JSX.Element {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [activationPending, setActivationPending] = useState(false);
+  const mailtoFallback = `mailto:${contactConfig.email}?subject=${encodeURIComponent(contactConfig.subject)}&body=${encodeURIComponent(`${formData.message.trim()}\n\nNombre: ${formData.name.trim()}\nCorreo: ${formData.email.trim()}`)}`;
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -51,7 +53,8 @@ export function Contact(): JSX.Element {
 
   const handleSubmit = async (e: FormEvent): Promise<void> => {
     e.preventDefault();
-    if (!validateForm()) return;
+    if (status === "loading" || !validateForm()) return;
+    setActivationPending(false);
 
     setStatus("loading");
     try {
@@ -71,7 +74,12 @@ export function Contact(): JSX.Element {
         }),
       });
 
-      const result: { success?: boolean | string } = await response.json();
+      const result: { success?: boolean | string; message?: string } = await response.json();
+      if (typeof result.message === "string" && /needs activation|not activated|activation required|will be activ(?:ated|ed)|confirm your (?:form|email)/i.test(result.message)) {
+        setActivationPending(true);
+        setStatus("error");
+        return;
+      }
       if (!response.ok || (result.success !== true && result.success !== "true")) {
         throw new Error("No se pudo enviar el mensaje");
       }
@@ -86,6 +94,7 @@ export function Contact(): JSX.Element {
   const handleChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setStatus("idle");
+    setActivationPending(false);
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
@@ -207,6 +216,12 @@ export function Contact(): JSX.Element {
                 {status === "loading" ? <Loader2 className="w-5 h-5 animate-spin" /> : status === "success" ? <CheckCircle className="w-5 h-5" /> : status === "error" ? <AlertCircle className="w-5 h-5" /> : <Send className="w-5 h-5" />}
                 {status === "loading" ? "Enviando..." : status === "success" ? contactConfig.successMessage : status === "error" ? contactConfig.errorMessage : "Enviar mensaje"}
               </button>
+              {status === "error" && (
+                <div role="alert" className="space-y-2 text-sm text-[var(--text-secondary)]">
+                  <p>{activationPending ? "El servicio de correo está pendiente de activación. No podemos confirmar la entrega de tu mensaje." : "No hemos podido confirmar la entrega. Tu mensaje sigue aquí."}</p>
+                  <a href={mailtoFallback} className="underline text-[var(--text-primary)]">Enviar desde mi aplicación de correo</a>
+                </div>
+              )}
             </form>
           </div>
       </div>

@@ -25,7 +25,7 @@ function fillContactForm() {
 }
 
 describe("Contact form", () => {
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn());
@@ -73,5 +73,32 @@ describe("Contact form", () => {
       expect(screen.getByRole("button", { name: "No se pudo enviar el mensaje." })).toBeTruthy(),
     );
     expect((screen.getByLabelText("Tu mensaje") as HTMLTextAreaElement).value).toBe("Quisiera conversar sobre un proyecto.");
+  });
+  it("reports activation pending instead of claiming success and offers an email fallback", async () => {
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: "false", message: "This form needs Activation." }),
+    } as Response);
+    render(<Contact />);
+    fillContactForm();
+    fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("pendiente de activación"));
+    expect(screen.queryByRole("button", { name: "Mensaje enviado correctamente." })).toBeNull();
+    expect((screen.getByLabelText("Tu mensaje") as HTMLTextAreaElement).value).toBe("Quisiera conversar sobre un proyecto.");
+    const fallback = screen.getByRole("link", { name: "Enviar desde mi aplicación de correo" });
+    expect(fallback.getAttribute("href")).toContain("mailto:contact@example.com?");
+    expect(decodeURIComponent(fallback.getAttribute("href") || "")).toContain("Quisiera conversar sobre un proyecto.");
+  });
+
+  it("does not claim success even if an activation response has a truthy success field", async () => {
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: true, message: "This form needs Activation." }),
+    } as Response);
+    render(<Contact />);
+    fillContactForm();
+    fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("pendiente de activación"));
+    expect(screen.queryByRole("button", { name: "Mensaje enviado correctamente." })).toBeNull();
   });
 });

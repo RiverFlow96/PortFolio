@@ -137,7 +137,7 @@ docs/
 
 - Actualiza el contenido en [portfolio.json](frontend/src/data/portfolio.json).
 - La API pública de GitHub se consulta desde el navegador; no requiere un token privado.
-- Configura `RESEND_API_KEY` como secreto de Cloudflare Pages en producción y vuelve a desplegar. El remitente de prueba solo funciona para el correo de la cuenta de Resend. Para un dominio verificado configura `RESEND_FROM`. En alojamientos estáticos se ofrece el enlace de correo manual.
+- Configura `RESEND_API_KEY` como secreto de Cloudflare Pages en producción y crea un nuevo despliegue para que entre en vigor. El remitente de prueba solo funciona para el correo de la cuenta de Resend. Para un dominio verificado configura `RESEND_FROM`. En alojamientos estáticos se ofrece el enlace de correo manual.
 - Cloudflare Pages (dominio principal): raíz `frontend/`, build `npm run build`, publicación de `dist/`.
 - Render (alternativa existente): raíz `frontend/`, instalación `npm ci`, build `npm run build`, publicación de `dist/`.
 - GitHub Pages: el CI usa `VITE_BASE_PATH=/PortFolio/`.

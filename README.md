@@ -38,7 +38,7 @@ Las imágenes se capturan con Chromium sobre el build real, sin recrear la inter
 | Flow Field y scroll | SVG reactivo, entradas coordinadas y movimiento reducido |
 | Casos de estudio | Capturas, funcionalidades, arquitectura conceptual y enlaces al código |
 | Engineering Lab | Herramientas públicas de documentación y análisis de código |
-| Perfil y contacto | API pública de GitHub y formulario FormSubmit |
+| Perfil y contacto | API pública de GitHub y formulario Resend |
 | Accesibilidad y SEO | Navegación por teclado, foco de diálogos y metadatos estáticos |
 
 **Trabajo seleccionado**
@@ -67,9 +67,9 @@ Python, Django, PostgreSQL, Java y automatización con IA aparecen en los **proy
 
 ## 04 / Arquitectura
 
-![Arquitectura: código fuente → build estático → hosting → navegador; datos locales, GitHub API y FormSubmit; CI valida y publica GitHub Pages](docs/assets/readme/architecture.svg)
+![Arquitectura: código fuente → build estático → hosting → navegador; datos locales, GitHub API y Resend; CI valida y publica GitHub Pages](docs/assets/readme/architecture.svg)
 
-El navegador ejecuta la SPA React. El contenido editorial se empaqueta desde [portfolio.json](frontend/src/data/portfolio.json). Los datos públicos se consultan mediante GitHub y el contacto utiliza FormSubmit. Render sirve el sitio principal; GitHub Pages es un despliegue alternativo. No existe un backend Django en este repositorio.
+El navegador ejecuta la SPA React. El contenido editorial se empaqueta desde [portfolio.json](frontend/src/data/portfolio.json). Los datos públicos se consultan mediante GitHub y el contacto utiliza Resend. Render sirve el sitio principal; GitHub Pages es un despliegue alternativo. No existe un backend Django en este repositorio.
 
 ## 05 / Ingeniería y calidad
 
@@ -137,7 +137,7 @@ docs/
 
 - Actualiza el contenido en [portfolio.json](frontend/src/data/portfolio.json).
 - La API pública de GitHub se consulta desde el navegador; no requiere un token privado.
-- FormSubmit puede solicitar la confirmación de la dirección receptora antes del primer envío.
+- Configura `RESEND_API_KEY` como secreto de Cloudflare Pages en producción y vuelve a desplegar. El remitente de prueba solo funciona para el correo de la cuenta de Resend. Para un dominio verificado configura `RESEND_FROM`. En alojamientos estáticos se ofrece el enlace de correo manual.
 - Cloudflare Pages (dominio principal): raíz `frontend/`, build `npm run build`, publicación de `dist/`.
 - Render (alternativa existente): raíz `frontend/`, instalación `npm ci`, build `npm run build`, publicación de `dist/`.
 - GitHub Pages: el CI usa `VITE_BASE_PATH=/PortFolio/`.

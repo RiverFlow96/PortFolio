@@ -44,7 +44,7 @@ describe("Contact form", () => {
   it("sends valid content and shows the success state", async () => {
     vi.mocked(fetch).mockResolvedValue({
       ok: true,
-      json: async () => ({ success: "true" }),
+      json: async () => ({ success: true }),
     } as Response);
     render(<Contact />);
     fillContactForm();
@@ -54,7 +54,7 @@ describe("Contact form", () => {
       expect(screen.getByRole("button", { name: "Mensaje enviado correctamente." })).toBeTruthy(),
     );
     expect(fetch).toHaveBeenCalledWith(
-      "https://formsubmit.co/ajax/contact%40example.com",
+      "/api/contact",
       expect.objectContaining({ method: "POST" }),
     );
     expect((screen.getByLabelText("Tu nombre") as HTMLInputElement).value).toBe("");
@@ -74,15 +74,15 @@ describe("Contact form", () => {
     );
     expect((screen.getByLabelText("Tu mensaje") as HTMLTextAreaElement).value).toBe("Quisiera conversar sobre un proyecto.");
   });
-  it("reports activation pending instead of claiming success and offers an email fallback", async () => {
+  it("handles unavailable delivery and offers an email fallback", async () => {
     vi.mocked(fetch).mockResolvedValue({
       ok: true,
-      json: async () => ({ success: "false", message: "This form needs Activation." }),
+      json: async () => ({ success: false }),
     } as Response);
     render(<Contact />);
     fillContactForm();
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
-    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("pendiente de activación"));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Tu mensaje sigue aquí"));
     expect(screen.queryByRole("button", { name: "Mensaje enviado correctamente." })).toBeNull();
     expect((screen.getByLabelText("Tu mensaje") as HTMLTextAreaElement).value).toBe("Quisiera conversar sobre un proyecto.");
     const fallback = screen.getByRole("link", { name: "Enviar desde mi aplicación de correo" });
@@ -90,15 +90,15 @@ describe("Contact form", () => {
     expect(decodeURIComponent(fallback.getAttribute("href") || "")).toContain("Quisiera conversar sobre un proyecto.");
   });
 
-  it("does not claim success even if an activation response has a truthy success field", async () => {
+  it("rejects a string success value", async () => {
     vi.mocked(fetch).mockResolvedValue({
       ok: true,
-      json: async () => ({ success: true, message: "This form needs Activation." }),
+      json: async () => ({ success: "true" }),
     } as Response);
     render(<Contact />);
     fillContactForm();
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
-    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("pendiente de activación"));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Tu mensaje sigue aquí"));
     expect(screen.queryByRole("button", { name: "Mensaje enviado correctamente." })).toBeNull();
   });
 });

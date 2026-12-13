@@ -3,7 +3,7 @@ import portfolio from "../../src/data/portfolio.json";
 const origin = "https://riverflow.dpdns.org";
 const fail = status => Response.json({ success: false }, { status });
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
   if (request.headers.get("origin") !== origin) return fail(403);
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return fail(415);
   if (Number(request.headers.get("content-length")) > 32768) return fail(413);
@@ -13,20 +13,26 @@ export async function onRequestPost({ request }) {
       typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       typeof message !== "string" || message.trim().length < 10 || message.length > 8000) return fail(400);
 
+  const key = env.RESEND_API_KEY?.trim();
+  if (!key) return fail(503);
   try {
-    const response = await fetch("https://formsubmit.co/ajax/" + portfolio.contact.email, {
+    const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       redirect: "error",
       signal: AbortSignal.timeout(10000),
-      headers: { "Content-Type": "application/json", Accept: "application/json",
-        Origin: origin, Referer: origin + "/" },
-      body: JSON.stringify({ name, email, message, _replyto: email,
-        _subject: portfolio.contact.subject, _template: "table", _url: origin + "/" }),
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+      body: JSON.stringify({
+        from: env.RESEND_FROM || "Portafolio <onboarding@resend.dev>",
+        to: [portfolio.contact.email],
+        subject: portfolio.contact.subject,
+        reply_to: email,
+        text: "Nombre: " + name.trim() + "\nCorreo: " + email + "\n\n" + message.trim(),
+      }),
     });
+    if (!response.ok) return fail(response.status === 429 ? 429 : 502);
     const result = await response.json();
-    return Response.json({ success: response.ok && (result.success === true || result.success === "true"),
-      message: typeof result.message === "string" ? result.message : "" },
-      { status: response.ok ? 200 : 502 });
+    if (typeof result.id !== "string" || !result.id.trim()) return fail(502);
+    return Response.json({ success: true });
   } catch {
     return fail(502);
   }

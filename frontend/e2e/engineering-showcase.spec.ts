@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("riverflow-language", "es"));
+});
+
 test("engineering lab presents verified public repositories on narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/", { waitUntil: "domcontentloaded" });

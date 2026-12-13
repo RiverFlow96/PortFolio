@@ -282,3 +282,11 @@ h1{letter-spacing:-.075em;font-weight:740;line-height:1.02}
   .actions{flex-wrap:wrap}
   .hero-contact{order:1;width:100%;margin-top:3px}
 }
+
+/* Bilingual navigation: selector remains visible beside the mobile menu. */
+.nav-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.language-switch{display:flex;align-items:center;border:1px solid var(--border);border-radius:9px;padding:2px;gap:2px}
+.language-switch button{min-height:40px;min-width:40px;padding:0 5px;border-radius:6px;font:600 12px/1 'Geist Variable',sans-serif;letter-spacing:.04em;cursor:pointer}
+.language-switch button[aria-pressed="true"]{background:var(--accent);color:white}
+@media(min-width:768px) and (max-width:1050px){.links{gap:12px;font-size:13px}.links a:last-child{padding:8px 10px}.brand{font-size:25px}nav.container-main{width:94%;gap:8px}}
+@media(max-width:767px){.language-switch button{min-width:36px;min-height:40px}.nav-controls{gap:3px}}

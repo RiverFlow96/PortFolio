@@ -1,21 +1,23 @@
+import { useLanguage, useLocalizedPortfolio } from "../i18n/Language";
 import { SourcePreview } from "../components/SourcePreview";
 import { SiReact, SiTypescript, SiDjango, SiPython, SiPostgresql, SiDocker } from "react-icons/si";
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
-import data from "../data/portfolio.json";
 
 const icons = { github: Github, linkedin: Linkedin, mail: Mail };
 
 export function Hero() {
+  const data = useLocalizedPortfolio();
+  const { t, language } = useLanguage();
   return (
-    <section className="vista" aria-label="Sección de presentación">
+    <section className="vista" aria-label={t("Sección de presentación")}>
       <div className="container-main">
         <div className="lead">
           <p className="available">{data.profile.status}</p>
-          <h1><span>Desarrollador</span> <em>Full Stack</em></h1>
-          <p className="intro">Soy <strong>{data.profile.displayName}</strong>. Desarrollo aplicaciones para ventas, operaciones y atención al cliente. Me encargo de la interfaz, la API y los datos.</p>
+          <h1>{language === "en" ? <><em>Full Stack</em> <span>Developer</span></> : <><span>Desarrollador</span> <em>Full Stack</em></>}</h1>
+          <p className="intro">{t("Soy")} <strong>{data.profile.displayName}</strong>. {t("Desarrollo aplicaciones para ventas, operaciones y atención al cliente. Me encargo de la interfaz, la API y los datos.")}</p>
           <div className="actions">
-            <a className="primary" href="#projects">Ver proyectos <ArrowDown size={18} /></a>
-            <a className="hero-contact" href="#contact">Hablemos de tu proyecto</a>
+            <a className="primary" href="#projects">{t("Ver proyectos")} <ArrowDown size={18} /></a>
+            <a className="hero-contact" href="#contact">{t("Hablemos de tu proyecto")}</a>
             {data.social.map(item => {
               const Icon = icons[item.icon as keyof typeof icons];
               return Icon && <a key={item.icon} aria-label={item.label} href={item.href}><Icon size={21} /></a>;
@@ -37,7 +39,7 @@ export function Hero() {
           <SourcePreview />
         </div>
       </div>
-      <ul className="toolbelt container-main" aria-label="Tecnologías principales">
+      <ul className="toolbelt container-main" aria-label={t("Tecnologías principales")}>
         <li><SiReact />React</li>
         <li><SiTypescript />TypeScript</li>
         <li><SiPython />Python</li>

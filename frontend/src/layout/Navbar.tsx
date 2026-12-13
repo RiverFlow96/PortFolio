@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/Language";
 import { useState, useEffect } from "react";
 import { Code2, Menu, X, ArrowUpRight } from "lucide-react";
 
@@ -7,6 +8,7 @@ interface NavItem {
 }
 
 export function Navbar(): JSX.Element {
+  const { t, language, setLanguage } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -68,10 +70,10 @@ export function Navbar(): JSX.Element {
   }, [mobileMenuOpen]);
 
   const navItems: NavItem[] = [
-    { label: "Proyectos", href: "#projects" },
-    { label: "Sobre mí", href: "#about" },
-    { label: "Tecnologías", href: "#stack" },
-    { label: "Contacto", href: "#contact" },
+    { label: t("Proyectos"), href: "#projects" },
+    { label: t("Sobre mí"), href: "#about" },
+    { label: t("Tecnologías"), href: "#stack" },
+    { label: t("Contacto"), href: "#contact" },
   ];
 
   const handleNavClick = () => setMobileMenuOpen(false);
@@ -84,15 +86,21 @@ export function Navbar(): JSX.Element {
   ));
   return (
     <header className={scrolled || mobileMenuOpen ? "solid" : ""}>
-      <nav aria-label="Navegación principal" className="container-main">
+      <nav aria-label={t("Navegación principal")} className="container-main">
         <a href="#" className="brand" onClick={handleNavClick}><Code2 size={34} />RiverFlow</a>
         <div className="links">{links}</div>
-        <button id="rf-mobile-menu-button" aria-expanded={mobileMenuOpen} aria-controls="mobile-links"
-          aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <div className="nav-controls">
+          <div className="language-switch" role="group" aria-label={language === "en" ? "Language" : "Idioma"}>
+            <button type="button" lang="en" aria-label="English" aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
+            <button type="button" lang="es" aria-label="Español" aria-pressed={language === "es"} onClick={() => setLanguage("es")}>ES</button>
+          </div>
+          <button id="rf-mobile-menu-button" aria-expanded={mobileMenuOpen} aria-controls="mobile-links"
+          aria-label={mobileMenuOpen ? t("Cerrar menú") : t("Abrir menú")} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
           {mobileMenuOpen ? <X /> : <Menu />}
         </button>
+        </div>
       </nav>
-      <nav aria-label="Navegación móvil" id="mobile-links" hidden={!mobileMenuOpen}>{links}</nav>
+      <nav aria-label={t("Navegación móvil")} id="mobile-links" hidden={!mobileMenuOpen}>{links}</nav>
     </header>
   );
 }

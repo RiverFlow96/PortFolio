@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/Language";
 import { useEffect, useState, type PointerEvent } from "react";
 import { ArrowUpRight, Github, Play, Pause, RotateCcw } from "lucide-react";
 import { SiTypescript, SiPython } from "react-icons/si";
@@ -16,14 +17,6 @@ function highlight(line: string) {
     });
 }
 
-const walkthrough = [
-  { file: 0, start: 34, end: 37, text: "React prepara la búsqueda" },
-  { file: 0, start: 38, end: 41, text: "React construye la URL" },
-  { file: 0, start: 43, end: 44, text: "React consulta la caché" },
-  { file: 1, start: 28, end: 31, text: "Django prepara la consulta" },
-  { file: 1, start: 34, end: 34, text: "Django lee el término de búsqueda" },
-  { file: 1, start: 35, end: 36, text: "Django filtra por nombre" },
-];
 
 function tilt(event: PointerEvent<HTMLElement>) {
   if (event.pointerType !== "mouse" || !matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) return;
@@ -35,6 +28,16 @@ function tilt(event: PointerEvent<HTMLElement>) {
 }
 
 export function SourcePreview() {
+  const { t } = useLanguage();
+  const walkthrough = [
+  { file: 0, start: 34, end: 37, text: t("React prepara la búsqueda") },
+  { file: 0, start: 38, end: 41, text: t("React construye la URL") },
+  { file: 0, start: 43, end: 44, text: t("React consulta la caché") },
+  { file: 1, start: 28, end: 31, text: t("Django prepara la consulta") },
+  { file: 1, start: 34, end: 34, text: t("Django lee el término de búsqueda") },
+  { file: 1, start: 35, end: 36, text: t("Django filtra por nombre") },
+];
+
   const [active, setActive] = useState(0);
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
@@ -67,8 +70,8 @@ export function SourcePreview() {
   const source = project.github + "/blob/" + revision + "/" + path + "#L" + line + "-L" + (line + lines.length - 1);
   return (
     <aside className="editor" onPointerMove={tilt}
-      onPointerLeave={event => event.currentTarget.style.removeProperty("--tilt")} aria-label="Código de la búsqueda de productos">
-      <div className="editor-top"><i aria-hidden="true" />{project.title} / Búsqueda de productos</div>
+      onPointerLeave={event => event.currentTarget.style.removeProperty("--tilt")} aria-label={t("Código de la búsqueda de productos")}>
+      <div className="editor-top"><i aria-hidden="true" />{project.title} / {t("Búsqueda de productos")}</div>
       <div className="files">
         {files.map(({file}, i) => (
           <button key={file} aria-pressed={selected === i} onClick={() => selectFile(i)}>
@@ -83,12 +86,12 @@ export function SourcePreview() {
       )}</code></pre>
       <button className="walkthrough" onClick={togglePlayback}>
         {playing ? <Pause size={16}/> : finished ? <RotateCcw size={16}/> : <Play size={16}/>}
-        <span>{playing ? "Pausar" : finished ? "Repetir" : frame ? "Continuar" : "Ver flujo de búsqueda"}</span>
+        <span>{playing ? t("Pausar") : finished ? t("Repetir") : frame ? t("Continuar") : t("Ver flujo de búsqueda")}</span>
         <span aria-live="polite">{frame ? frame.text : "React → Django"}</span>
       </button>
       <div className="source-bottom">
         <span>{selected ? "Django REST" : "React"}</span>
-        <a href={source} target="_blank" rel="noopener noreferrer"><Github size={15}/> Ver en GitHub <ArrowUpRight size={15}/></a>
+        <a href={source} target="_blank" rel="noopener noreferrer"><Github size={15}/> {t("Ver en GitHub")} <ArrowUpRight size={15}/></a>
       </div>
     </aside>
   );

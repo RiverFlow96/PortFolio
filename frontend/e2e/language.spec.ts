@@ -1,0 +1,32 @@
+import { test, expect } from "@playwright/test";
+
+test("English is the default and Spanish selection persists", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", {level:1})).toHaveText("Full Stack Developer");
+  await expect(page.getByRole("button", {name:"English"})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("heading", {name:"Live applications."})).toBeVisible();
+  await page.getByRole("button", {name:"Español"}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang","es");
+  await expect(page.getByRole("heading", {level:1})).toHaveText("Desarrollador Full Stack");
+  await page.reload();
+  await expect(page.getByRole("button", {name:"Español"})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button", {name:"English"}).click();
+  await expect(page.getByRole("heading", {name:"Projects."})).toBeVisible();
+  await expect(page).toHaveTitle(/Full-stack web product development/);
+  await page.getByRole("button",{name:"View case study for FreeMarket"}).click();
+  await expect(page.getByRole("dialog").getByRole("heading",{name:"Engineering decisions"})).toBeVisible();
+});
+
+test("mobile language selector preserves contact input and translates validation", async ({page}) => {
+  await page.setViewportSize({width:375,height:812});
+  await page.goto("./");
+  await page.getByLabel("Your name",{exact:true}).fill("RiverFlow QA");
+  await page.getByRole("button",{name:"Send message",exact:true}).click();
+  await expect(page.getByText("Email is required",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Español"}).click();
+  await expect(page.getByLabel("Tu nombre",{exact:true})).toHaveValue("RiverFlow QA");
+  await expect(page.getByText("El email es requerido",{exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"English"})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

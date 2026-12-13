@@ -185,7 +185,7 @@ function LiveDemoShowcase() {
     title: "CRM Personal",
     category: t("CRM · Atención al cliente con IA"),
     description: t("Plataforma omnicanal con inbox de atención, CRM, agenda y asistente de IA."),
-    url: "https://crm-personal-dev-7ryo.onrender.com",
+    url: "#contact",
     tech: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
     preview: "crm",
   },
@@ -195,32 +195,36 @@ function LiveDemoShowcase() {
     <section className="live-demos" aria-labelledby="live-demos-heading">
       <div className="rf-section-heading">
         <h2 id="live-demos-heading">{t("Aplicaciones en vivo")}<span className="rf-accent">.</span></h2>
-        <p>{t("Dos productos en desarrollo para operaciones comerciales y atención al cliente.")}</p>
+        <p>{language === "en" ? "Explore the working POS platform and request a private CRM demonstration." : "Explora la plataforma POS y solicita una demostración privada del CRM."}</p>
       </div>
       <div className="live-demo-grid">
         {liveDemos.map((demo) => (
           <article className="live-demo-card" key={demo.slug}>
-            <div className={`live-demo-preview ${demo.preview}`} aria-hidden="true">
-              <div className="demo-window">
-                <div className="demo-bar"><i /><i /><i /><span>{demo.preview === "pos" ? t("Caja / Nueva venta") : t("Bandeja / Conversaciones")}</span></div>
-                {demo.preview === "pos" ? (
-                  <div className="pos-screen">
-                    <div className="pos-side"><b>RF</b><span>⌂</span><span>▦</span><span>▤</span><span>⚙</span></div>
-                    <div className="pos-main"><div className="pos-title"><b>{t("Nueva venta")}</b><span>{t("Buscar productos…")}</span></div><div className="pos-content"><div className="pos-items">{[t("Café molido"),t("Leche entera"),t("Pan artesanal"),t("Queso")].map((name,i)=><div key={name}><i style={{background:["#d8c6a2","#e3eaf5","#e8d8c8","#eee4ca"][i]}}/><span>{name}<small>{t("Producto · Disponible")}</small></span><b>${(3+i*1.5).toFixed(2)}</b></div>)}</div><aside><b>{t("Resumen")}</b><span>{t("4 artículos")}</span><strong>Total&nbsp;&nbsp; $16.50</strong><button>{t("Completar venta")}</button></aside></div></div>
-                  </div>
-                ) : (
-                  <div className="crm-screen"><aside><b>CRM</b>{["Inbox",t("Contactos"),t("Agenda"),t("Campañas")].map(x=><span key={x}>{x}</span>)}</aside><div className="crm-list"><b>{t("Conversaciones")}</b>{["María Gómez","Carlos Pérez","Ana Rodríguez"].map((x,i)=><span key={x}><i style={{background:["#a4c8b8","#e7c29e","#b1bce3"][i]}}/>{x}<small>{[t("Consulta sobre el servicio"),t("Necesito reservar una cita"),t("Gracias por la información")][i]}</small></span>)}</div><div className="crm-chat"><b>María Gómez <small>{t("WhatsApp · En línea")}</small></b><p>{t("Hola, quisiera conocer más sobre sus servicios.")}</p><p>{t("¡Hola María! Claro, con gusto te ayudo.")}</p><div>{t("Escribe un mensaje…")}</div></div></div>
-                )}
+            {demo.preview === "pos" ? (
+              <div className="live-demo-preview pos-evidence">
+                <img src={import.meta.env.BASE_URL + "evidence/pos-dashboard.jpg"} alt={language === "en" ? "Actual POS operational dashboard, empty store state" : "Panel operativo real del POS, tienda sin movimientos"} loading="lazy" />
               </div>
-            </div>
+            ) : (
+              <div className="live-demo-preview crm" aria-hidden="true">
+                <div className="demo-window">
+                  <div className="demo-bar"><i /><i /><i /><span>{t("Bandeja / Conversaciones")}</span></div>
+                  <div className="crm-screen"><aside><b>CRM</b>{["Inbox",t("Contactos"),t("Agenda"),t("Campañas")].map(x=><span key={x}>{x}</span>)}</aside><div className="crm-list"><b>{t("Conversaciones")}</b>{["María Gómez","Carlos Pérez","Ana Rodríguez"].map((x,i)=><span key={x}><i style={{background:["#a4c8b8","#e7c29e","#b1bce3"][i]}}/>{x}<small>{[t("Consulta sobre el servicio"),t("Necesito reservar una cita"),t("Gracias por la información")][i]}</small></span>)}</div><div className="crm-chat"><b>María Gómez <small>{t("WhatsApp · En línea")}</small></b><p>{t("Hola, quisiera conocer más sobre sus servicios.")}</p><p>{t("¡Hola María! Claro, con gusto te ayudo.")}</p><div>{t("Escribe un mensaje…")}</div></div></div>
+                </div>
+              </div>
+            )}
+            <p className="live-evidence-label">{demo.preview === "pos" ? (language === "en" ? "Actual application screenshot · empty demo store" : "Captura real de la aplicación · tienda de prueba vacía") : (language === "en" ? "Illustrative preview · private demonstration" : "Vista ilustrativa · demostración privada")}</p>
             <div className="live-demo-info">
               <span className="rf-kicker">{demo.category}</span>
               <h3>{demo.title}</h3>
               <p>{demo.description}</p>
               <ul className="rf-work-tech" aria-label={language === "en" ? `Technologies for ${demo.title}` : `Tecnologías de ${demo.title}`}>{demo.tech.map(tag=><li key={tag}>{tag}</li>)}</ul>
-              <a className="rf-work-case" href={demo.url} target="_blank" rel="noopener noreferrer" aria-label={language === "en" ? `Open web demo for ${demo.title} in a new tab` : `Abrir demo web de ${demo.title} en pestaña nueva`}>
-                {t("Abrir demo web")} <ExternalLink size={16} aria-hidden="true"/>
-              </a>
+              {demo.preview === "pos" ? (
+                <a className="rf-work-case" href={demo.url} target="_blank" rel="noopener noreferrer" aria-label={language === "en" ? `Open web demo for ${demo.title} in a new tab` : `Abrir demo web de ${demo.title} en pestaña nueva`}>
+                  {t("Abrir demo web")} <ExternalLink size={16} aria-hidden="true"/>
+                </a>
+              ) : (
+                <a className="rf-work-case" href="#contact">{language === "en" ? "Request a demonstration" : "Solicitar demostración"} <ArrowUpRight size={16} aria-hidden="true"/></a>
+              )}
             </div>
           </article>
         ))}

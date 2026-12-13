@@ -6,6 +6,10 @@ test("English is the default and Spanish selection persists", async ({ page }) =
   await expect(page.getByRole("heading", {level:1})).toHaveText("Full Stack Developer");
   await expect(page.getByRole("button", {name:"English"})).toHaveAttribute("aria-pressed","true");
   await expect(page.getByRole("heading", {name:"Live applications."})).toBeVisible();
+  const posImage = page.getByRole("img", {name:"Actual POS operational dashboard, empty store state"});
+  await posImage.scrollIntoViewIfNeeded();
+  await expect(posImage).toHaveJSProperty("naturalWidth",855);
+  await expect(page.getByRole("link", {name:"Request a demonstration"})).toHaveAttribute("href","#contact");
   await expect(page.getByRole("link", {name:"Download CV (PDF)"})).toHaveAttribute("href", /CV-EN\.pdf$/);
   await page.getByRole("button", {name:"Español"}).click();
   await expect(page.locator("html")).toHaveAttribute("lang","es");

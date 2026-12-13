@@ -33,6 +33,7 @@ export function Contact(): JSX.Element {
     email: "",
     message: "",
   });
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [deliveryError, setDeliveryError] = useState<string | null>(null);
@@ -70,6 +71,7 @@ export function Contact(): JSX.Element {
           name: formData.name.trim(),
           email: formData.email.trim(),
           message: formData.message.trim(),
+          website,
         }),
       });
 
@@ -148,6 +150,10 @@ export function Contact(): JSX.Element {
               {t("Recibiré tu mensaje por correo a través de Resend.")}
             </p>
             <form onSubmit={handleSubmit} className="space-y-5">
+              <div hidden aria-hidden="true">
+                <label htmlFor="contact-website">Website (leave empty)</label>
+                <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} />
+              </div>
               <div className="space-y-2">
                 <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--text-secondary)]">{t("Tu nombre")}</label>
                 <input

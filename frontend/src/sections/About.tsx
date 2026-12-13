@@ -1,5 +1,5 @@
 import { useLanguage, useLocalizedPortfolio } from "../i18n/Language";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { useGitHubData } from "../data/usePortfolio";
 
 export function About(): JSX.Element {
@@ -19,6 +19,9 @@ export function About(): JSX.Element {
             <h3>{profile.displayName}</h3>
             <p className="mt-3 text-[var(--text-secondary)]">{profile.title}</p>
             <p className="rf-kicker mt-5">{profile.location} · {profile.status}</p>
+            <a className="rf-button rf-cv-link mt-5" href={import.meta.env.BASE_URL + "cv/Yordany-Almeda-Riveron-CV-" + language.toUpperCase() + ".pdf"} download>
+              <Download size={18} aria-hidden="true" /> {language === "en" ? "Download CV (PDF)" : "Descargar CV (PDF)"}
+            </a>
             <div className="rf-social mt-5">
               {social.map(item => <a key={item.label} href={item.href} aria-label={language === "en" ? `Visit ${item.label}` : `Visitar ${item.label}`} target={item.icon === "mail" ? undefined : "_blank"} rel={item.icon === "mail" ? undefined : "noopener noreferrer"}>{item.label}<ArrowUpRight size={12} aria-hidden="true" /></a>)}
             </div>

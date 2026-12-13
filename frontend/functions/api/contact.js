@@ -7,7 +7,27 @@ export async function onRequestPost({ request, env }) {
   if (request.headers.get("origin") !== origin) return fail(403, "origin");
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return fail(415, "content_type");
   if (Number(request.headers.get("content-length")) > 32768) return fail(413, "too_large");
-  const input = await request.json().catch(() => null);
+  // Bound the streamed body even when Content-Length is absent or inaccurate.
+  const reader = request.body?.getReader();
+  if (!reader) return fail(400, "invalid");
+  const decoder = new TextDecoder();
+  let inputText = "", received = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      if (received > 32768) {
+        await reader.cancel();
+        return fail(413, "too_large");
+      }
+      inputText += decoder.decode(value, { stream: true });
+    }
+    inputText += decoder.decode();
+  } catch { return fail(400, "invalid"); }
+  let input;
+  try { input = JSON.parse(inputText); } catch { return fail(400, "invalid"); }
+  if (input?.website !== undefined && input.website !== "") return fail(400, "invalid");
   const { name, email, message } = input || {};
   if (typeof name !== "string" || name.trim().length < 2 || name.length > 150 ||
       typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||

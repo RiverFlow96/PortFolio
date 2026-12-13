@@ -14,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('portfolio-pr-{0}', github.event.pull_request.number) || 'portfolio-pages-production' }}
   cancel-in-progress: false
 
 jobs:
@@ -141,43 +141,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Wait for the default Pages build
-        if: github.event_name == 'push'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const startedAt = Date.now();
-            const timeoutMs = 10 * 60 * 1000;
-
-            while (Date.now() - startedAt < timeoutMs) {
-              const { data } = await github.rest.actions.listWorkflowRunsForRepo({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                head_sha: context.sha,
-                per_page: 100,
-              });
-              const pagesRun = data.workflow_runs.find(
-                (run) =>
-                  run.name === "pages build and deployment" &&
-                  run.head_sha === context.sha
-              );
-
-              if (pagesRun?.status === "completed") {
-                if (pagesRun.conclusion !== "success") {
-                  throw new Error(
-                    `Default Pages build ended with ${pagesRun.conclusion}`
-                  );
-                }
-                core.info("Default Pages build completed; deploying the Vite artifact last.");
-                return;
-              }
-
-              core.info("Waiting for the default Pages build to finish.");
-              await new Promise((resolve) => setTimeout(resolve, 5000));
-            }
-
-            throw new Error("Timed out while waiting for the default Pages build.");
-
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4

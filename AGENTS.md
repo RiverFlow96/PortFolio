@@ -19,7 +19,7 @@ npm run preview
 - Vite's `@` alias maps to `frontend/src/`.
 - `frontend/src/data/portfolio.json` is the source of truth for portfolio profile, project, and contact information.
 - Public GitHub profile/repository data is fetched from GitHub's API and falls back to the local profile content if unavailable.
-- Contact submissions use FormSubmit; the recipient is configured in `portfolio.json` and may need to activate the service.
+- Contact submissions use FormSubmit; the recipient is configured in `portfolio.json`. The owner must activate the form via the provider confirmation email for the live domain. The client distinguishes activation from acceptance, times out after 15 seconds and retains the message with a prefilled mailto fallback. CI mocks the provider; verify actual delivery separately in the recipient mailbox.
 - SEO metadata is static in `frontend/index.html` so non-JS crawlers receive it; it uses the primary Cloudflare Pages URL. Update canonical, structured data, `robots.txt`, and sitemap together when the public domain changes.
 
 ## Design system

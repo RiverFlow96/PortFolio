@@ -25,7 +25,7 @@ function fillContactForm() {
 }
 
 describe("Contact form", () => {
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn());
@@ -54,7 +54,7 @@ describe("Contact form", () => {
       expect(screen.getByRole("button", { name: "Mensaje enviado correctamente." })).toBeTruthy(),
     );
     expect(fetch).toHaveBeenCalledWith(
-      "https://formsubmit.co/ajax/contact%40example.com",
+      "https://formsubmit.co/ajax/contact@example.com",
       expect.objectContaining({ method: "POST" }),
     );
     expect((screen.getByLabelText("Tu nombre") as HTMLInputElement).value).toBe("");
@@ -73,5 +73,28 @@ describe("Contact form", () => {
       expect(screen.getByRole("button", { name: "No se pudo enviar el mensaje." })).toBeTruthy(),
     );
     expect((screen.getByLabelText("Tu mensaje") as HTMLTextAreaElement).value).toBe("Quisiera conversar sobre un proyecto.");
+  });
+  it("does not report activation as successful and offers a prefilled email fallback", async () => {
+    vi.mocked(fetch).mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: "true", message: "This form needs Activation. Please check your email." }),
+    } as Response);
+    render(<Contact />);
+    fillContactForm();
+    fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("pendiente de activación"));
+    const fallback = screen.getByRole("link", { name: /Enviar con mi aplicación de correo/ });
+    expect(fallback.getAttribute("href")).toContain("mailto:contact@example.com?subject=");
+    expect(decodeURIComponent(fallback.getAttribute("href") || "")).toContain("Quisiera conversar sobre un proyecto.");
+    expect((screen.getByLabelText("Tu mensaje") as HTMLTextAreaElement).value).toBe("Quisiera conversar sobre un proyecto.");
+  });
+
+  it("preserves the message and offers a fallback on network failure", async () => {
+    vi.mocked(fetch).mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<Contact />);
+    fillContactForm();
+    fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("No se ha confirmado"));
+    expect(screen.getByRole("link", { name: /Enviar con mi aplicación de correo/ })).toBeTruthy();
   });
 });

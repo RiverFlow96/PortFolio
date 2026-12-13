@@ -33,6 +33,8 @@ export function Contact(): JSX.Element {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [deliveryError, setDeliveryError] = useState("");
+  const emailFallback = `mailto:${contactConfig.email}?subject=${encodeURIComponent(contactConfig.subject)}&body=${encodeURIComponent(`Nombre: ${formData.name.trim()}\nCorreo: ${formData.email.trim()}\n\n${formData.message.trim()}`)}`;
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -53,14 +55,21 @@ export function Contact(): JSX.Element {
     e.preventDefault();
     if (!validateForm()) return;
 
+    if (status === "loading") return;
     setStatus("loading");
+    setDeliveryError("");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactConfig.email)}`, {
+      const recipient = encodeURIComponent(contactConfig.email).replace(/%40/gi, "@");
+      const response = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        referrerPolicy: "strict-origin-when-cross-origin",
+        signal: controller.signal,
         body: JSON.stringify({
           name: formData.name.trim(),
           email: formData.email.trim(),
@@ -68,10 +77,18 @@ export function Contact(): JSX.Element {
           _subject: contactConfig.subject,
           _replyto: formData.email.trim(),
           _template: "table",
+          _url: window.location.origin + window.location.pathname,
         }),
       });
 
-      const result: { success?: boolean | string } = await response.json();
+      const result: { success?: boolean | string; message?: string } = await response.json();
+      const providerMessage = typeof result.message === "string" ? result.message : "";
+      // FormSubmit can return a response about activation instead of actual acceptance.
+      if (/activat|confirm.*(?:email|form)|verif.*(?:email|form)/i.test(providerMessage)) {
+        setDeliveryError("El formulario está pendiente de activación. Puedes enviarme el mensaje directamente por correo.");
+        setStatus("error");
+        return;
+      }
       if (!response.ok || (result.success !== true && result.success !== "true")) {
         throw new Error("No se pudo enviar el mensaje");
       }
@@ -79,13 +96,19 @@ export function Contact(): JSX.Element {
       setFormData({ name: "", email: "", message: "" });
       setStatus("success");
     } catch {
+      setDeliveryError(controller.signal.aborted
+        ? "El servicio no respondió a tiempo. No se ha confirmado el envío."
+        : "No se ha confirmado el envío. Tu mensaje sigue aquí; puedes reintentar o enviarlo por correo.");
       setStatus("error");
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
   const handleChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setStatus("idle");
+    setDeliveryError("");
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
@@ -143,12 +166,15 @@ export function Contact(): JSX.Element {
             <p className="text-sm text-[var(--text-muted)] mb-5">
               El mensaje se enviará a mi correo mediante <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--text-secondary)]">FormSubmit</a>.
             </p>
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5" aria-busy={status === "loading"}>
               <div className="space-y-2">
                 <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--text-secondary)]">Tu nombre</label>
                 <input
                   type="text"
                   id="contact-name"
+                  name="name"
+                  autoComplete="name"
+                  maxLength={120}
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "contact-name-error" : undefined}
                   placeholder="Tu nombre *"
@@ -167,6 +193,9 @@ export function Contact(): JSX.Element {
                 <input
                   type="email"
                   id="contact-email"
+                  name="email"
+                  autoComplete="email"
+                  maxLength={254}
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? "contact-email-error" : undefined}
                   placeholder="Tu correo electrónico *"
@@ -184,6 +213,8 @@ export function Contact(): JSX.Element {
                 <label htmlFor="contact-message" className="block text-sm font-medium text-[var(--text-secondary)]">Tu mensaje</label>
                 <textarea
                   id="contact-message"
+                  name="message"
+                  maxLength={5000}
                   aria-invalid={!!errors.message}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
                   aria-required="true"
@@ -207,6 +238,13 @@ export function Contact(): JSX.Element {
                 {status === "loading" ? <Loader2 className="w-5 h-5 animate-spin" /> : status === "success" ? <CheckCircle className="w-5 h-5" /> : status === "error" ? <AlertCircle className="w-5 h-5" /> : <Send className="w-5 h-5" />}
                 {status === "loading" ? "Enviando..." : status === "success" ? contactConfig.successMessage : status === "error" ? contactConfig.errorMessage : "Enviar mensaje"}
               </button>
+              {status === "error" && (
+                <div role="alert" className="space-y-2 text-sm text-[var(--text-secondary)]">
+                  <p>{deliveryError}</p>
+                  <a href={emailFallback} className="inline-flex min-h-11 items-center gap-2 underline text-[var(--text-primary)]">Enviar con mi aplicación de correo <ArrowUpRight size={16} aria-hidden="true" /></a>
+                </div>
+              )}
+              {status === "success" && <p role="status" className="text-sm text-[var(--text-secondary)]">El servicio ha aceptado tu mensaje.</p>}
             </form>
           </div>
       </div>

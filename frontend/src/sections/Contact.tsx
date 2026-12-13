@@ -58,7 +58,10 @@ export function Contact(): JSX.Element {
 
     setStatus("loading");
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactConfig.email)}`, {
+      const endpoint = window.location.origin === "https://riverflow.dpdns.org"
+        ? "/api/contact"
+        : `https://formsubmit.co/ajax/${encodeURIComponent(contactConfig.email)}`;
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,11 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("riverflow-language", "es"));
+});
+
 test("initial HTML exposes canonical metadata before scripts execute", async ({ browser, request }) => {
   const response = await request.get("/");
   expect(response.ok()).toBeTruthy();
   const html = await response.text();
   // Playwright text locators intentionally skip noscript content; verify the server response directly.
-  expect(html).toMatch(/<noscript>[^]*Activa JavaScript[^]*<\/noscript>/i);
+  expect(html).toMatch(/<noscript>[^]*Enable JavaScript[^]*<\/noscript>/i);
   expect(html).toContain('href="https://github.com/RiverFlow96"');
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
@@ -14,7 +18,7 @@ test("initial HTML exposes canonical metadata before scripts execute", async ({ 
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);
     await expect(canonical).toHaveAttribute("href", "https://riverflow.dpdns.org/");
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /aplicaciones para ventas, operaciones y atención al cliente/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /applications for sales, operations, and customer service/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /https:\/\/riverflow\.dpdns\.org\//);
     const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) || "{}");
     expect(data.alternateName).toBe("RiverFlow");
@@ -23,7 +27,7 @@ test("initial HTML exposes canonical metadata before scripts execute", async ({ 
     await expect(page.locator("#root")).toBeEmpty();
     const fallback = page.locator("body noscript");
     await expect(fallback).toHaveCount(1);
-    expect(await fallback.textContent()).toContain("Activa JavaScript");
+    expect(await fallback.textContent()).toContain("Enable JavaScript");
   } finally {
     await context.close();
   }

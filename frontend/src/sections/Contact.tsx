@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/Language";
 import { useState, FormEvent } from "react";
 import { useContactConfig, useSocial } from "../data/usePortfolio";
 import {
@@ -24,6 +25,7 @@ interface FormErrors {
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 export function Contact(): JSX.Element {
+  const { t, language } = useLanguage();
   const contactConfig = useContactConfig();
   const socials = useSocial();
   const [formData, setFormData] = useState<FormData>({
@@ -34,7 +36,7 @@ export function Contact(): JSX.Element {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [deliveryError, setDeliveryError] = useState<string | null>(null);
-  const mailtoFallback = `mailto:${contactConfig.email}?subject=${encodeURIComponent(contactConfig.subject)}&body=${encodeURIComponent(`${formData.message.trim()}\n\nNombre: ${formData.name.trim()}\nCorreo: ${formData.email.trim()}`)}`;
+  const mailtoFallback = `mailto:${contactConfig.email}?subject=${encodeURIComponent(contactConfig.subject)}&body=${encodeURIComponent(`${formData.message.trim()}\n\n${language === "en" ? "Name" : "Nombre"}: ${formData.name.trim()}\n${language === "en" ? "Email" : "Correo"}: ${formData.email.trim()}`)}`;
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -99,8 +101,8 @@ export function Contact(): JSX.Element {
     >
       <div className="container-main contact-grid">
         <div data-rf-reveal="heading">
-          <h2 id="contact-heading">¿Hablamos?</h2>
-          <p>¿Necesitas lanzar un producto, mejorar una aplicación o conectar tus herramientas? Cuéntame el problema y en qué etapa está tu proyecto.</p>
+          <h2 id="contact-heading">{t("¿Hablamos?")}</h2>
+          <p>{t("¿Necesitas lanzar un producto, mejorar una aplicación o conectar tus herramientas? Cuéntame el problema y en qué etapa está tu proyecto.")}</p>
           <a className="direct" href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a>
           <div className="channels">
               {socials.map(
@@ -110,7 +112,7 @@ export function Contact(): JSX.Element {
                     href={social.href.startsWith("mailto:") ? social.href : social.icon === "mail" ? `mailto:${social.href}` : social.href}
                     target={social.href.startsWith("mailto:") || social.icon === "mail" ? undefined : "_blank"}
                     rel={social.href.startsWith("mailto:") || social.icon === "mail" ? undefined : "noopener noreferrer"}
-                    aria-label={`Abrir ${social.label}${social.icon === "mail" ? "" : " en una pestaña nueva"}`}
+                    aria-label={language === "en" ? `Open ${social.label}${social.icon === "mail" ? "" : " in a new tab"}` : `Abrir ${social.label}${social.icon === "mail" ? "" : " en una pestaña nueva"}`}
                     className="group cursor-pointer flex items-center justify-between p-5 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--accent-subtle)] transition-all duration-500"
                   >
                     <div className="flex items-center gap-4">
@@ -140,20 +142,20 @@ export function Contact(): JSX.Element {
           </div>
           <div className="message" data-rf-reveal="card">
             <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-6">
-              Envía un mensaje
+              {t("Envía un mensaje")}
             </h3>
             <p className="text-sm text-[var(--text-muted)] mb-5">
-              Recibiré tu mensaje por correo a través de Resend.
+              {t("Recibiré tu mensaje por correo a través de Resend.")}
             </p>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--text-secondary)]">Tu nombre</label>
+                <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--text-secondary)]">{t("Tu nombre")}</label>
                 <input
                   type="text"
                   id="contact-name"
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "contact-name-error" : undefined}
-                  placeholder="Tu nombre *"
+                  placeholder={t("Tu nombre *")}
                   aria-required="true"
                   value={formData.name}
                   onChange={(e) => handleChange("name", e.target.value)}
@@ -161,17 +163,17 @@ export function Contact(): JSX.Element {
                   className={`w-full px-5 py-4 rounded-xl bg-[var(--bg-tertiary)] border text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-all duration-300 ${errors.name ? "border-red-500" : "border-[var(--border)] focus:border-[var(--accent)]"} ${status === "loading" ? "opacity-50 cursor-not-allowed" : ""}`}
                 />
                 {errors.name && (
-                  <p id="contact-name-error" className="text-red-400 text-xs">{errors.name}</p>
+                  <p id="contact-name-error" className="text-red-400 text-xs">{t(errors.name)}</p>
                 )}
               </div>
               <div className="space-y-2">
-                <label htmlFor="contact-email" className="block text-sm font-medium text-[var(--text-secondary)]">Tu correo electrónico</label>
+                <label htmlFor="contact-email" className="block text-sm font-medium text-[var(--text-secondary)]">{t("Tu correo electrónico")}</label>
                 <input
                   type="email"
                   id="contact-email"
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? "contact-email-error" : undefined}
-                  placeholder="Tu correo electrónico *"
+                  placeholder={t("Tu correo electrónico *")}
                   aria-required="true"
                   value={formData.email}
                   onChange={(e) => handleChange("email", e.target.value)}
@@ -179,17 +181,17 @@ export function Contact(): JSX.Element {
                   className={`w-full px-5 py-4 rounded-xl bg-[var(--bg-tertiary)] border text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-all duration-300 ${errors.email ? "border-red-500" : "border-[var(--border)] focus:border-[var(--accent)]"} ${status === "loading" ? "opacity-50 cursor-not-allowed" : ""}`}
                 />
                 {errors.email && (
-                  <p id="contact-email-error" className="text-red-400 text-xs">{errors.email}</p>
+                  <p id="contact-email-error" className="text-red-400 text-xs">{t(errors.email)}</p>
                 )}
               </div>
               <div className="space-y-2">
-                <label htmlFor="contact-message" className="block text-sm font-medium text-[var(--text-secondary)]">Tu mensaje</label>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-[var(--text-secondary)]">{t("Tu mensaje")}</label>
                 <textarea
                   id="contact-message"
                   aria-invalid={!!errors.message}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
                   aria-required="true"
-                  placeholder="Cuéntame qué necesitas, quién usará el producto y en qué etapa está tu proyecto. *"
+                  placeholder={t("Cuéntame qué necesitas, quién usará el producto y en qué etapa está tu proyecto. *")}
                   rows={5}
                   value={formData.message}
                   onChange={(e) => handleChange("message", e.target.value)}
@@ -197,7 +199,7 @@ export function Contact(): JSX.Element {
                   className={`w-full px-5 py-4 rounded-xl bg-[var(--bg-tertiary)] border text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-all duration-300 resize-none ${errors.message ? "border-red-500" : "border-[var(--border)] focus:border-[var(--accent)]"} ${status === "loading" ? "opacity-50 cursor-not-allowed" : ""}`}
                 />
                 {errors.message && (
-                  <p id="contact-message-error" className="text-red-400 text-xs">{errors.message}</p>
+                  <p id="contact-message-error" className="text-red-400 text-xs">{t(errors.message)}</p>
                 )}
               </div>
               <button
@@ -207,12 +209,12 @@ export function Contact(): JSX.Element {
                 className={`group cursor-pointer w-full py-4 font-semibold rounded-xl transition-all duration-300 flex items-center justify-center gap-2.5 ${status === "success" ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : status === "error" ? "bg-red-500/20 text-red-400 border border-red-500/30" : "bg-[var(--accent)] text-[var(--text-primary)] hover:bg-[var(--accent-hover)] hover:shadow-lg hover:shadow-[var(--accent-dim)]"} disabled:cursor-not-allowed active:scale-[0.98]`}
               >
                 {status === "loading" ? <Loader2 className="w-5 h-5 animate-spin" /> : status === "success" ? <CheckCircle className="w-5 h-5" /> : status === "error" ? <AlertCircle className="w-5 h-5" /> : <Send className="w-5 h-5" />}
-                {status === "loading" ? "Enviando..." : status === "success" ? contactConfig.successMessage : status === "error" ? contactConfig.errorMessage : "Enviar mensaje"}
+                {status === "loading" ? t("Enviando...") : status === "success" ? contactConfig.successMessage : status === "error" ? contactConfig.errorMessage : t("Enviar mensaje")}
               </button>
               {status === "error" && (
                 <div role="alert" className="space-y-2 text-sm text-[var(--text-secondary)]">
-                  <p>{deliveryError === "missing_key" ? "El servicio de correo no tiene su clave configurada." : deliveryError === "provider_auth" ? "El proveedor de correo rechazó la autorización del servidor." : deliveryError === "rate_limited" ? "El servicio de correo está temporalmente ocupado. Intenta más tarde." : deliveryError === "provider_rejected" ? "El proveedor de correo rechazó la solicitud." : deliveryError === "network" ? "El servidor no pudo conectarse con el proveedor de correo." : "No hemos podido confirmar la entrega. Tu mensaje sigue aquí."}</p>
-                  <a href={mailtoFallback} className="underline text-[var(--text-primary)]">Enviar desde mi aplicación de correo</a>
+                  <p>{deliveryError === "missing_key" ? t("El servicio de correo no tiene su clave configurada.") : deliveryError === "provider_auth" ? t("El proveedor de correo rechazó la autorización del servidor.") : deliveryError === "rate_limited" ? t("El servicio de correo está temporalmente ocupado. Intenta más tarde.") : deliveryError === "provider_rejected" ? t("El proveedor de correo rechazó la solicitud.") : deliveryError === "network" ? t("El servidor no pudo conectarse con el proveedor de correo.") : t("No hemos podido confirmar la entrega. Tu mensaje sigue aquí.")}</p>
+                  <a href={mailtoFallback} className="underline text-[var(--text-primary)]">{t("Enviar desde mi aplicación de correo")}</a>
                 </div>
               )}
             </form>

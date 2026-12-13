@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LanguageProvider } from "../i18n/Language";
 import { Contact } from "./Contact";
 
 vi.mock("../data/usePortfolio", () => ({
@@ -28,11 +29,12 @@ describe("Contact form", () => {
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
   beforeEach(() => {
+    localStorage.setItem("riverflow-language", "es");
     vi.stubGlobal("fetch", vi.fn());
   });
 
   it("validates required fields without sending a request", () => {
-    render(<Contact />);
+    render(<LanguageProvider><Contact /></LanguageProvider>);
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
 
     expect(screen.getByText("El nombre es requerido")).toBeTruthy();
@@ -46,7 +48,7 @@ describe("Contact form", () => {
       ok: true,
       json: async () => ({ success: true }),
     } as Response);
-    render(<Contact />);
+    render(<LanguageProvider><Contact /></LanguageProvider>);
     fillContactForm();
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
 
@@ -65,7 +67,7 @@ describe("Contact form", () => {
       ok: false,
       json: async () => ({ success: "false" }),
     } as Response);
-    render(<Contact />);
+    render(<LanguageProvider><Contact /></LanguageProvider>);
     fillContactForm();
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
 
@@ -79,7 +81,7 @@ describe("Contact form", () => {
       ok: true,
       json: async () => ({ success: false }),
     } as Response);
-    render(<Contact />);
+    render(<LanguageProvider><Contact /></LanguageProvider>);
     fillContactForm();
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Tu mensaje sigue aquí"));
@@ -95,7 +97,7 @@ describe("Contact form", () => {
       ok: true,
       json: async () => ({ success: "true" }),
     } as Response);
-    render(<Contact />);
+    render(<LanguageProvider><Contact /></LanguageProvider>);
     fillContactForm();
     fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Tu mensaje sigue aquí"));

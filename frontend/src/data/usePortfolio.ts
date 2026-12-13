@@ -1,3 +1,4 @@
+import { useLocalizedPortfolio } from "../i18n/Language";
 import { useState, useEffect } from 'react';
 import portfolioData from './portfolio.json';
 
@@ -256,7 +257,7 @@ export function useCTA() {
 }
 
 export function useSocial() {
-  return (portfolioData as any).social || [];
+  return useLocalizedPortfolio().social;
 }
 
 export function usePhilosophy() {
@@ -287,7 +288,7 @@ export function useTechFromGitHub(): string[] {
 }
 
 export function useContactConfig() {
-  return (portfolioData as any).contact || {
+  return useLocalizedPortfolio().contact || {
     email: 'yordanyalmeda8@gmail.com',
     subject: 'Nuevo mensaje desde tu portfolio',
     successMessage: 'Mensaje enviado correctamente. Gracias por contactarme.',

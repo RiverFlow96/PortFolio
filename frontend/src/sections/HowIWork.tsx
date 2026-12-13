@@ -1,15 +1,18 @@
-const steps = [
-  { title: "Entender", description: "Defino el problema, los usuarios y las restricciones antes de elegir tecnologías.", output: "Requisitos · arquitectura · modelo de datos" },
-  { title: "Construir", description: "Implemento por iteraciones, con interfaces claras, código mantenible y pruebas.", output: "React · TypeScript · Django · API REST" },
-  { title: "Verificar y desplegar", description: "Compruebo los flujos, el rendimiento y los casos límite antes de publicar.", output: "Git · Docker · CI/CD · revisión" },
-];
+import { useLanguage } from "../i18n/Language";
 
 export function HowIWork(): JSX.Element {
+  const { t } = useLanguage();
+  const steps = [
+  { title: t("Entender"), description: t("Defino el problema, los usuarios y las restricciones antes de elegir tecnologías."), output: t("Requisitos · arquitectura · modelo de datos") },
+  { title: t("Construir"), description: t("Implemento por iteraciones, con interfaces claras, código mantenible y pruebas."), output: "React · TypeScript · Django · API REST" },
+  { title: t("Verificar y desplegar"), description: t("Compruebo los flujos, el rendimiento y los casos límite antes de publicar."), output: t("Git · Docker · CI/CD · revisión") },
+];
+
   return (
     <section id="process" className="section-padding-lg scroll-offset" aria-labelledby="process-heading">
       <div className="container-main">
         <div className="rf-section-heading" data-rf-reveal="heading">
-          <div><h2 id="process-heading">Cómo trabajo<span className="rf-accent">.</span></h2></div>
+          <div><h2 id="process-heading">{t("Cómo trabajo")}<span className="rf-accent">.</span></h2></div>
         </div>
         <ol className="rf-process-list border-t border-[var(--border)]">
           {steps.map((step, index) => (

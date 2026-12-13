@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("riverflow-language", "es"));
+});
+
 test("tablet layout keeps navigation separate and shows the full featured image", async ({ page }) => {
   await page.setViewportSize({ width: 780, height: 500 });
   await page.goto("/", { waitUntil: "domcontentloaded" });

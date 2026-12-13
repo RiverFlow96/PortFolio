@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/Language";
 import { useRef } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { Navbar } from "../layout/Navbar";
@@ -11,11 +12,12 @@ import { Projects } from "../sections/Projects";
 import { Contact } from "../sections/Contact";
 
 export function HomePage() {
+  const { t } = useLanguage();
   const mainRef = useRef<HTMLElement>(null);
   useScrollReveal(mainRef);
   return (
     <div className="river">
-      <a href="#main-content" className="rf-skip">Saltar al contenido</a>
+      <a href="#main-content" className="rf-skip">{t("Saltar al contenido")}</a>
       <Navbar />
       <main ref={mainRef} id="main-content" tabIndex={-1}>
         <Hero />

@@ -5,7 +5,8 @@ test("English is the default and Spanish selection persists", async ({ page }) =
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", {level:1})).toHaveText("Full Stack Developer");
   await expect(page.getByRole("button", {name:"English"})).toHaveAttribute("aria-pressed","true");
-  await expect(page.getByRole("heading", {name:"Live applications."})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Demos and apps in development."})).toBeVisible();
+  await expect(page.getByText("My contribution",{exact:true})).toHaveCount(0);
   const posImage = page.getByRole("img", {name:"Actual POS operational dashboard, empty store state"});
   await posImage.scrollIntoViewIfNeeded();
   await expect(posImage).toHaveJSProperty("naturalWidth",855);
@@ -17,6 +18,8 @@ test("English is the default and Spanish selection persists", async ({ page }) =
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://riverflow.dpdns.org/es/");
   await expect(page.getByRole("link", {name:"Descargar CV (PDF)"})).toHaveAttribute("href", /CV-ES\.pdf$/);
   await expect(page.getByRole("heading", {level:1})).toHaveText("Desarrollador Full Stack");
+  await expect(page.getByRole("heading", {name:"Demos y aplicaciones en desarrollo."})).toBeVisible();
+  await expect(page.getByText("Mi aportación",{exact:true})).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole("button", {name:"Español"})).toHaveAttribute("aria-pressed","true");
   await page.getByRole("button", {name:"English"}).click();
@@ -25,6 +28,7 @@ test("English is the default and Spanish selection persists", async ({ page }) =
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href","https://riverflow.dpdns.org/");
   await page.getByRole("button",{name:"View case study for FreeMarket"}).click();
   await expect(page.getByRole("dialog").getByRole("heading",{name:"Engineering decisions"})).toBeVisible();
+  await expect(page.getByRole("dialog").getByText("My contribution",{exact:true})).toHaveCount(0);
 });
 
 test("mobile language selector preserves contact input and translates validation", async ({page}) => {

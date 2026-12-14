@@ -102,7 +102,7 @@
   "Ver más en GitHub": "See more on GitHub",
   "React prepara la búsqueda": "React prepares the search",
   "React construye la URL": "React builds the URL",
-  "React consulta la caché": "React checks the cache",
+  "React solicita los productos": "React requests the products",
   "Django prepara la consulta": "Django prepares the query",
   "Django lee el término de búsqueda": "Django reads the search term",
   "Django filtra por nombre": "Django filters by name",

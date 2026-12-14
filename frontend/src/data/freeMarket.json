@@ -1,8 +1,8 @@
 [
   {
-    "file": "useProducts.ts",
-    "path": "frontend/src/hooks/useProducts.ts",
-    "line": 34,
+    "file": "ProductsPage.tsx",
+    "path": "frontend/src/pages/ProductsPage.tsx",
+    "line": 290,
     "lines": [
       "const params = new URLSearchParams();",
       "if (searchTerm) {",
@@ -13,8 +13,8 @@
       "  ? `/api/v1/products/?${queryString}`",
       "  : \"/api/v1/products/\";",
       "",
-      "const cacheKey = url;",
-      "const cached = productCache.get(cacheKey);"
+      "try {",
+      "  const res = await fetch(getApiUrl(url));"
     ]
   },
   {

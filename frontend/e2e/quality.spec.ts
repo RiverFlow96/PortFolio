@@ -57,6 +57,7 @@ for (const width of [375, 780, 1440]) {
 test("project demo links use the custom domains", async ({ page }) => {
   await page.goto("/");
   const projects = page.locator("#projects");
-  await expect(projects.locator('a[href="https://freemarket.riverflow.dpdns.org/"]').first()).toBeAttached();
+  await expect(projects.locator('a[href="https://freemarket.riverflow.dpdns.org/demo"]').first()).toBeAttached();
+  await expect(projects.locator('a[href="https://fullstack-todolist.pages.dev/demo"]').first()).toBeAttached();
   await expect(projects.locator('a[href="https://restaurant.riverflow.dpdns.org/"]').first()).toBeAttached();
 });

@@ -70,6 +70,8 @@ for (const width of [390, 1440]) {
     await page.goto("/");
     const editor = page.locator(".editor");
     await expect(editor).toContainText("URLSearchParams");
+    await expect(editor).toContainText("fetch(getApiUrl(url))");
+    await expect(editor.getByRole("link")).toHaveAttribute("href", /ProductsPage\.tsx#L290-L300$/);
     await editor.getByRole("button", { name: "views.py" }).click();
     await expect(editor).toContainText("get_queryset");
     await expect(editor.getByRole("link")).toHaveAttribute("href", /views.py#L28-L36$/);
@@ -102,7 +104,7 @@ test("source walkthrough follows the request and stops on manual selection", asy
   await expect(demo).toContainText("Continuar");
   await demo.click();
   await expect(demo).toContainText("Django prepara", {timeout:10000});
-  await page.getByRole("button",{name:"useProducts.ts"}).click();
+  await page.getByRole("button",{name:"ProductsPage.tsx"}).click();
   await expect(demo).toContainText("Ver flujo de búsqueda");
   await expect(page.locator(".source-row[data-highlight=true]")).toHaveCount(0);
 });

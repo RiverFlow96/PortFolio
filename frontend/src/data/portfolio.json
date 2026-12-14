@@ -225,7 +225,7 @@
         "JWT"
       ],
       "github": "https://github.com/RiverFlow96/FreeMarket",
-      "demo": "https://freemarket.riverflow.dpdns.org/",
+      "demo": "https://freemarket.riverflow.dpdns.org/demo",
       "timeToBuild": "~3 meses",
       "features": [
         "Autenticación con JWT",
@@ -270,7 +270,7 @@
         "AI/ML"
       ],
       "github": "https://github.com/RiverFlow96/FullStack-TodoList",
-      "demo": "https://fullstack-todolist.pages.dev/",
+      "demo": "https://fullstack-todolist.pages.dev/demo",
       "timeToBuild": "~2 meses",
       "features": [
         "Sugerencias por IA",

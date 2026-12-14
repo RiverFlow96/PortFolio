@@ -5,7 +5,7 @@ import { SiTypescript, SiPython } from "react-icons/si";
 import files from "../data/freeMarket.json";
 import data from "../data/portfolio.json";
 
-const revision = "0ded7c7cc86f30cb4664a5a569da681d771239f0";
+const revision = "d45f8aab6ca1bf6b25f626adfae63f4f2501a17f";
 
 function highlight(line: string) {
   if (line.trimStart().startsWith("#")) return <span className="comment">{line}</span>;
@@ -30,9 +30,9 @@ function tilt(event: PointerEvent<HTMLElement>) {
 export function SourcePreview() {
   const { t } = useLanguage();
   const walkthrough = [
-  { file: 0, start: 34, end: 37, text: t("React prepara la búsqueda") },
-  { file: 0, start: 38, end: 41, text: t("React construye la URL") },
-  { file: 0, start: 43, end: 44, text: t("React consulta la caché") },
+  { file: 0, start: 290, end: 293, text: t("React prepara la búsqueda") },
+  { file: 0, start: 294, end: 297, text: t("React construye la URL") },
+  { file: 0, start: 299, end: 300, text: t("React solicita los productos") },
   { file: 1, start: 28, end: 31, text: t("Django prepara la consulta") },
   { file: 1, start: 34, end: 34, text: t("Django lee el término de búsqueda") },
   { file: 1, start: 35, end: 36, text: t("Django filtra por nombre") },

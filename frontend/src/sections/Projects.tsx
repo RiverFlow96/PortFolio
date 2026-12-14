@@ -95,10 +95,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               <p>{project.problem}</p>
             </div>
             <div>
-              <h4 className="mb-1 font-semibold text-[var(--text-primary)]">{t("Mi aportación")}</h4>
-              <p>{project.solution}</p>
-            </div>
-            <div>
               <h4 className="mb-1 font-semibold text-[var(--text-primary)]">{t("Funcionalidades")}</h4>
               <ul className="list-disc space-y-1 pl-5">
                 {project.features.map((feature) => <li key={feature}>{feature}</li>)}
@@ -132,11 +128,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   const { t, language } = useLanguage();
-  const contributions = [
-  t("Autenticación y permisos por rol, API de productos y flujos de compra."),
-  t("API de tareas y prioridades, autenticación y sugerencias con IA."),
-  t("Menú, ubicación y reservas móviles con gestión desde Django."),
-];
 
   return (
     <article
@@ -151,7 +142,6 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
       <div className="rf-work-info">
         <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <p className="project-contribution"><strong>{t("Mi aportación")}</strong>{contributions[index]}</p>
         <ul aria-label={t("Tecnologías")} className="rf-work-tech">
           {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
         </ul>
@@ -168,9 +158,9 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
 
 
 
-function LiveDemoShowcase() {
+function ProjectDemoShowcase() {
   const { t, language } = useLanguage();
-  const liveDemos = [
+  const projectDemos = [
   {
     slug: "pos-retail",
     title: "POS Retail Platform",
@@ -192,28 +182,28 @@ function LiveDemoShowcase() {
 ];
 
   return (
-    <section className="live-demos" aria-labelledby="live-demos-heading">
+    <section className="project-demos" aria-labelledby="project-demos-heading">
       <div className="rf-section-heading">
-        <h2 id="live-demos-heading">{t("Aplicaciones en vivo")}<span className="rf-accent">.</span></h2>
-        <p>{language === "en" ? "Explore the working POS platform and request a private CRM demonstration." : "Explora la plataforma POS y solicita una demostración privada del CRM."}</p>
+        <h2 id="project-demos-heading">{t("Demos y aplicaciones en desarrollo")}<span className="rf-accent">.</span></h2>
+        <p>{language === "en" ? "Try the POS web demo and request access to the private CRM demo in development." : "Prueba la demo web del POS y solicita acceso a la demo privada del CRM en desarrollo."}</p>
       </div>
-      <div className="live-demo-grid">
-        {liveDemos.map((demo) => (
-          <article className="live-demo-card" key={demo.slug}>
+      <div className="project-demo-grid">
+        {projectDemos.map((demo) => (
+          <article className="project-demo-card" key={demo.slug}>
             {demo.preview === "pos" ? (
-              <div className="live-demo-preview pos-evidence">
+              <div className="project-demo-preview pos-evidence">
                 <img src={import.meta.env.BASE_URL + "evidence/pos-dashboard.jpg"} alt={language === "en" ? "Actual POS operational dashboard, empty store state" : "Panel operativo real del POS, tienda sin movimientos"} loading="lazy" />
               </div>
             ) : (
-              <div className="live-demo-preview crm" aria-hidden="true">
+              <div className="project-demo-preview crm" aria-hidden="true">
                 <div className="demo-window">
                   <div className="demo-bar"><i /><i /><i /><span>{t("Bandeja / Conversaciones")}</span></div>
                   <div className="crm-screen"><aside><b>CRM</b>{["Inbox",t("Contactos"),t("Agenda"),t("Campañas")].map(x=><span key={x}>{x}</span>)}</aside><div className="crm-list"><b>{t("Conversaciones")}</b>{["María Gómez","Carlos Pérez","Ana Rodríguez"].map((x,i)=><span key={x}><i style={{background:["#a4c8b8","#e7c29e","#b1bce3"][i]}}/>{x}<small>{[t("Consulta sobre el servicio"),t("Necesito reservar una cita"),t("Gracias por la información")][i]}</small></span>)}</div><div className="crm-chat"><b>María Gómez <small>{t("WhatsApp · En línea")}</small></b><p>{t("Hola, quisiera conocer más sobre sus servicios.")}</p><p>{t("¡Hola María! Claro, con gusto te ayudo.")}</p><div>{t("Escribe un mensaje…")}</div></div></div>
                 </div>
               </div>
             )}
-            <p className="live-evidence-label">{demo.preview === "pos" ? (language === "en" ? "Actual application screenshot · empty demo store" : "Captura real de la aplicación · tienda de prueba vacía") : (language === "en" ? "Illustrative preview · private demonstration" : "Vista ilustrativa · demostración privada")}</p>
-            <div className="live-demo-info">
+            <p className="project-demo-evidence">{demo.preview === "pos" ? (language === "en" ? "Actual application screenshot · empty demo store" : "Captura real de la aplicación · tienda de prueba vacía") : (language === "en" ? "Illustrative preview · private demonstration" : "Vista ilustrativa · demostración privada")}</p>
+            <div className="project-demo-info">
               <span className="rf-kicker">{demo.category}</span>
               <h3>{demo.title}</h3>
               <p>{demo.description}</p>
@@ -283,7 +273,7 @@ export function Projects(): JSX.Element {
             <ProjectCard key={project.github} project={project} index={index} onOpen={() => setSelectedProject(index)} />
           ))}
         </div>
-        <LiveDemoShowcase />
+        <ProjectDemoShowcase />
         <OpenSourceShowcase />
         <div className="mt-8 flex justify-end">
           <a href={`https://github.com/${portfolioData.config.githubUsername}`} target="_blank" rel="noopener noreferrer" className="rf-button">{t("Ver más en GitHub")} <ArrowUpRight size={16} aria-hidden="true" /></a>

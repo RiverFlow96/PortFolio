@@ -216,7 +216,6 @@
       "title": "FreeMarket",
       "image": "Ecommerce-Screenshot.png",
       "problem": "Proveedores y compradores necesitaban flujos distintos dentro de la misma plataforma de comercio electrónico.",
-      "solution": "Implementé autenticación con JWT en Django REST y diferencié el acceso a las funciones de venta y compra por rol. En React, organicé los flujos en torno a la gestión de productos, el carrito y los pedidos.",
       "description": "Plataforma de comercio electrónico con flujos para proveedores y compradores.",
       "tech": [
         "Django",
@@ -262,7 +261,6 @@
       "title": "Task Manager Pro",
       "image": "TodoList-Screenshot.png",
       "problem": "La gestión manual de prioridades y próximos pasos dificulta organizar una lista de tareas.",
-      "solution": "Integré sugerencias por IA y un sistema de prioridades. La aplicación usa una API REST con validación para gestionar tareas y autenticación con JWT.",
       "description": "Gestor de tareas con prioridades, sugerencias por IA y autenticación.",
       "tech": [
         "Django",
@@ -308,7 +306,6 @@
       "title": "Sitio web para restaurante",
       "image": "Restaurant-Screenshot.webp",
       "problem": "Quien visita el sitio de un restaurante necesita consultar el menú, encontrar el local y reservar desde el móvil.",
-      "solution": "Reuní el menú, la ubicación y el formulario de reservas en una página adaptable a móviles. Django se encarga de gestionar las reservas.",
       "description": "Sitio adaptable a móviles con menú, ubicación y reservas de mesa.",
       "tech": [
         "Django",
